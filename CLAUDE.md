@@ -8,8 +8,8 @@ Ayudar a cursar más fácil: guardar y ordenar los materiales que va pasando, re
 convertir lo que enseña el curso en skills/agentes reutilizables y construir los proyectos.
 
 ## Convenciones
-- Materiales del curso → `materiales/<NN-modulo>/` (nombres en minúscula-con-guiones).
-- Apuntes → `notas/<NN-modulo>/<NN-clase>.md`, empezando con un resumen de 5 líneas.
+- Materiales del curso → `materiales/<tema>/` (nombres en minúscula-con-guiones), listados en `materiales/README.md`.
+- Apuntes → `notas/<tema>.md`, empezando con un resumen de 5 líneas.
 - Cada proyecto en su carpeta en `proyectos/<nombre>/` con su propio README.
 - Si el curso entrega un skill, prompt de sistema o agente: guardar el original en `materiales/`
   y la versión usable en `.claude/skills/<nombre>/SKILL.md` o `.claude/agents/<nombre>.md`.
@@ -25,5 +25,9 @@ convertir lo que enseña el curso en skills/agentes reutilizables y construir lo
 Comunidad: **Imperio Agéntico** (skool.com/imperio).
 - Curso "Dashboard Agentes de Whatsapp" → proyecto `proyectos/whatsapp-saas/` (instalación en curso).
 - Curso "CRM Omnicanal - IG, FB, WA, Voz, Web y Email" (20 clases) → videos descargados.
+- Meta Tech Provider (WhatsApp Cloud API, coexistencia) → `materiales/meta-tech-provider/`, resumen en `notas/meta-tech-provider.md`.
+  Faltan los zips de skills que nombran las guías (whatsapp-saas-meta-skills-v1.2, meta-business-verification).
+- Mi primer cliente (prospección en Maps, landing de muestra, script y cierre) → `materiales/mi-primer-cliente/`,
+  skills `landing-negocio`, `script-venta` y `cerrar-venta` instalados; resumen en `notas/mi-primer-cliente.md`.
 
 Las compus del usuario son Windows con Windows PowerShell 5.1: no usar `&&` ni `VAR=valor comando` en los comandos que le paso.

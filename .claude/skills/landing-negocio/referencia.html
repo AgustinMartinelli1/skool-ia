@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es" data-portada="arco" data-razones="columnas" data-opiniones="dos" data-servicios="izquierda">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veterinaria Huellas del Parque · Tu veterinaria en Cancún</title>
+<meta name="description" content="Veterinaria Huellas del Parque (negocio ficticio) en el centro de Cancún: consulta, alergias y piel, estudios, cirugía, limpieza dental, vacunas y papeles para viajar con tu mascota.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2f6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324503a'/%3E%3Cg fill='%23e9a93a'%3E%3Cellipse cx='16' cy='20' rx='6' ry='5'/%3E%3Ccircle cx='9' cy='13' r='2.6'/%3E%3Ccircle cx='13.5' cy='9' r='2.6'/%3E%3Ccircle cx='18.5' cy='9' r='2.6'/%3E%3Ccircle cx='23' cy='13' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="img/perro-movil-560.avif">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VeterinaryCare","name":"Veterinaria Huellas del Parque (ficticia)","telephone":"+529980000000",
+ "address":{"@type":"PostalAddress","streetAddress":"Calle Ejemplo 123","addressLocality":"Cancún","addressRegion":"Q.R.","postalCode":"77500","addressCountry":"MX"},
+ "openingHours":["Mo-Fr 09:30-14:00","Mo-Fr 16:00-19:00","Sa 09:30-14:00"]}
+</script>
+<style>
+/* Mundo: veterinaria clara y cálida. Un blanco con luz de parque, el verde de los árboles y el amarillo de una correa. La mascota es la protagonista. */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format("woff2")}
+:root{
+  --crema:#f2f6ef; --papel:#fcfdfa; --linea:#dbe4d5; --salvia:#dde8d6; --salvia-2:#c8d8c0;
+  --verde:#24503a; --verde-hondo:#1b3a28; --mostaza:#e9a93a; --tinta:#1c2b22; --tinta-2:#4a5b50;
+  --disp:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--verde) var(--crema);-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:84px}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--tinta);background:var(--crema)}
+::selection{background:var(--mostaza);color:var(--tinta)}
+:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:6px}
+a{color:inherit;text-underline-offset:.2em}
+a[href^="tel:"]{white-space:nowrap}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance}
+p,blockquote{text-wrap:pretty}
+::placeholder{color:var(--tinta-2);opacity:1}
+img{display:block;max-width:100%}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:20px}
+.aviso{font-size:13px;text-align:center;padding:8px 16px;background:var(--verde-hondo);color:#d9e4dc}
+h2{font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.03em}
+.sub{color:var(--tinta-2);margin-top:12px;max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn svg{width:20px;height:20px}
+.btn.verde{background:var(--verde);color:var(--papel)}
+.btn.verde:hover{background:var(--verde-hondo);transform:translateY(-2px)}
+.btn.linea{border:1.5px solid var(--tinta);color:var(--tinta)}
+.btn.linea:hover{background:var(--papel)}
+.estrellas{display:inline-flex;gap:2px;color:var(--mostaza)}
+.estrellas svg{width:18px;height:18px}
+
+/* Encabezado fijo: el botón de agendar siempre a la vista */
+.barra{position:sticky;top:0;z-index:10;background:var(--crema);border-bottom:1px solid var(--linea)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.05}
+.marca svg{width:38px;height:38px;flex:none}
+.marca b{display:block;font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.marca small{font-size:12.5px;color:var(--tinta-2)}
+.barra nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+.barra nav a{text-decoration:none}
+.barra nav a:hover{text-decoration:underline}
+.barra .btn{min-height:46px;padding:0 20px;font-size:15px}
+
+/* Portada: la mascota de protagonista, la calificación encima */
+.portada{padding:clamp(36px,6vw,80px) 0 clamp(56px,8vw,104px)}
+.portada .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,72px);align-items:center}
+h1{font-weight:800;font-size:clamp(42px,4.9vw,66px);line-height:.96;letter-spacing:-.04em}
+h1 .l{display:block;overflow:clip;padding-bottom:.1em;margin-bottom:-.1em}
+h1 .l > span{display:block}
+h1 .fina{font-weight:300;color:var(--verde);letter-spacing:-.03em}
+.portada .bajada{font-size:clamp(18px,1.5vw,20px);max-width:40ch;margin-top:22px;color:var(--tinta-2)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.datos{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.datos li{font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--salvia);color:var(--verde-hondo)}
+.escena{position:relative;justify-self:center;width:min(100%,460px);padding:22px 22px 0}
+.escena::before{content:"";position:absolute;right:-6px;top:0;width:44%;aspect-ratio:1;border-radius:50%;background:var(--mostaza)}
+.escena .arco{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--salvia)}
+.escena .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.escena .credito{position:absolute;right:14px;bottom:10px;font-size:11px;color:#fff;background:rgba(27,58,40,.6);padding:2px 8px;border-radius:999px}
+.google{position:absolute;left:-14px;bottom:28px;background:var(--papel);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(28,43,34,.45);display:grid;gap:2px}
+.google .fuente{font-size:13px;font-weight:700;color:var(--tinta-2)}
+.google .nota{display:flex;align-items:center;gap:10px}
+.google .nota b{font-family:var(--disp);font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.google .cuantas{font-size:13px;color:var(--tinta-2)}
+
+/* Por qué nos eligen */
+.razones{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--linea)}
+.razones ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(28px,4vw,48px);border-top:2px solid var(--tinta)}
+.razones li{padding:24px 28px 8px 0}
+.razones li + li{padding-left:28px;border-left:1px solid var(--linea)}
+.razones h3{font-weight:700;font-size:clamp(23px,2.3vw,30px);line-height:1.1;letter-spacing:-.02em}
+.razones p{color:var(--tinta-2);margin-top:10px}
+
+/* Servicios: filas con su ícono, nunca tarjetas */
+.servicios{background:var(--salvia);padding:clamp(56px,8vw,104px) 0;overflow-x:clip}
+.servicios .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
+.foto{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--salvia-2)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;background:rgba(27,58,40,.7);padding:2px 8px;border-radius:999px;color:#eef3ef}
+.lista{list-style:none;margin-top:24px}
+.lista li{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;align-items:start;padding:15px 0;border-top:1px solid var(--salvia-2)}
+.lista svg{width:28px;height:28px;color:var(--verde);margin-top:1px;grid-row:span 2}
+.lista b{font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.6vw,21px);letter-spacing:-.015em;line-height:1.3}
+.lista span{color:var(--tinta-2);font-size:15.5px}
+
+/* Así es tu primera visita */
+.visita{padding:clamp(56px,8vw,104px) 0}
+.pasos{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:clamp(32px,4vw,52px)}
+.pasos::before{content:"";position:absolute;left:30px;right:calc(33% - 30px);top:30px;height:2px;background:var(--salvia-2)}
+.pasos::after{content:"";position:absolute;left:30px;right:calc(33% - 30px);top:30px;height:2px;background:var(--verde);transform-origin:left;transform:scaleX(1)}
+.pasos li{position:relative}
+.pasos .n{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--verde);color:var(--papel);font-family:var(--disp);font-weight:800;font-size:26px;position:relative;z-index:1}
+.pasos h3{font-weight:700;font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;margin-top:18px}
+.pasos p{color:var(--tinta-2);margin-top:8px;max-width:30ch}
+
+/* Lo que dicen nuestros clientes */
+.opiniones{background:var(--papel);padding:clamp(56px,8vw,104px) 0;border-block:1px solid var(--linea)}
+.opiniones .resumen{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--tinta-2);font-weight:600}
+.citas{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.citas li{position:relative;padding-top:44px}
+.citas li > svg{position:absolute;top:0;left:-4px;width:42px;height:42px;color:var(--mostaza)}
+.citas blockquote{font-family:var(--disp);font-weight:500;font-size:clamp(23px,2.6vw,34px);line-height:1.3;letter-spacing:-.02em}
+.citas cite{display:block;margin-top:12px;font-style:normal;font-weight:700;font-size:15px;color:var(--verde)}
+.opiniones .ver{display:inline-block;margin-top:clamp(28px,4vw,40px);font-weight:700;color:var(--verde)}
+
+/* Agenda: el bloque de color de la página */
+.agenda{background:var(--verde);color:var(--papel);padding:clamp(56px,8vw,104px) 0}
+.agenda .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.agenda .sub{color:#d5e2d8}
+.agenda .contacto{list-style:none;margin-top:26px;display:grid;gap:10px;font-weight:600}
+.agenda .contacto a{color:var(--papel)}
+form{background:var(--papel);color:var(--tinta);border-radius:26px;padding:clamp(20px,3vw,30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+fieldset{border:0;margin-bottom:18px}
+legend{font-weight:700;font-size:15px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid var(--salvia-2);background:var(--crema);transition:background .15s,color .15s,border-color .15s}
+.chips label:hover{border-color:var(--tinta-2)}
+.chips input:checked + label{background:var(--verde);border-color:var(--verde);color:var(--papel)}
+.chips input:focus-visible + label{outline:2px solid var(--verde);outline-offset:2px}
+.campo span{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.campo input{width:100%;font:inherit;min-height:50px;border-radius:14px;border:1.5px solid var(--salvia-2);background:var(--crema);padding:0 16px;color:var(--tinta);caret-color:var(--verde)}
+.campo input:focus{outline:none;border-color:var(--verde)}
+form button{margin-top:20px;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--verde);color:var(--papel);font:inherit;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:background .2s}
+form button:hover{background:var(--verde-hondo)}
+form button svg{width:21px;height:21px}
+
+/* Dónde estamos */
+.lugar{padding:clamp(56px,8vw,104px) 0}
+.lugar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.lugar address{font-style:normal;font-family:var(--disp);font-size:clamp(22px,2.2vw,28px);line-height:1.3;letter-spacing:-.015em;margin-top:14px}
+.horario{list-style:none;margin-top:18px}
+.horario li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.horario span{color:var(--tinta-2);text-align:right}
+.lugar p{color:var(--tinta-2);margin-top:14px}
+.mapa{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:var(--salvia);display:grid;place-items:center;text-align:center}
+.mapa > svg.calles{position:absolute;inset:0;width:100%;height:100%;color:var(--salvia-2)}
+.mapa .marca-mapa{position:relative;display:grid;justify-items:center;gap:12px;padding:20px}
+.mapa .pin{width:46px;height:46px;color:var(--verde)}
+.mapa .botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.mapa button,.mapa a{min-height:46px;padding:0 18px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+.mapa button{border:0;background:var(--verde);color:var(--papel)}
+.mapa a{border:1.5px solid var(--verde);color:var(--verde);background:var(--papel)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{background:var(--verde-hondo);color:#cfdcd3;padding:28px 0 100px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.flota{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#1f7a46;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.5);z-index:11}
+.flota svg{width:30px;height:30px}
+
+/* ── Variantes (Paso 4 del skill): cada demo combina una portada, unas razones, unas opiniones y un lado para la foto de servicios.
+   Esta página usa portada «arco», razones «columnas», opiniones «dos» y servicios «izquierda», que son los estilos de arriba. Copia solo los bloques de las variantes que elijas. ── */
+/* Portada · marco: foto en rectángulo con un bloque del acento desplazado detrás */
+[data-portada="marco"] .portada .wrap{grid-template-columns:.96fr 1.04fr}
+[data-portada="marco"] .escena{width:min(100%,470px);padding:0 28px 28px 0}
+[data-portada="marco"] .escena::before{inset:28px 0 0 28px;width:auto;aspect-ratio:auto;border-radius:28px}
+[data-portada="marco"] .escena .arco{border-radius:28px}
+[data-portada="marco"] .google{left:auto;right:-6px;top:26px;bottom:auto}
+/* Portada · ventana: texto centrado arriba y la foto ancha abajo, con una píldora del acento */
+[data-portada="ventana"] .portada .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+[data-portada="ventana"] .portada .texto{display:flex;flex-direction:column;align-items:center;max-width:820px}
+[data-portada="ventana"] .portada .bajada{margin-inline:auto}
+[data-portada="ventana"] .acciones,[data-portada="ventana"] .datos{justify-content:center}
+[data-portada="ventana"] .escena{width:100%;padding:0;margin-top:clamp(36px,5vw,60px)}
+[data-portada="ventana"] .escena::before{right:-12px;left:auto;top:-20px;width:clamp(120px,14vw,190px);height:clamp(54px,6vw,80px);aspect-ratio:auto;border-radius:999px}
+[data-portada="ventana"] .escena .arco{aspect-ratio:16/7;border-radius:28px}
+[data-portada="ventana"] .escena .arco img{object-position:50% 38%}
+[data-portada="ventana"] .google{left:24px;bottom:24px}
+/* Razones · números: el título a un lado y las tres razones numeradas al otro */
+[data-razones="numeros"] .razones .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+[data-razones="numeros"] .razones ol{grid-template-columns:1fr;margin-top:0;counter-reset:razon}
+[data-razones="numeros"] .razones li,[data-razones="numeros"] .razones li + li{display:grid;grid-template-columns:clamp(58px,5vw,76px) 1fr;column-gap:18px;padding:24px 0;border-left:0}
+[data-razones="numeros"] .razones li + li{border-top:1px solid var(--linea)}
+[data-razones="numeros"] .razones li::before{counter-increment:razon;content:"0" counter(razon);grid-row:span 2;font-family:var(--disp);font-weight:300;font-variant-numeric:tabular-nums;font-size:clamp(40px,4vw,56px);line-height:.9;color:var(--verde)}
+[data-razones="numeros"] .razones p{margin-top:6px}
+/* Opiniones · destacada: una cita grande y la otra más chica debajo */
+[data-opiniones="destacada"] .citas{grid-template-columns:1fr;gap:28px}
+[data-opiniones="destacada"] .citas li:first-child blockquote{font-size:clamp(28px,3.6vw,46px);max-width:26ch}
+[data-opiniones="destacada"] .citas li + li{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding-top:22px;border-top:1px solid var(--linea);max-width:62ch}
+[data-opiniones="destacada"] .citas li + li > svg{position:static;width:30px;height:30px}
+[data-opiniones="destacada"] .citas li + li blockquote{font-size:clamp(19px,1.7vw,22px)}
+[data-opiniones="destacada"] .citas li + li cite{grid-column:2}
+/* Servicios · foto a la derecha */
+[data-servicios="derecha"] .servicios .wrap{grid-template-columns:1.15fr .85fr}
+[data-servicios="derecha"] .servicios .foto{order:2}
+@media (prefers-reduced-motion:no-preference){
+  [data-portada="marco"] .escena::before{animation:desliza-bloque 1.1s var(--ease) .15s backwards,flota 9s ease-in-out 1.3s infinite alternate}
+  @keyframes desliza-bloque{from{transform:translate(-28px,-28px)}}
+}
+
+/* Movimiento en tres capas: la portada entra, la página se revela al bajar y todo responde al tocar.
+   Solo transform, clip-path y trazos: el texto nunca arranca transparente (contraste) y la foto de portada se ve desde el primer cuadro (LCP). */
+@media (prefers-reduced-motion:no-preference){
+  /* 1 · La portada entra */
+  .portada .l > span{animation:sube-linea 1s var(--ease) backwards}
+  .portada .l + .l > span{animation-delay:.12s}
+  .portada .bajada{animation:destapa .9s var(--ease) .3s backwards}
+  .portada .acciones{animation:destapa .9s var(--ease) .42s backwards}
+  .portada .datos li{animation:asoma .7s var(--ease) backwards}
+  .portada .datos li:nth-child(1){animation-delay:.56s}
+  .portada .datos li:nth-child(2){animation-delay:.64s}
+  .portada .datos li:nth-child(3){animation-delay:.72s}
+  .escena::before{animation:crece 1.1s var(--ease) .15s backwards,flota 9s ease-in-out 1.3s infinite alternate}
+  .escena .arco img{animation:enfoca 1.6s var(--ease) backwards}
+  .google{animation:aterriza .9s var(--ease) .7s backwards}
+  .google .estrellas svg{animation:brilla .5s var(--ease) backwards}
+  .google .estrellas svg:nth-child(1){animation-delay:1s}
+  .google .estrellas svg:nth-child(2){animation-delay:1.07s}
+  .google .estrellas svg:nth-child(3){animation-delay:1.14s}
+  .google .estrellas svg:nth-child(4){animation-delay:1.21s}
+  .google .estrellas svg:nth-child(5){animation-delay:1.28s}
+  @keyframes sube-linea{from{transform:translateY(105%)}}
+  @keyframes destapa{from{clip-path:inset(0 0 100% 0);transform:translateY(16px)}}
+  @keyframes asoma{from{transform:translateY(14px) scale(.94)}}
+  @keyframes crece{from{transform:scale(.25)}}
+  @keyframes flota{to{transform:translate(-10px,12px)}}
+  @keyframes enfoca{from{transform:scale(1.14)}}
+  @keyframes aterriza{from{transform:translateY(30px) scale(.9)}}
+  @keyframes brilla{from{transform:scale(0) rotate(-45deg)}}
+
+  /* 2 · La página se revela al bajar */
+  @supports (animation-timeline: view()){
+    .barra{animation:sombra linear both;animation-timeline:scroll(root);animation-range:0 160px}
+    @keyframes sombra{to{box-shadow:0 12px 30px -20px rgba(28,43,34,.5)}}
+    .escena{animation:paralaje linear both;animation-timeline:scroll(root);animation-range:0 700px}
+    @keyframes paralaje{to{translate:0 -48px}}
+    main h2{animation:titulo linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    @keyframes titulo{from{clip-path:inset(0 0 100% 0);transform:translateY(.45em)}to{clip-path:inset(-.25em)}}
+    .razones li{animation:sube linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    .razones li:nth-child(2){animation-range:entry 8% cover 34%}
+    .razones li:nth-child(3){animation-range:entry 16% cover 40%}
+    @keyframes sube{from{transform:translateY(56px)}}
+    .foto img{animation:revela linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    @keyframes revela{from{clip-path:inset(100% 0 0 0 round 28px);transform:scale(1.12)}}
+    .lista li{animation:desliza linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+    @keyframes desliza{from{transform:translateX(32px)}}
+    .lista svg *{stroke-dasharray:1;animation:traza linear both;animation-timeline:view();animation-range:entry 15% cover 32%}
+    @keyframes traza{from{stroke-dashoffset:1}}
+    .pasos::after{animation:camino linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+    @keyframes camino{from{transform:scaleX(0)}}
+    .pasos .n{animation:aparece linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+    @keyframes aparece{from{transform:scale(.35) rotate(-20deg)}}
+    .citas li > svg{animation:comilla linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+    @keyframes comilla{from{transform:translateY(24px) rotate(-14deg) scale(.5)}}
+    .citas blockquote{animation:sube-cita linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    @keyframes sube-cita{from{transform:translateY(.7em)}}
+    form{animation:sube-form linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    @keyframes sube-form{from{transform:translateY(80px) rotate(1.5deg)}}
+    .mapa{animation:abre linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    @keyframes abre{from{clip-path:inset(0 0 0 100% round 26px)}to{clip-path:inset(0 round 26px)}}
+  }
+
+  /* 3 · Todo responde al tocar */
+  .btn svg,.lista svg,.google{transition:transform .35s var(--ease)}
+  .btn:hover svg{transform:rotate(-10deg) scale(1.1)}
+  .lista li:hover svg{transform:translateX(4px) scale(1.08)}
+  .lista li:hover b{color:var(--verde)}
+  .escena:hover .google{transform:translateY(-6px)}
+  .chips label{transition:background .15s,color .15s,border-color .15s,transform .15s var(--ease)}
+  .chips label:active{transform:scale(.95)}
+  .flota::after{content:"";position:absolute;inset:0;border-radius:50%;animation:llama 2.4s var(--ease) 2.5s 3}
+  @keyframes llama{from{box-shadow:0 0 0 0 rgba(31,122,70,.55)}to{box-shadow:0 0 0 20px rgba(31,122,70,0)}}
+}
+@media (max-width:900px){
+  .barra nav{display:none}
+  .portada .wrap,.servicios .wrap,.agenda .wrap,.lugar .wrap{grid-template-columns:1fr}
+  .razones ol{grid-template-columns:1fr}
+  .razones li,.razones li + li{padding:20px 0 4px;border-left:0}
+  .razones li + li{border-top:1px solid var(--linea)}
+  .portada .wrap{display:flex;flex-direction:column;gap:0}
+  .portada .texto{display:contents}
+  .portada h1{order:1}
+  .escena{order:2;width:min(100%,380px);margin:26px auto 4px}
+  .escena .arco{aspect-ratio:1/1}
+  .portada .bajada,.acciones,.datos{order:3}
+  .pasos{grid-template-columns:1fr;gap:26px}
+  .pasos::before,.pasos::after{display:none}
+  .pasos li{display:grid;grid-template-columns:60px 1fr;column-gap:18px}
+  .pasos li:not(:last-child)::before{content:"";position:absolute;left:29px;top:60px;bottom:-26px;width:2px;background:var(--verde)}
+  .pasos .n{grid-row:span 2}
+  .pasos h3{margin-top:12px}
+  .citas{grid-template-columns:1fr}
+  .foto{aspect-ratio:4/4.2}
+}
+@media (max-width:900px){
+  [data-portada] .portada .wrap{display:flex;flex-direction:column;gap:0}
+  [data-portada] .portada .texto{display:contents}
+  [data-portada="marco"] .escena{width:min(100%,380px);margin:26px auto 4px;padding:0 20px 20px 0}
+  [data-portada="marco"] .escena::before{inset:20px 0 0 20px}
+  [data-portada="marco"] .escena .arco{aspect-ratio:1/1}
+  [data-portada="marco"] .google{right:0}
+  [data-portada="ventana"] .escena{width:100%;margin:26px 0 4px}
+  [data-portada="ventana"] .escena .arco{aspect-ratio:4/3}
+  [data-razones="numeros"] .razones .wrap{grid-template-columns:1fr}
+  [data-servicios="derecha"] .servicios .wrap{grid-template-columns:1fr}
+  [data-servicios="derecha"] .servicios .foto{order:0}
+}
+@media (max-width:520px){
+  .marca small{display:none}
+  .barra .btn{padding:0 16px}
+  .google{left:0}
+  .horario li{display:block}
+  .horario span{display:block;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="estrella" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.9 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="comillas" viewBox="0 0 48 48"><path fill="currentColor" d="M8 36V25c0-8 4-13 12-15l1.5 3.5C17 15 15 18 15 22h6v14H8zm19 0V25c0-8 4-13 12-15l1.5 3.5C36 15 34 18 34 22h6v14H27z"/></symbol>
+</svg>
+
+<!-- REFERENCIA del skill landing-negocio: veterinaria ficticia. Copia la estructura, el acabado y el bloque de movimiento; colores, foto y textos salen del giro y de los datos de TU negocio. Las rutas img/ y fonts/ son de ejemplo. -->
+<div class="aviso">Vista previa · propuesta de diseño para Veterinaria Huellas del Parque, preparada por Ana. No es el sitio oficial.</div>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="marca" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#24503a"/><g fill="#e9a93a"><ellipse cx="16" cy="20" rx="6" ry="5"/><circle cx="9" cy="13" r="2.6"/><circle cx="13.5" cy="9" r="2.6"/><circle cx="18.5" cy="9" r="2.6"/><circle cx="23" cy="13" r="2.6"/></g></svg>
+      <span><b>Huellas</b><small>Veterinaria del Parque</small></span>
+    </a>
+    <nav aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#ubicacion">Ubicación</a></nav>
+    <a class="btn verde" href="#cita"><svg aria-hidden="true"><use href="#wa"/></svg>Agenda tu cita</a>
+  </div>
+</header>
+
+<main>
+<section class="portada">
+  <div class="wrap">
+    <div class="texto">
+      <h1><span class="l"><span>Él también es familia.</span></span><span class="l fina"><span>Tu veterinaria en Cancún.</span></span></h1>
+      <p class="bajada">Revisamos a tu perro o a tu gato con calma, te explicamos todo y buscamos el tratamiento correcto. En el centro de Cancún, con cita.</p>
+      <div class="acciones">
+        <a class="btn verde" href="#cita"><svg aria-hidden="true"><use href="#wa"/></svg>Agenda por WhatsApp</a>
+        <a class="btn linea" href="tel:+529980000000">Llamar al 998 000 0000</a>
+      </div>
+      <ul class="datos">
+        <li>Perros y gatos</li>
+        <li>Estacionamiento gratis</li>
+        <li>Acceso para silla de ruedas</li>
+      </ul>
+    </div>
+    <div class="escena">
+      <div class="arco">
+        <img src="img/perro-movil-560.avif" width="560" height="900" alt="Una mujer abraza a su perro, que saca la lengua feliz" fetchpriority="high" decoding="async">
+        <span class="credito">Foto ilustrativa</span>
+      </div>
+      <div class="google">
+        <span class="fuente">Calificación en Google</span>
+        <span class="nota"><b>4.9</b><span class="estrellas" aria-hidden="true"><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg></span></span>
+        <span class="cuantas">120 reseñas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="razones">
+  <div class="wrap">
+    <h2>Por qué nos eligen</h2>
+    <ol>
+      <li><h3>Revisamos con calma</h3><p>Te explicamos qué tiene, qué opciones hay y por qué. Sin prisas.</p></li>
+      <li><h3>Buscamos la causa</h3><p>Laboratorio y ultrasonido para saber qué le pasa, sobre todo en alergias y piel.</p></li>
+      <li><h3>Llegas fácil</h3><p>Estacionamiento gratis y acceso para silla de ruedas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="wrap">
+    <figure class="foto">
+      <img src="img/veterinario-800.avif" srcset="img/veterinario-480.avif 480w, img/veterinario-800.avif 800w" sizes="(max-width:900px) 92vw, 440px" width="800" height="1000" loading="lazy" decoding="async" alt="Un veterinario revisa a un perro salchicha">
+      <figcaption>Foto ilustrativa</figcaption>
+    </figure>
+    <div>
+      <h2>Lo que hacemos por tu perro o tu gato</h2>
+      <p class="sub">Te atiende nuestro equipo de médicos veterinarios.</p>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 3v6a4 4 0 0 0 8 0V3"/><path pathLength="1" d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle pathLength="1" cx="20" cy="12" r="2"/></svg><b>Consulta y vacunas</b><span>Para que crezca sano y esté al día</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 21c-4-2.5-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7.5-7 10z"/><path pathLength="1" d="M9 11h6M12 8v6"/></svg><b>Alergias y piel</b><span>Encontrar la causa, no solo calmar la comezón</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path pathLength="1" d="M7.5 15h9"/></svg><b>Estudios y diagnóstico</b><span>Laboratorio y ultrasonido</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path pathLength="1" d="M12 9v6M9 12h6"/></svg><b>Cirugía</b><span>Con estudios antes y todo explicado</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M7 3c-2 0-3 2-3 4 0 3 1 5 1.5 8S6 21 8 21s2-4 4-4 2 4 4 4 2-3 2.5-6S20 10 20 7c0-2-1-4-3-4-2 0-3 1-5 1S9 3 7 3z"/></svg><b>Limpieza dental</b><span>Profilaxis para perros y gatos</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 14l18-7-6 13-3-5-5 2z"/><path pathLength="1" d="M12 15l9-8"/></svg><b>Viajes con tu mascota</b><span>Certificados y trámites para salir del país</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-1-2V7a2 2 0 0 1 0-2z"/><path pathLength="1" d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-3-3h-5"/></svg><b>Segunda opinión</b><span>Cuando quieres estar seguro</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="visita">
+  <div class="wrap">
+    <h2>Así es tu primera visita</h2>
+    <ol class="pasos">
+      <li><span class="n" aria-hidden="true">1</span><h3>Escríbenos</h3><p>Por WhatsApp o por teléfono. Te damos el horario que te acomode.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>Lo revisamos con calma</h3><p>Te explicamos lo que encontramos y las opciones de tratamiento.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>Damos seguimiento</h3><p>Estamos pendientes de cómo sigue después de la consulta.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="opiniones" id="opiniones">
+  <div class="wrap">
+    <h2>Lo que dicen quienes ya nos confiaron a su mascota</h2>
+    <p class="resumen"><span class="estrellas" aria-hidden="true"><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg></span>4.9 en Google · 120 reseñas</p>
+    <ul class="citas">
+      <li><svg aria-hidden="true"><use href="#comillas"/></svg><blockquote>Trataron a mi perrita con una paciencia increíble y me explicaron todo.</blockquote><cite>Reseña de ejemplo</cite></li>
+      <li><svg aria-hidden="true"><use href="#comillas"/></svg><blockquote>Por fin una veterinaria donde no te apuran y te dan seguimiento.</blockquote><cite>Reseña de ejemplo</cite></li>
+    </ul>
+    <a class="ver" href="https://www.google.com/maps/search/?api=1&amp;query=Canc%C3%BAn" target="_blank" rel="noopener">Lee las 120 reseñas en Google →</a>
+  </div>
+</section>
+
+<section class="agenda" id="cita">
+  <div class="wrap">
+    <div>
+      <h2>Agenda su consulta</h2>
+      <p class="sub">Dinos qué necesita y cuándo te acomoda. Te contestamos por WhatsApp con el horario.</p>
+      <ul class="contacto">
+        <li>Lunes a viernes, mañana y tarde · sábado en la mañana</li>
+        <li><a href="tel:+529980000000">998 000 0000</a></li>
+      </ul>
+    </div>
+    <form id="form-cita">
+      <fieldset>
+        <legend>¿Para qué es la cita?</legend>
+        <div class="chips">
+          <input type="radio" name="trat" id="t1" value="una consulta" checked><label for="t1">Consulta</label>
+          <input type="radio" name="trat" id="t2" value="alergias o problemas de piel"><label for="t2">Alergias o piel</label>
+          <input type="radio" name="trat" id="t3" value="vacunas"><label for="t3">Vacunas</label>
+          <input type="radio" name="trat" id="t4" value="los papeles para viajar"><label for="t4">Papeles para viajar</label>
+          <input type="radio" name="trat" id="t5" value="una valoración"><label for="t5">Otra cosa</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Es perro o gato?</legend>
+        <div class="chips">
+          <input type="radio" name="quien" id="q1" value="mi perro" checked><label for="q1">Perro</label>
+          <input type="radio" name="quien" id="q2" value="mi gato"><label for="q2">Gato</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Cuándo te acomoda?</legend>
+        <div class="chips">
+          <input type="radio" name="cuando" id="c1" value="en la mañana" checked><label for="c1">Mañana</label>
+          <input type="radio" name="cuando" id="c2" value="en la tarde"><label for="c2">Tarde</label>
+          <input type="radio" name="cuando" id="c3" value="lo antes posible"><label for="c3">Lo antes posible</label>
+        </div>
+      </fieldset>
+      <label class="campo"><span>Tu nombre</span><input name="nombre" autocomplete="given-name" placeholder="¿Cómo te llamas?"></label>
+      <button type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="lugar" id="ubicacion">
+  <div class="wrap">
+    <div>
+      <h2>Dónde estamos</h2>
+      <address>Calle Ejemplo 123,<br>Centro, Cancún</address>
+      <ul class="horario">
+        <li><b>Lunes a viernes</b><span>9:30 a 14:00 y 16:00 a 19:00</span></li>
+        <li><b>Sábado</b><span>9:30 a 14:00</span></li>
+        <li><b>Domingo</b><span>Cerrado</span></li>
+      </ul>
+      <p>Mejor con cita · estacionamiento gratis · <a href="tel:+529980000000">998 000 0000</a></p>
+    </div>
+    <div class="mapa" id="mapa">
+      <svg class="calles" viewBox="0 0 400 300" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" aria-hidden="true">
+        <path d="M-10 92h420M-10 208h420M118 -10v320M286 -10v320"/><path d="M-10 300L400 20" stroke-width="7"/>
+      </svg>
+      <div class="marca-mapa">
+        <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div class="botones">
+          <button type="button" id="ver-mapa">Ver el mapa aquí</button>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Canc%C3%BAn" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Veterinaria Huellas del Parque · Calle Ejemplo 123, Centro, Cancún, Q.R.</span><span>Vista previa de diseño preparada por Ana · no es el sitio oficial.</span></div></footer>
+<a class="flota" href="https://wa.me/529980000000?text=Hola%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+document.getElementById('form-cita').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = new FormData(this), nombre = (d.get('nombre') || '').trim();
+  var txt = 'Hola, ' + (nombre ? 'soy ' + nombre + '. ' : '') + 'Quiero una cita para ' + d.get('trat') + ' de ' + d.get('quien') + ', de preferencia ' + d.get('cuando') + '.';
+  location.href = 'https://wa.me/529980000000?text=' + encodeURIComponent(txt);
+});
+document.getElementById('ver-mapa').addEventListener('click', function () {
+  var f = document.createElement('iframe');
+  f.src = 'https://www.google.com/maps?q=Canc%C3%BAn&output=embed';
+  f.title = 'Mapa de Veterinaria Huellas del Parque';
+  document.getElementById('mapa').appendChild(f);
+  this.closest('.marca-mapa').hidden = true;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2029 @@
+GUÍA · IMPERIO AGÉNTICO
+
+
+
+
+Tech Provider de WhatsApp
+en modo agencia
+De la verificación del negocio al primer cliente en coexistencia,
+con troubleshooting y override.
+
+
+
+Actualizada contra la documentación de Meta al 17 de noviembre de 2026.
+
+
+
+
+Carlos Domínguez · Imperio Agéntico
+   Índice
+                                                 Parte 3 · Embedded Signup y coexistencia
+Antes de empezar                                   6.1 · Cómo funciona Embedded Signup
+  Qué es esta guía                                 6.2 · Registro alojado por Meta
+  Cómo leerla                                      6.3 · Crea el config_id
+  Lo que más cambió desde agosto–septiembre de     6.4 · OAuth y dominios
+  2026
+  Tres reglas que no se negocian                   6.5 · Webhooks de desautorización y eliminación de
+                                                   datos
+Parte 1 · Fundamentos, tu negocio y tu app         6.6 · Cloudflare Worker para validar signed_request
+  1.1 · Qué es un Tech Provider                    6.7 · SDK en tu sitio
+  1.2 · Mapa del proceso                           6.8 · Activa Coexistence
+  2.1 · Verifica tu negocio                        6.9 · Workflows de n8n para el onboarding
+  2.2 · Skill para validar tu portafolio         Parte 4 · Operar clientes y troubleshooting
+  3.1 · Crea tu app                                7.1 · Suscribe el WABA
+  3.2 · Información básica                         7.2 · Webhook de mensajes
+  3.3 · Delegado RGPD                              7.3 · Prueba el envío
+Parte 2 · Caso de uso de WhatsApp y App Review     7.4 · Override callback URL
+  4.1 · API vs Hazte socio                         7.5 · Publica la app Live
+  4.2 · Prueba el número demo                      8.1 · Guía para clientes
+  4.3 · Configuración producción                   8.2 · Troubleshooting
+  4.4 · Verificación empresa                     Parte 5 · Conversions API (opcional)
+  4.5 · Hazte Tech Provider                        9.0 · Enséñale a Meta quién sí te compra
+  4.6 · Skill verificación empresa                 9.1 · Pide el permiso correcto (no el parecido)
+  5.1 · Entorno de demostración                    9.2 · Desbloquea el candado (Marketing API)
+  5.2 · Video messaging                            9.3 · Tu primer evento (y la plantilla de n8n)
+  5.3 · Video management                           9.4 · Graba el video y consigue la aprobación
+  5.4 · Textos de justificación                    9.5 · El espejo de ventas
+  5.5 · Datos y envío a revisión                   9.6 · Deja el Administrador de eventos configurado
+  5.6 · Después del envío                          9.7 · Mapa de errores
+Antes de empezar
+   Qué es esta guía
+Es el camino completo para que tu agencia se vuelva Tech Provider de WhatsApp y conecte el
+WhatsApp de sus clientes desde una sola app, con coexistencia incluida: verificación del negocio, la
+app, App Review, Embedded Signup, webhooks, override, publicación, troubleshooting y, como extra,
+Conversions API.
+Está actualizada contra la documentación de Meta al 17 de noviembre de 2026.
+
+   Cómo leerla
+ Marca                        Qué significa
+ 🔄 Actualizado (nov-2026)     Algo que cambió desde que se grabó el curso. Manda lo que dice la nota
+ Checklist                    Lo que debes tener listo antes de pasar a la siguiente lección
+
+
+   Lo que más cambió desde agosto–septiembre de 2026
+   Embedded Signup va en v5 (desde el 20-oct-2026). v2 y v3 se deprecaron el 15-oct-2026, y lo que
+   llega sin una versión válida Meta lo sirve como v4. En v5 la coexistencia viene activa por defecto.
+   Graph API va en v27.0 (desde el 4-nov-2026). Los ejemplos con v25.0 todavía funcionan, pero usa la
+   vigente.
+   La verificación de acceso ya no existe. Meta la retiró el 9-oct-2026. Si te aparece la tarjeta, es
+   residuo.
+   Límites de mensajería: 250 para un portafolio nuevo, 2,000 al verificar el negocio, y luego sube solo
+   a 10K, 100K e ilimitado. Es por portafolio, no por número.
+   Precios: desde el 1-oct-2026, los mensajes de servicio se cobran después de 1,000 gratis por
+   número al mes, y las plantillas utility se cobran aunque la ventana de 24 h esté abierta.
+   Use Strict Mode for redirect URIs va en Yes, junto con los demás interruptores de Client OAuth.
+
+   Tres reglas que no se negocian
+ 1. Lo que se vuelve Tech Provider es la app, no tu empresa ni tu portafolio.
+ 2. Nunca pongas los números de tus clientes en tu portafolio. Si Meta lo restringe, caen todos a la
+    vez. Cada cliente: su portafolio, su WABA, su método de pago.
+3. El token nunca va en el repo ni en el chat con un agente de IA. Va en un gestor de contraseñas o en
+   credenciales cifradas.
+Parte 1 · Fundamentos, tu negocio y tu app
+   1.1 · Qué es un Tech Provider
+Qué te habilita
+Ser Tech Provider de la WhatsApp Cloud API es operar oficialmente el WhatsApp de otras empresas
+desde una sola app tuya (no una app por cliente):
+   Conectas las cuentas de tus clientes por la vía oficial, desde tu propio sitio y sin pedir accesos.
+   Envías mensajes y administras plantillas aprobadas a nombre de cada uno.
+   El mismo flujo sirve para el cliente 1 y el 100, sin BSP intermediario que cobre por número.
+  🔄 Actualizado (nov-2026): el alta no te cuesta, pero Meta le factura directo al cliente (el Tech
+  Provider no tiene línea de crédito). Desde el 1-oct-2026 también cobra los mensajes de servicio
+  arriba de 1,000 gratis por número al mes y las utility dentro de la ventana. Inclúyelo al cotizar.
+
+Coexistence: lo que más vende
+Con Coexistence el cliente sigue contestando desde WhatsApp Business en su celular, con su número
+de siempre, mientras tu automatización trabaja sobre ese mismo número. Nadie cambia el número que
+tiene en su fachada y en Google Maps para poner un bot; Coexistence elimina esa objeción.
+                             Coexistence                             Cloud API clásico
+ Número                      El que ya usa                           Nuevo o dedicado
+ Contesta desde su celular   ✅                                       ❌
+ Historial                   Se conserva                             Empieza de cero
+ Ideal para                  Negocios que ya atienden por WhatsApp   Líneas 100 % bot, SaaS, soporte dedicado
+
+Qué vendes y cómo operas
+Integración oficial, gestión de plantillas, automatizaciones y agentes de IA, flujos de atención, ventas y
+recuperación. Solo con negocios legítimos y mensajes con propósito real: Meta aprueba rápido lo bien
+hecho y tarda muchísimo en levantar un bloqueo.
+Modelo recomendado: cada cliente con su propia infraestructura, flujos y datos. Tu agencia administra
+e implementa, pero no es dueña de los datos. Es justo lo que Meta espera leer en el cuestionario de
+datos del App Review (5.5).
+Checklist
+☐ Sé que Tech Provider = operar el WhatsApp de otras empresas desde una app propia
+☐ Puedo explicar Coexistence vs Cloud API clásico
+☐ Sé que Meta le cobra al cliente, incluidos mensajes de servicio
+☐ Entiendo el modelo "cada cliente con su infraestructura y sus datos"
+
+
+
+
+     1.2 · Mapa del proceso
+Los 6 bloques
+El error caro aquí es de orden, no técnico, y el panel de Meta no te lo avisa.
+ #     Bloque                                                                                          Módulo
+ ①     Verificar el portafolio del negocio                                                             2
+ ②     Crear la app y llenar su Información básica                                                     3
+ ③     Caso de uso: "Hazte socio" y declararte Tech Provider (irreversible)                            4
+ ④     App Review: 2 videos, 2 textos y un cuestionario                                                5
+ ⑤     Embedded Signup (v5): OAuth, webhooks de cumplimiento, SDK, Coexistence, n8n                    6
+ ⑥     Suscribir la WABA de cada cliente, override y publicar en Live                                  7
+
+
+
+
+                     El mapa del proceso: ① a ④ antes de enviar a revisión, ⑤ y ⑥ durante la espera.
+Tres dependencias duras
+ 1. Sin negocio verificado no hay App Review. Enviar con la verificación pendiente es la principal causa
+    de retraso.
+ 2. Sin Información básica completa no puedes enviar. Meta bloquea con: "Currently ineligible for
+    submission — Your submission is missing data in the following fields: · Icono de la aplicación (1024 x
+    1024) · URL de la Política de privacidad · Categoría".
+ 3. En Development no llegan mensajes reales, aunque veas subscribed_apps: true : solo los webhooks
+    de prueba del panel. Mucha gente depura n8n durante horas cuando el problema es el modo de la
+    app. Para probar antes de publicar: número de prueba + System User (5.1).
+Aprueba primero, construye después
+Meta solo necesita ver (1) un mensaje que sale de tu infraestructura y llega a un WhatsApp y (2) una
+plantilla que se crea en WhatsApp Manager. Para lo primero basta un n8n de dos nodos en tu dominio:
+  [ When clicking 'Execute workflow' ] ──→ [ HTTP Request: POST
+  https://graph.facebook.com/v27.0/<PHONE_NUMBER_ID>/messages ]
+
+
+No necesitas tu SaaS, el Embedded Signup, clientes reales ni System User. Haz ①–④, envía, y monta ⑤–
+⑥ mientras Meta responde.
+  🔄 Actualizado (nov-2026): Graph API va en v27.0. Meta exige al menos una llamada exitosa por
+  permiso en los 30 días previos, y tarda hasta 2 días en registrarse: el POST cubre
+   whatsapp_business_messaging ; para whatsapp_business_management haz un GET
+  /<WABA_ID>/message_templates .
+
+
+Qué tener listo
+Para ①–④: Facebook personal con antigüedad · documento fiscal legible de máximo 3 meses · dominio
+propio con privacidad, términos y eliminación de datos · correo del dominio ( contacto@tuagencia.com ,
+no Gmail) · ícono de 1024×1024 · n8n en n8n.tuagencia.com · OBS Studio (grabarás dos videos de ~90 s;
+no valen capturas).
+Para ⑤–⑥: Cloudflare (gratis) · página en tu dominio para el botón de conexión · workflows completos
+(alta, mensajes, override).
+Tiempos
+ Etapa                                                      Tu trabajo      Espera de Meta
+ Verificación del negocio                                   30 min          Sin plazo publicado
+ App + configuración                                        30 min          —
+ Caso de uso                                                40 min          —
+ Etapa                                                     Tu trabajo       Espera de Meta
+ App Review (con n8n de demo y grabación)                  ~1.5 h           Sin plazo publicado
+ Embedded Signup                                           2–4 h            — (durante la espera)
+
+  🔄 Actualizado (nov-2026): para la verificación del negocio, el propio panel de Meta indica 2 a 10
+  días hábiles (no está en su documentación pública). Para App Review, Meta no publica plazo: los
+  reportes de 2026 hablan de 10 a 20 días por ronda. El curso daba "10 min–14 días" y "2–20 días".
+Al cliente no le prometas "3 días": dile que suele salir en días, pero puede tardar semanas y no se
+acelera.
+Checklist
+☐ Conozco el orden de los 6 bloques y las 3 dependencias
+☐ Tengo (o sé conseguir) los requisitos
+☐ Haré las llamadas por permiso 2+ días antes de enviar
+☐ Ajusté lo que prometo en tiempos
+
+
+
+
+   2.1 · Verifica tu negocio
+Qué es
+La Business Verification confirma que tu portafolio pertenece a un negocio real. Desbloquea WhatsApp
+Business Platform, permisos avanzados, App Review y la operación como Tech Provider, y reduce
+rechazos por datos inconsistentes.
+  ⚠️ No es Meta Verified. Meta Verified es de pago y no desbloquea la API. La verificación del
+  negocio es gratuita y está en el Centro de seguridad.
+
+Dónde se inicia
+Configuración del negocio → Centro de seguridad → Verificación del negocio → Iniciar verificación.
+¿No sale el botón? El portafolio puede figurar como "no elegible" hasta que un producto lo pida: crea la
+app de WhatsApp ligada a él (3.1) y el botón aparecerá en el onboarding de Tech Provider o en
+Información básica → Verificación de la app.
+  Centro de seguridad → Business Verification. Aquí, una verificación iniciada y pendiente de envío. Captura del panel de Meta
+                                  (interfaz en inglés) con IDs, nombres y dominio tapados.
+
+Cómo prepararla
+Meta cruza nombre legal, dirección, teléfono, sitio, ID fiscal y método de confirmación. La fuente de
+verdad es el documento oficial.
+ 1. Documento oficial y vigente con nombre legal y dirección, en la categoría correcta (si Meta marca
+    uno como recomendado, usa ese).
+ 2. Nombre del negocio = nombre legal exacto, carácter por carácter. La marca va en el campo
+    opcional. Es la causa nº 1 de rechazo.
+ 3. Misma dirección en documento, portafolio, sitio y páginas legales; nada prellenado o incompleto.
+ 4. Sitio con SSL y nombre legal y dirección visibles (footer, privacidad, términos).
+ 5. Confirmación por dominio o correo del dominio. Teléfono solo si un documento muestra ese número
+    con el nombre legal.
+ 6. No envíes con datos contradictorios. Agrega un segundo administrador.
+ 7. Si te rechazan: captura el motivo al momento, corrige eso y reenvía.
+Límites de mensajería
+Cuentan usuarios únicos en 24 h móviles a los que el negocio escribe primero, por portafolio.
+Responder no cuenta.
+ Nivel                        Cuándo
+ 250                          Portafolio nuevo
+ 2,000                        Al verificar el negocio o con 2,000 envíos de calidad en 30 días
+ 10K → 100K → ilimitado       Escala por volumen y calidad
+
+  🔄 Actualizado (nov-2026): no son "250 plantillas al día", sino 250 usuarios únicos en 24 h. Aparte,
+  sin verificar, cada cuenta de WhatsApp Business admite hasta 250 plantillas creadas.
+Checklist
+☐ Uso la verificación gratuita, no Meta Verified
+☐ Tengo el botón (o creé la app para que aparezca)
+☐ Nombre legal exacto y dirección idéntica en todos lados
+☐ Sitio con SSL y datos legales visibles
+☐ Confirmación por dominio o correo del dominio
+☐ Segundo administrador agregado
+
+
+
+
+   2.2 · Skill para validar tu portafolio
+meta-business-verification.zip   es una skill de Claude que convierte la verificación en un proceso
+guiado.
+Qué hace
+   Te entrevista para ubicar tu etapa: inicio, sin botón, rechazo, solicitud de más información o revisión
+   en curso.
+   Audita documento, Información del negocio, sitio, correo, teléfono y método de confirmación.
+   Detecta errores típicos: marca como nombre legal, dirección prellenada o incompleta, teléfono sin
+   respaldo, sitio o páginas legales que no coinciden.
+   Te dice qué corregir y qué pegar en cada campo; trae capturas de referencia, plantillas, reglas de
+   coincidencia y scripts para auditar PDFs y sitios.
+  ⚠️ Lee los scripts antes de correrlos y ejecútalos en una carpeta aislada.
+Cuándo usarla
+Antes de enviar, después de un rechazo, cuando falta el botón, o para preparar el portafolio de un
+cliente antes de la API o del App Review (la verificación se puede vender como servicio aparte).
+Checklist
+☐ Conseguí la skill en el curso original y revisé sus scripts
+☐ La corrí sobre mi portafolio y corregí lo marcado
+
+
+
+
+   3.1 · Crea tu app
+  🔑 Requisito: negocio verificado (2.1), o la app sirve para que aparezca el botón. Si ya tienes una
+  app con WhatsApp, pasa a la 3.2.
+El caso de uso y el portafolio ahora se eligen dentro del asistente; ya no se crea una app vacía.
+Pasos
+ 1. developers.facebook.com → Mis aplicaciones → Crear aplicación.
+ 2. Detalles: nombre de tu producto o agencia (lo verá el revisor) y correo de tu dominio.
+ 3. Casos de uso: marca "Conecta con los clientes a través de WhatsApp" (exige portafolio
+    empresarial).
+ 4. Empresa: elige el portafolio de tu empresa, verificado.
+ 5. Requisitos: revisa lo que pide Meta (tabla abajo).
+ 6. Crear aplicación, tras confirmar el portafolio en el resumen.
+  ⚠️ El portafolio dueño queda como proveedor y no puede ser cliente de tu propio Embedded
+  Signup (8.2). Es por diseño.
+
+ Requisito                                  Qué valida                               Dónde
+ Verificación de la empresa                 Que tu empresa es real                   2.1
+ Verificación de acceso                     —                                        Ya no existe
+ Revisión de la aplicación                  Uso y protección de datos                Módulo 5
+
+  🔄 Actualizado (nov-2026): Meta retiró la verificación de acceso el 9-oct-2026. Si ves la tarjeta o
+  el texto "Verificación de la empresa y el acceso", es residuo. El número de pantallas del asistente
+  puede variar.
+
+Tu panel
+Verás "Requisitos y personalización de la aplicación": personalizar el caso de uso de WhatsApp, Inicio
+de sesión con Facebook para empresas, requisitos de pruebas, verificación, revisión de la aplicación y
+publicar. Es tu tablero de control, pero no empieces por el punto 1: primero llena la Información básica
+(3.2), o Meta te bloqueará el envío a revisión al final.
+
+
+
+
+El panel de la app con «App customization and requirements» y el aviso para volverte Tech Provider. Captura del panel de Meta
+                                  (interfaz en inglés) con IDs, nombres y dominio tapados.
+Checklist
+☐ App con el caso de uso de WhatsApp, ligada al portafolio de mi empresa
+☐ Sé que la verificación de acceso ya no existe
+☐ Guardé mi <APP_ID>
+
+
+
+
+   3.2 · Información básica
+  🔑 Requisito: app creada y las 3 páginas legales publicadas en tu dominio.
+Ubica el menú correcto
+No es la "Configuración básica" de Casos de uso → Personalizar (pasos del caso de uso). Es
+Configuración de la aplicación → Información básica, al fondo del menú lateral izquierdo, junto a "Roles
+de la aplicación". Esa ruta es igual en todas las variantes de interfaz.
+Campos
+Ya vienen llenos: App ID (lo usará el SDK en el módulo 6) y App Secret (Mostrar). El secret verifica la
+firma de los webhooks (6.6): guárdalo en .env , nunca en un chat ni en un repo.
+ Campo                          Qué poner
+ Nombre para mostrar            Lo ve tu cliente al autorizar. Sin "WhatsApp", "Facebook", "FB", "Instagram" ni
+                                "Meta"
+ Espacio de nombres             Corto, sin espacios: tuagencia-wa
+ Dominios de la aplicación       tuagencia.com , sin https:// ni rutas
+
+ Correo electrónico de          Del dominio (Meta desconfía de Gmail/Hotmail)
+ contacto
+ URL de la Política de          🔴 Obligatoria, pública y rápida
+ privacidad
+ URL de las Condiciones del     Tu página de términos
+ servicio
+ Eliminación de datos de        Página de instrucciones (lo simple) o URL de devolución de llamada, un webhook
+ usuario                        (lo correcto, 6.5)
+ Icono de la aplicación         🔴 1024×1024, JPG/GIF/PNG, máx. 5 MB
+ Categoría                      🔴 Bots de Messenger para empresas
+ Propósito de la aplicación     Clients
+
+  https://tuagencia.com/politica-privacidad
+  https://tuagencia.com/condiciones-servicio
+  https://tuagencia.com/eliminacion-datos
+
+
+
+  ⚠️ El revisor abre las URLs. Nada de la home ni un enlace a Facebook: si están caídas, lentas o no
+  hablan de datos de WhatsApp, te rechazan y pierdes una ronda completa.
+
+  🔄 Actualizado (nov-2026): falta en el curso el App Purpose = Clients, obligatorio para Live. Meta
+  acepta íconos de 512 a 1024 px, pero el bloqueo pide 1024×1024: sube ese.
+  App settings → Basic: dominio, correo de contacto, las tres URLs, ícono y categoría. Captura del panel de Meta (interfaz en
+                                         inglés) con IDs, nombres y dominio tapados.
+
+Bloque "Portfolio comercial" y guardar
+   Verificación del negocio: debe decir Verificado.
+   Comprobación del uso de datos: certificación anual firmada por un admin. Agéndala: no hay
+   prórroga y, si se vence, Meta puede desactivar la app. También aparece como "Acción requerida".
+  🔄 Actualizado (nov-2026): la "Verificación del acceso" (que el curso decía que tardaba 5 días) ya
+  no existe; si aparece, es residuo.
+Presiona Guardar cambios. Si lo dejas incompleto, todo el App Review avanzará hasta el botón de enviar
+y ahí verás "Currently ineligible for submission" con los campos faltantes (ícono 1024 x 1024,
+privacidad, categoría). Un ícono de 512 "que se veía bien" puede rebotar.
+Checklist
+☐ App ID guardado; App Secret en .env
+☐ Nombre sin marcas de Meta, espacio de nombres y dominio sin https://
+☐ Correo del dominio y 3 URLs legales probadas en el navegador
+☐ Ícono 1024×1024, categoría Bots de Messenger para empresas, App Purpose Clients
+☐ Comprobación anual del uso de datos agendada
+☐ Cambios guardados
+   3.3 · Delegado RGPD
+¿Te aplica?
+Más abajo en Información básica está el delegado de protección de datos. El RGPD obliga a ciertas
+empresas con actividad en la UE a designar uno, y sus datos se muestran públicamente en Facebook.
+ Situación                                              ¿Llenarlo?
+ Empresa registrada en la UE                            ✅ Sí
+ Clientes o usuarios en la UE (p. ej., España)          ✅ Sí
+ Solo Latinoamérica                                     ⚪ Opcional ("Nombre" es opcional y no bloquea el envío)
+
+  🔄 Actualizado (nov-2026): Meta lo exige para publicar en Live si haces negocio en la UE, no para
+  enviar a App Review. Si piensas atender Europa algún día, llénalo ya: son 2 minutos.
+
+
+
+
+La sección del delegado de protección de datos (vacía: llénala si atiendes la UE). Captura del panel de Meta (interfaz en inglés)
+                                           con IDs, nombres y dominio tapados.
+
+Qué poner
+Regla de oro: los mismos datos de la verificación del portafolio. Meta cruza información y las
+diferencias te complican después.
+ Campo                                                         Qué poner
+ Nombre (Opcional)                                             El responsable de datos; en agencia chica, tú
+ Correo electrónico                                            Uno que sí revises (pueden llegar solicitudes reales),
+                                                               de tu dominio
+ Dirección postal, Ciudad/distrito, Estado/provincia/región,   Exactos como en el documento fiscal
+ Código postal
+ Apartamento/oficina (Opcional)                                Solo si viene en el documento
+ Country                                                       País de registro legal
+
+  ⚠️ Estos datos son públicos. Si no quieres exponer tu domicilio, registra el negocio con dirección
+  comercial.
+Presiona Guardar cambios.
+Checklist
+☐ Determiné si me aplica el RGPD
+☐ Si aplica: nombre, correo y dirección idéntica a la verificación
+☐ Sé que los datos son públicos y que es requisito para Live en la UE
+☐ Cambios guardados
+Parte 2 · Caso de uso de WhatsApp y App Review
+Módulos 4 y 5: eliges el camino correcto en el caso de uso de WhatsApp, declaras tu app como Tech
+Provider y preparas y envías el App Review con sus dos videos.
+
+
+   4.1 · API vs Hazte socio
+Antes: app con Información básica completa (3.1 a 3.3).
+Paso 1. En el panel de tu app pulsa "Personaliza el caso de uso Conectar con los clientes a través de
+WhatsApp" (o Casos de uso → Personalizar). Llegas a Información general.
+
+
+
+
+Overview del caso de uso con «Become a Partner» elegido y los cuatro pasos: el 2 dice «Not required for partners». Captura del
+                           panel de Meta (interfaz en inglés) con IDs, nombres y dominio tapados.
+Paso 2. Elige "Hazte socio". De esta elección depende todo lo demás:
+   Integrar con API: para el negocio que automatiza su propio número (la clínica, la óptica).
+   Hazte socio ✅ : para quien opera el WhatsApp de otros negocios en su nombre. Es el modelo Tech
+   Provider.
+Puedes alternar entre ambos sin consecuencias; lo irreversible llega en la 4.5.
+Paso 3. Lee el diagrama "Activos que necesitarás o crearás".
+  Cuenta de Facebook
+   ├ Aplicación de Meta → Webhooks
+   └ Porfolio empresarial
+       ├ WABA de prueba
+       ├ WABA: número, plantillas, método de pago
+       ├ Usuario del sistema
+       ├ Verificación de empresa
+       └ Administración de clientes      ← solo en "Hazte socio"
+           ├ Integración de registro insertado (Embedded Signup)
+           └ WABA del cliente: sus números y plantillas
+
+
+
+La rama Administración de clientes es la diferencia entre los dos modelos, y todo el módulo 6 sirve
+para construirla. Tip: este diagrama explica en segundos, en una llamada de venta, por qué tu servicio
+no es "conectar un bot".
+
+
+
+
+El diagrama de activos: la rama «Client Management» solo aparece en «Become a Partner». Captura del panel de Meta (interfaz
+                                         en inglés) con IDs, nombres y dominio tapados.
+Paso 4. Tu ruta entre los pasos que muestra Meta:
+ Paso                                                           Tiempo según Meta                ¿Te aplica?
+ Paso 1. Pruébala                                               5 min                            Sí (4.2)
+ Paso 2. Configuración de producción                            20 min                           No (4.3)
+ Paso 3. Verificación de la empresa                             5 min                            Ya hecho (4.4)
+ Paso                                                 Tiempo según Meta             ¿Te aplica?
+ Conviértete en proveedor de tecnología               30 min                        Sí, el clave (4.5)
+El menú lateral puede verse agrupado (Información general · Configuración básica · Hazte socio · Más
+herramientas) o en lista (Permisos y funciones, Inicio rápido, Configuración de la API, Configuración,
+Incorporación de proveedores de tecnología independientes, Creador de registro insertado,
+Soluciones para socios, Migrar clientes, Recursos). Es cosmético: guíate por el nombre del paso.
+  🔄 Actualizado (nov-2026): la documentación oficial describe la variante en lista; en inglés el
+  paso clave se llama Tech Provider onboarding.
+Checklist
+☐ Entré a Casos de uso → Personalizar → Información general
+☐ Seleccioné Hazte socio
+☐ Entiendo la rama "Administración de clientes"
+☐ Sé qué pasos me tocan y qué menú tengo
+
+
+
+
+   4.2 · Prueba el número demo
+Antes: "Hazte socio" seleccionado. No te lo saltes: te da un número de prueba gratis que funciona sin
+publicar la app (lo necesitas para el video de la 5.2) y los IDs que usarás en casi todas las llamadas.
+Paso 1. En Paso 1. Probar Meta te asigna un número +1 555 … sin costo ni tarjeta. Anota:
+ Dato                                           Uso
+ Phone Number ID <PHONE_NUMBER_ID>              Envío: /{phone_number_id}/messages (5.1, 7.1)
+ WABA ID <WABA_ID>                              Webhooks: /{waba_id}/subscribed_apps (7.3)
+
+  🔄 Actualizado (nov-2026): API Setup ahora llama al WABA ID Messaging account ID; es el mismo
+  dato.
+Step 1. Try it out: el número de prueba, su Phone Number ID y su Messaging account ID, y el botón para generar el token. Captura
+                             del panel de Meta (interfaz en inglés) con IDs, nombres y dominio tapados.
+Paso 2. Pulsa "Generar identificador" (o "Generar identificador de acceso"): token temporal de unas 24
+h, suficiente para probar y grabar. Para clientes reales usarás el token de cada cliente, que sale del
+canje del code del Embedded Signup (6.9).
+Paso 3. El número de prueba solo escribe a números autorizados. En Destinatario → Administrar lista de
+números de teléfono agrega tu celular y confirma el código que llega por WhatsApp.
+Paso 4. Manda hello_world con el botón "Enviar mensaje" o con el cURL que arma el panel (terminal,
+Postman o nodo HTTP Request de n8n):
+  curl -i -X POST \
+    https://graph.facebook.com/v27.0/<PHONE_NUMBER_ID>/messages \
+    -H 'Authorization: Bearer <TOKEN>' \
+    -H 'Content-Type: application/json' \
+    -d '{ "messaging_product": "whatsapp", "to": "<TU_NUMERO>", "type": "template", "template": {
+  "name": "hello_world", "language": { "code": "en_US" } } }'
+
+
+
+   🔄 Actualizado (nov-2026): el curso usa v25.0 (aún funciona); la versión actual de Graph API es
+   v27.0. Si tu panel muestra otra, usa esa.
+Paso 5. Abajo está "Comprobar webhooks de prueba". Mientras la app no esté publicada, solo recibirás
+estos eventos de prueba; los mensajes de clientes reales no llegan (7.2).
+Checklist
+☐ Número de prueba, Phone Number ID y WABA ID anotados
+☐ Token temporal generado
+☐ Mi celular registrado como destinatario
+☐ hello_world recibido en mi WhatsApp
+
+
+
+
+    4.3 · Configuración producción
+Con "Hazte socio" activo, el Paso 2. Configuración de producción agrega: "No es obligatorio para los
+socios." Sáltalo:
+ Pide                           Por qué no te aplica
+ Registrar tu número            Operarás números de clientes, que entran por Embedded Signup
+ Método de pago                 Cada cliente paga desde su portafolio
+ Webhooks de producción         Los harás por cliente, con override (7.4)
+ Enviar un mensaje              Ya lo hiciste en la 4.2
+
+Excepción: si quieres un número propio de agencia en Cloud API (tu bot de ventas), regístralo aquí con
+tarjeta. Ese número no puede entrar por tu propio Embedded Signup al portafolio dueño de la app;
+Meta lo bloquea (8.2).
+    ⚠️ Las palomitas verdes hacen creer que hay que completar todo. Mucha gente pierde una tarde
+    registrando un número y una tarjeta que nunca usa.
+Checklist
+☐ Vi la frase "No es obligatorio para los socios"
+☐ Decidí si necesito número propio de agencia
+☐ Ruta clara: Paso 1 → Paso 3 → Conviértete en proveedor
+
+
+
+
+    4.4 · Verificación empresa
+Esta lección repite la 2.1: el procedimiento completo está en la Parte 1 de esta guía. Aquí solo confirma
+que el panel reconoce tu verificación: portafolio Verificado (3.2) y Verify your business en Aprobado
+(4.5). Es la Business Verification gratuita, no Meta Verified.
+Checklist
+ ☐ Portafolio Verificado (si no, vuelve a la 2.1)
+   4.5 · Hazte Tech Provider
+Antes: 3.1 a 4.4 completas.
+  ⚠️ Irreversible. La primera vez puede salir un modal preguntando si darás servicio a otras
+  empresas. Responde "Sí, soy proveedor de tecnología": la app queda como Tech Provider para
+  siempre (si luego necesitas otra cosa, crea otra app). A veces no hay confirmación visible: no lo
+  pulses de nuevo, revisa si el flujo avanzó. El modal sale una vez por app.
+
+  🔄 Actualizado (nov-2026): el 9-oct-2026 Meta retiró la verificación de acceso para Tech
+  Providers. Toda app nueva nace como Direct Integrator; este paso (o pedir permisos avanzados)
+  es lo que la vuelve Tech Provider.
+Paso 1. Hazte socio → "Hacerte proveedor de tecnología" abre "Incorporación como un proveedor de
+tecnología independiente", con barra de progreso y dos bloques.
+
+
+
+
+Al entrar a «Become Tech Provider» aparece esta presentación antes de los pasos de incorporación. Captura del panel de Meta
+                                  (interfaz en inglés) con IDs, nombres y dominio tapados.
+Paso 2. Bloque 1: Verify your business debe decir Aprobado. Si no, detente y resuélvelo.
+Paso 3. Bloque 2, tu tablero del App Review:
+ Tarea                                          Contenido                                            Lección
+ Review your app settings                       Ícono, política de privacidad, categoría             3.2
+ Record video documentation                     Un "Mostrar instrucciones" por permiso               5.2, 5.3
+ Submit documentation for App Review            "Editar revisión de la aplicación" y estado          5.5
+
+Acceso avanzado a whatsapp_business_messaging = enviar mensajes a clientes; a
+ whatsapp_business_management = incorporar clientes y administrar sus activos. Son los dos permisos de
+WhatsApp que necesitas; nada "por si acaso".
+   🔄 Actualizado (nov-2026): el curso dice pedir solo esos dos. Excepción: public_profile . El
+   Embedded Signup corre sobre Facebook Login for Business, que necesita public_profile en
+   acceso avanzado para que clientes sin rol en tu app completen el flujo en Live. Si el panel lo
+   agrega, no lo borres (5.4). En un caso real se envió junto con los otros dos y se aprobó.
+Paso 4. Más abajo: Registro insertado alojado por Meta → Generar enlace, para dar de alta clientes sin
+código (6.2).
+   🔄 Actualizado (nov-2026): el Hosted Embedded Signup oficial ("Zero integration onboarding")
+   vive en WhatsApp → Quickstart → View onboarding, solo da de alta en Cloud API y no menciona
+   coexistencia. El enlace de la 6.2 sale del Embedded Signup Builder: son dos herramientas
+   distintas.
+Checklist
+☐ App declarada como proveedor de tecnología
+☐ "Verify your business" en Aprobado
+☐ Ubiqué las tres tareas del bloque 2 y "Generar enlace"
+☐ Sé qué permisos pedir (dos de WhatsApp + public_profile si aparece)
+
+
+
+
+   4.6 · Skill verificación empresa
+Es la misma skill de la 2.2: está en la Parte 1 (úsala también con el portafolio de cada cliente).
+Checklist
+☐ Revisé la skill en la Parte 1
+   5.1 · Entorno de demostración
+Antes: número de prueba e IDs (4.2).
+ ✅ Necesitas                                                 ❌ No necesitas
+ n8n (o tu backend) en tu dominio                            Tu producto terminado
+ Número de prueba de Meta                                    Número de producción
+ Un Bearer token (el temporal sirve)                         Clientes reales
+ Grabador de pantalla (OBS, gratis)                          Embedded Signup publicado
+ Tu WhatsApp para recibir
+
+Pasas App Review sin haber construido tu producto: basta un workflow de dos nodos. Envía en cuanto
+tengas los videos y avanza el módulo 6 mientras esperas.
+¿Por qué n8n y no la API Setup tool? Tu texto (5.4) dirá que operas con flujos propios en tu
+infraestructura; ver n8n.tuagencia.com lo respalda, un botón del panel de Meta no.
+  🔄 Actualizado (nov-2026): Meta acepta oficialmente grabar el cURL de API Setup (messaging) y
+  WhatsApp Manager (management). Ambas rutas valen; la de n8n además prueba tu
+  infraestructura y cuenta como llamada a la API de tu app.
+Paso 1. El workflow. n8n en dominio propio visible (nunca localhost ni túnel): la barra de direcciones es
+evidencia.
+  [ When clicking 'Execute workflow' ] ──→ [ Enviar mensaje whatsapp ] (HTTP Request)
+
+
+Nómbralo claro ("Demo envío mensaje whatsapp"). Nodo HTTP:
+ Campo                 Valor
+ Method                POST
+ URL                    https://graph.facebook.com/v27.0/<PHONE_NUMBER_ID>/messages
+
+ Send Headers          ON → Authorization = Bearer <TOKEN>
+ Send Body             ON → JSON
+
+  {
+      "messaging_product": "whatsapp",
+      "to": "<TU_NUMERO_CON_LADA_INTERNACIONAL>",
+      "type": "template",
+      "template": { "name": "hello_world", "language": { "code": "en_US" } }
+  }
+
+
+hello_world    viene aprobada de fábrica.
+  🔄 Actualizado (nov-2026): el curso usa v25.0 ; usa v27.0.
+Paso 2. Token. Configuración de la API → "Generar identificador de acceso" y pégalo en el header. Dura
+~24 h; si grabas otro día, genera otro. Queda parcialmente visible en el video: al terminar, regenéralo o
+difumínalo.
+Paso 3. Prueba antes de grabar. Si llega el mensaje, llegará en la toma. Tu número debe seguir en
+destinatarios de prueba.
+Paso 4. Grabación. 1080p, 30 fps. Abiertos: n8n, WhatsApp Web con sesión y WhatsApp Manager (video
+2). Los videos aprobados del curso duraban 90 y 106 s, sin cortes y narrados.
+  💡 En un caso real los videos se grabaron con Playwright, narración generada con say de macOS
+  y token desenfocado: si Meta pide otro, se regraba en minutos.
+¿Usuario del sistema? Da un token que no caduca, pero sobre tu portafolio; no opera la WABA de un
+cliente. Según el curso no hace falta para grabar ni para operar clientes; sí para números
+preverificados (Meta lo exige) y para un número propio de agencia 24/7.
+  🔄 Actualizado (nov-2026): el Hosted Embedded Signup oficial también pide token de sistema y
+  App Secret. Y si tu texto dice que usas token de sistema, graba con ese token.
+Cómo crearlo: Business Settings → Usuarios del sistema → Añadir (rol Admin) → asigna con Acceso
+total la app (Administrar la aplicación) y la WABA (Mensajes) → Generar identificador con tu app y los
+scopes whatsapp_business_messaging y whatsapp_business_management . Cópialo en ese momento: no se
+vuelve a mostrar.
+Checklist
+ ☐ n8n en mi dominio, visible
+ ☐ Workflow con nombre claro, URL v27.0, Bearer y hello_world
+ ☐ Token vigente y mi número en destinatarios
+ ☐ Envío de prueba exitoso
+ ☐ Grabador a 1080p y ventanas listas
+   5.2 · Video messaging
+El revisor solo ve tu video. No explora tu app. El error más común: grabar el Embedded Signup
+(conectar número, QR, IDs) creyendo que eso demuestra el permiso. Conectar no es usar. En un caso
+del curso el rechazo dijo:
+  "your submitted screencast didn't showcase the functionality or usage of the requested
+  permission as you mentioned in your use case details."
+Se regrabó mostrando el permiso en acción y aprobó.
+Lo que pide Meta (en Record video documentation → "Mostrar instrucciones"): un video único donde
+se vea tu app enviando el mensaje y WhatsApp (web o móvil) recibiéndolo. Las dos mitades son
+obligatorias.
+Guion (90 s):
+ Tiempo    En pantalla                       Narración
+ 0:00–     n8n con el workflow               Quién eres, tu agencia, qué demostrarás
+ 0:15
+ 0:15–     Zoom a la barra de direcciones    Es tu instancia y tu infraestructura
+ 0:35
+ 0:35–     Nodo HTTP abierto                 Header Authorization: Bearer … ; body con
+ 0:55                                         messaging_product , to , type: template , template.name:
+                                             hello_world
+
+ 0:55–     WhatsApp Web, chat del número     El mensaje recién llegado; déjalo unos segundos
+ 1:15      de prueba ("Cuenta de empresa")
+ 1:15–     Nodos en verde, "1 item"          Resumen en una frase
+ 1:30
+
+Opcional: abre con ~15 s de tu página mínima de Embedded Signup en Development (login y permiso
+otorgado), que es lo que la guía oficial de screencasts pide ver.
+Formato: 1080p, sin cortes, menos de 2 min. Lo que aprobó: narración en español, subtítulos grandes
+quemados y cámara PIP en la esquina (estos tres, opcionales). Hubo también un rechazo en español,
+pero por no mostrar el uso, no por el idioma.
+  🔄 Actualizado (nov-2026): la guía oficial pide 1080p o más, interfaz en inglés o subtítulos en
+  inglés, y no depender del audio. Contradicción conocida: en su curso SaaS, el mismo autor dice
+  que los revisores no escuchan el audio y graba sin audio con rótulos en inglés; en el de Agencia
+  narra. Rótulos en inglés + narración cubren ambos casos.
+Checklist
+☐ Dominio de n8n legible
+☐ Configuración del nodo visible (header y body)
+☐ Ejecución del envío
+☐ Mensaje llegando a WhatsApp (innegociable)
+☐ Cierre con nodos en verde
+☐ Narración + rótulos en inglés; 1080p, sin cortes, < 2 min
+☐ Token rotado al terminar
+
+
+
+
+   5.3 · Video management
+whatsapp_business_management   administra los activos de WhatsApp de tus clientes: plantillas, números,
+webhooks. Meta pide llamadas de prueba a la API y un video aparte creando una plantilla. Son dos
+archivos distintos. Este se hace todo en WhatsApp Manager, sin n8n.
+  ⚠️ La llamada de prueba cuenta. En un caso real se hizo en Graph API Explorer con la app
+  seleccionada ( GET /<WABA_ID>/message_templates ) y Meta tardó hasta 24 h en marcarla completa.
+  Hazla el primer día. Las llamadas de management que haga tu n8n con tu app también se
+  registran.
+Guion (106 s):
+ Tiempo En pantalla
+ 0:00– WhatsApp Manager → Plantillas de mensaje → Administrar plantillas
+ 0:20   ( business.facebook.com/latest/whatsapp_manager/message_templates ). Menciona la cuenta del
+        selector ("Test WhatsApp Business Account") y muestra hello_world (Servicio, English US, Activa)
+ 0:20– Crear plantilla → "Configura tu plantilla"
+ 0:35
+ 0:35– Marketing · Servicio · Autenticación → Marketing → Predeterminado. Explica la elección y señala la Vista
+ 0:50   previa
+ 0:50– Nombre (p. ej. demo_aprobacion ), idioma (p. ej. Spanish (MEX)), tipo de variable, encabezado opcional y
+ 1:20   cuerpo, narrando cada campo mientras la vista previa cambia
+ 1:20–  Enviar a revisión
+ 1:30
+ 1:30–  Remate: de vuelta en la lista, tu plantilla en "En revisión" junto a hello_world Activa
+ 1:46
+El remate equivale al "mensaje llegando": prueba que la plantilla quedó en la WABA. Meta revisa
+plantillas en hasta 24 h; para el video basta "En revisión". En el caso real de la clase se usó categoría
+Utility y también aprobó. Mismo formato que el video 1.
+
+
+
+
+   WhatsApp Manager → Manage templates en la cuenta de prueba (fíjate en el tope: 5 de 250). Captura del panel de Meta
+                              (interfaz en inglés) con IDs, nombres y dominio tapados.
+
+  ⚠️ El curso adjunta un video de ~3 min que muestra un envío: no lo uses de modelo para este
+  permiso.
+Variante por API (opcional): POST https://graph.facebook.com/v27.0/<WABA_ID>/message_templates ,
+mostrando la respuesta con el id y luego la plantilla en WhatsApp Manager. Sólida, pero más lenta de
+grabar.
+Plan B tras un rechazo (si ya tienes app): una pantalla "App Review Console" con pasos numerados
+visibles: 1. Connect a business number · 2. Create a message template · 3. Read template status · 4.
+Send a live message using the template. Interfaz en inglés, narra cada botón y termina con la entrega
+en WhatsApp. Así se destrabó un caso rechazado.
+Checklist
+ ☐ Archivo distinto del video 1
+ ☐ WhatsApp Manager, cuenta seleccionada y lista inicial visibles
+ ☐ Plantilla construyéndose campo por campo
+ ☐ Clic en "Enviar a revisión"
+☐ Plantilla nueva en "En revisión"
+☐ Llamada de prueba hecha con 24 h de anticipación
+☐ 1080p, sin cortes, < 2 min
+
+
+
+
+    5.4 · Textos de justificación
+El video pesa más que el texto: en el curso hay un caso aprobado con los textos de los dos permisos
+intercambiados. Aun así, aplica la regla de oro: cada afirmación del texto debe verse en el video; si algo
+no se ve, quítalo o grábalo.
+    💡 Prepara todos los textos en un archivo antes de abrir el formulario. En un caso real fue clave:
+    una vez enviada, la solicitud no se edita ni se cancela.
+Plantilla para whatsapp_business_messaging (adáptala a tu video):
+  <AGENCY_NAME> is a WhatsApp Tech Provider. We build and run automated
+  WhatsApp workflows for small businesses on infrastructure we host
+  ourselves (n8n at n8n.tuagencia.com).
+
+  We use whatsapp_business_messaging to send messages on behalf of each
+  client from the client's own WhatsApp Business number: appointment
+  reminders, order confirmations and automated replies. Outside the 24-hour
+  service window we only send Meta-approved templates, and only to contacts
+  who opted in. Recipients can opt out at any time.
+
+  The attached video shows our n8n workflow calling the Cloud API
+  (/<PHONE_NUMBER_ID>/messages) with the hello_world template and the
+  message arriving in WhatsApp Web.
+
+  This integration runs server-to-server with an access token, so no
+  end-user Facebook login appears in the recording.
+
+
+Plantilla para whatsapp_business_management :
+  Clients connect their own WhatsApp Business Accounts to <AGENCY_NAME>
+  through Meta's official Embedded Signup. We use
+  whatsapp_business_management to manage those client-owned assets on their
+  behalf: creating and checking message templates, reading phone number
+  status, and subscribing our app to each account's webhooks.
+
+  Templates are later used in the client's automated flows (confirmations,
+  reminders, notifications). We only store the IDs we need (WABA ID and
+  Phone Number ID) and keep data to a minimum.
+
+  The attached video shows a template being created in WhatsApp Manager,
+  submitted for review, and listed as "In review" on the account.
+Ajusta la línea del token según el que se vea en tu video (temporal o de sistema).
+Si usas el texto que sugiere la IA de Meta ("Dear App Review Team… Sincerely, [Your Name]"): quita
+ [Your Name] , borra las líneas "Note:" y agrega una o dos frases que lo amarren a tu video (tu n8n, tu
+plantilla, el mensaje que llega).
+Ingredientes de un texto en inglés que aprobó: Embedded Signup oficial · guardado seguro de Account
+ID y Phone Number ID · solo plantillas aprobadas · opt-in · nada de mensajes no solicitados ·
+minimización de datos · URL del sitio y domicilio de la empresa.
+Carga:
+ 1. Revisión de la aplicación → Solicitudes (o "Record video documentation" de la 4.5).
+ 2. whatsapp_business_messaging : texto, video 1, casilla de uso permitido, Guardar.
+ 3. whatsapp_business_management : texto, video 2, casilla, Guardar.
+  ⚠️ Comprueba que cada video quedó en su permiso.
+
+
+
+
+ Permissions and features: cada permiso con sus llamadas a la API y su estado «Ready for testing». Captura del panel de Meta
+                                  (interfaz en inglés) con IDs, nombres y dominio tapados.
+Lista de permisos: si aparece business_management u otro que no usas, bórralo con el ícono de basura;
+pedir de más es causa documentada de rechazo (8.2).
+  🔄 Actualizado (nov-2026): el curso dice borrar también public_profile . No lo borres: Facebook
+  Login for Business (base del Embedded Signup) exige acceso avanzado a public_profile antes
+  de pasar a Live. Borrarlo solo lo saca del envío y lo deja en Standard. Llena su tarjeta con algo
+  breve, por ejemplo: "public_profile is used only by Facebook Login for Business during Embedded
+  Signup to identify the business admin who connects their WhatsApp account. We do not store
+  it."
+Checklist
+☐ Textos preparados en un archivo
+☐ Ambos textos adaptados a lo que muestra cada video
+☐ Sin [Your Name] ni "Note:"
+☐ Video 1 en messaging, video 2 en management, casillas marcadas
+☐ Sin permisos sobrantes ( public_profile se queda, con su texto)
+
+
+
+
+   5.5 · Datos y envío a revisión
+Paso 1. "Revisa la configuración de la aplicación" debe mostrar en verde ícono, política de privacidad y
+categoría (3.2). Si algo sale en rojo, el botón de enviar no se habilita.
+Paso 2. Cuestionario de datos.
+  🔄 Actualizado (nov-2026): son 8 preguntas fijas: ¿usas procesadores? (sí/no), cuáles, categoría
+  y países; responsable del tratamiento y su país; solicitudes de autoridades de seguridad nacional
+  en 12 meses; y políticas ante ellas (las cuatro casillas del Paso 3).
+   Procesadores. Meta cuenta a todo proveedor, incluso empresas tuyas, con acceso a "Platform
+   Data", que incluye tokens y el App Secret. El curso responde No si cada cliente tiene su n8n en su
+   propio VPS y tú no centralizas nada. Si guardas tokens o mensajes en un servidor central o un
+   proveedor de IA los lee, decláralos con categoría y países, y nómbralos igual en tu aviso de
+   privacidad. Declarar varios LLM o países no es rechazo automático (en el curso aprobó un caso con
+   cuatro LLM, uno en China, y hosting en Lituania), pero declara solo lo que está en producción.
+   Rol. El curso dice que no eres encargado del tratamiento si cada cliente controla sus datos. Si hay
+   campo de explicación, escribe algo como: "Actuamos como proveedor técnico; cada cliente es
+   titular de su número, su infraestructura y su información". Debe cuadrar con lo que declaraste en
+   procesadores.
+   🔴 Responsable del tratamiento: la razón social exacta con la que verificaste el portafolio, nunca tu
+   marca. Si eres persona física con actividad empresarial, tu nombre completo como en tu
+   constancia fiscal. Cópiala de Información del negocio. (Un envío del curso puso la marca y aprobó,
+   pero no lo repitas.)
+   País del responsable: el de registro legal o residencia fiscal.
+   Autoridades en 12 meses: No, salvo un caso legal real.
+Paso 3. Marca las cuatro casillas: Revisión legal, Impugnación, Minimización de datos, Documentación.
+Paso 4. Revisión final: sin campos vacíos ni alertas rojas; textos coherentes con los videos (si dices
+que creas plantillas desde tu app y el video usa WhatsApp Manager, se nota); llamada de prueba
+marcada como completada.
+Paso 5. Pulsa Enviar a revisión. Los permisos quedan En revisión. A partir de aquí no se edita ni se
+cancela.
+Checklist
+☐ Configuración en verde
+☐ Procesadores según dónde viven tokens y datos
+☐ Responsable = razón social exacta, con su país
+☐ Autoridades: No; cuatro compromisos marcados
+☐ Enviado
+
+
+
+
+   5.6 · Después del envío
+Tiempo. El curso citaba "3 a 5 días hábiles" y medía 1 a 6 días en apps propias, hasta ~20 en apps de
+clientes, y ~3 días cuando hay rechazo (el reenvío reinicia el reloj).
+   🔄 Actualizado (nov-2026): Meta no publica plazo para App Review. Los reportes de 2026 hablan
+   de 10 a 20 días por ronda; en un caso real fueron ~18 días (y el panel fechó el envío dos semanas
+   tarde). Planea 2 a 3 semanas y nunca le prometas a un cliente un plazo corto.
+Mientras esperas: no toques la solicitud. Solo puede haber una pendiente por app, y 5 rechazos en 7
+días limitan tus envíos. Avanza el módulo 6 (Facebook Login for Business, webhooks de cumplimiento,
+código del sitio, workflows): nada depende de la aprobación.
+Si aprueban: verás Acceso avanzado y podrás operar WABAs ajenas y dar de alta clientes. ⚠️ Falta
+publicar la app (Development → Live) para recibir webhooks de clientes reales (7.5).
+Si rechazan:
+ 1. Copia literal el apartado de política (p. ej. 1.6 "Crear un producto de confianza") y la nota del revisor.
+ 2. Diagnostica:
+ Motivo                                        Causa                      Solución
+ "didn't showcase the functionality or usage   El video mostró el         Regraba con el mensaje llegando / la
+ of the requested permission"                  onboarding                 plantilla creándose
+ Motivo                                   Causa                        Solución
+ Política de privacidad inaccesible       No carga, es lenta o no      Arréglala y pruébala desde otro país
+                                          menciona WhatsApp
+ Configuración incompleta                 Faltan activos, webhooks o   Repasa módulos 3 y 4
+                                          conexiones
+ Verificación no aprobada                 Enviaste antes de tiempo     Espera "Aprobado" y reenvía
+ Permisos innecesarios                    Pediste algo que no usas     Quítalo (8.2); public_profile se
+                                                                       queda
+
+ 3. Corrige una sola cosa por intento, para saber qué funcionó.
+ 4. Reenvía con la corrección; reenviar sin cambios solo suma rechazos.
+En los casos del curso, el único rechazo fue por el video. Si tu screencast demuestra el permiso en
+acción, tienes casi todo ganado.
+Checklist
+☐ Expectativa de 2–3 semanas
+☐ No toco la solicitud y avanzo el módulo 6
+☐ Sé que falta publicar la app al aprobar (7.5)
+☐ Tengo claro el protocolo de rechazo y el límite de reenvíos
+Parte 3 · Embedded Signup y coexistencia
+Aquí armas el botón con el que un cliente conecta su WhatsApp a tu plataforma sin compartirte
+contraseñas. Puedes construir todo el bloque mientras Meta revisa tu app; solo el uso con clientes
+reales espera a la App Review.
+
+
+   6.1 · Cómo funciona Embedded Signup
+Objetivo: entender qué pasa desde que el cliente pulsa «Conectar mi WhatsApp» hasta que puedes
+mandar mensajes en su nombre.
+Embedded Signup es el flujo oficial de Meta para Tech Providers: el cliente autoriza a tu app desde tu
+sitio, con su propio Facebook. Conserva su número, puede seguir contestando a mano en la app de
+WhatsApp Business (con coexistencia) y tú le automatizas mensajes, bots e IA en n8n. Para ti se
+acaban los accesos manuales y la configuración cuenta por cuenta.
+El recorrido
+ 1. El cliente abre https://tuagencia.com/embedded-whatsapp?client=<ID_CLIENTE> y pulsa el botón.
+ 2. Se abre Facebook Login for Business e inicia sesión con su cuenta.
+ 3. Escribe su número; elige o crea su portafolio y su cuenta de WhatsApp Business (WABA).
+ 4. Conecta el número: con Coexistence escanea un QR desde su app; con Cloud API verifica por SMS o
+    llamada.
+ 5. Meta devuelve a tu página un code (callback de FB.login ) y eventos WA_EMBEDDED_SIGNUP (por
+      window.postMessage ).
+ 6. Tu página reenvía ambos a n8n, que canjea el code por el token y guarda IDs y token.
+  🔄 Actualizado (nov-2026): en las versiones nuevas (flujo «Phone Number First») el cliente
+  escribe primero su número y después elige activos. Si el número ya está en WhatsApp Business,
+  arranca la coexistencia con un QR. El rollout sigue, así que algunos clientes aún ven el orden
+  anterior.
+
+Lo que vas a construir
+ Pieza                                                                                      Lección
+ Ajuste de Facebook Login ( config_id ): permisos y activos que pide el flujo               6.3
+ OAuth y dominios: autorizan a tu sitio a recibir la respuesta                              6.4
+ Pieza                                                                                      Lección
+ Webhooks de desautorización y eliminación (cumplimiento)                                   6.5 y 6.6
+ Página con botón y SDK                                                                     6.7
+ Coexistencia                                                                               6.8
+ Workflows de n8n: recibir el code , canjearlo y guardar                                    6.9
+
+Hay también un enlace alojado por Meta, sin código, con limitaciones (6.2).
+Dos confusiones comunes
+   Los eventos del onboarding no llegan directo a n8n. El camino es Meta → postMessage → tu página →
+   fetch → n8n . Tu página es intermediaria obligatoria. Los webhooks de mensajes sí van directo de
+   Meta a tu endpoint (módulo 7).
+   El cliente lo identificas tú. Meta no conoce tus nombres internos; pasas ?client= en la URL y tu
+   JavaScript lo pega a cada envío (6.7).
+Checklist
+☐ Entiendo el recorrido, incluido el orden «Phone Number First».
+☐ Sé qué seis piezas voy a construir.
+☐ Tengo claro que es Meta → mi página → n8n.
+☐ Sé que el client lo pone mi sistema.
+
+
+
+
+   6.2 · Registro alojado por Meta
+Objetivo: un enlace para conectar clientes sin programar, y saber hasta dónde llega. Requisito: app
+declarada como Tech Provider (4.5).
+Sirve para probar tu configuración antes de escribir JavaScript, atender a un cliente en llamada
+mientras terminas tu plataforma o dar de alta números nuevos en Cloud API.
+Paso 1 — Creador de registro insertado. Menú de la app: Hazte socio → Creador de registro insertado.
+Arriba ves tus requisitos: con la verificación de la empresa ya puedes construir y probar (con los
+límites de Tech Provider); sin App Review y verificación de acceso no puedes usarlo en producción y
+solo funciona con usuarios que agregues a mano con rol en la app.
+  🔄 Actualizado (nov-2026): el límite inicial es de 10 clientes nuevos por 7 días móviles. Qué
+  desbloquea el nivel de 200 sin la verificación de acceso no está bien documentado; revísalo en
+  WhatsApp Manager → Partner overview.
+Paso 2 — Ajuste de inicio de sesión. En Configuración de la aplicación → Inicio de sesión con Facebook
+para configuraciones empresariales hay un botón Crear configuración (Meta sugiere no compartir esa
+configuración con otras apps). Ese botón no crea el ajuste: créalo en Inicio de sesión con Facebook →
+Ajustes → Crear ajuste (6.3) y regresa.
+Paso 3 — Dominios. En Administrar dominios → Administrar lista de autorizados agrega tus dominios de
+prueba y producción; solo se aceptan páginas https (detalle en 6.4).
+Paso 4 — Checklist de configuración. Meta lista los componentes: SDK para JavaScript (6.7),
+identificador de usuario del sistema (5.1, solo con números preverificados), números preverificados
+(opcional, avanzado), webhook (7.2), datos rellenados automáticamente, información de sesión y
+código de registro insertado (los tres en 6.7).
+Paso 5 — Genera el enlace. En Inicio de registro insertado → Cuadro de diálogo de registro insertado
+elige el ajuste de la 6.3, la versión (v5 si aparece), características y tipo de función según tu caso.
+Copia «Tu página de destino de registro insertado alojada en Meta»:
+  https://business.facebook.com/messaging/whatsapp/onboard/?app_id=<APP_ID>&config_id=
+  <CONFIG_ID>&extras=<EXTRAS_CODIFICADOS>
+
+
+Ahí mismo tienes «Iniciar sesión con Facebook» para probarlo y «Respuesta del registro de la sesión»
+con los IDs resultantes.
+  🔄 Actualizado (nov-2026):
+     El curso usa version: "v4" + sessionInfoVersion: "3" . "v4" no es un valor válido (los válidos
+     son v5, v5-public-preview, v4-public-preview, v3-public-preview, v2-public-preview, v3 y v2),
+     así que Meta lo sirve como v4. Usa v5, vigente desde el 20-oct-2026; la información de sesión
+     se ignora.
+     El Hosted ES oficial solo documenta altas en Cloud API; que haga coexistencia no está
+     documentado. Pruébalo con un número tuyo antes de prometerlo.
+     El enlace no devuelve code : los IDs llegan por el webhook PARTNER_ADDED , no por el canje de la
+     6.9.
+  Para negocios que ya atienden por WhatsApp Business, tu página con SDK es la opción confiable.
+
+                                               Enlace alojado                        SDK propio
+ Montaje                                       Minutos                               Unas horas
+ Marca                                         Meta                                  Tuya
+ Eventos a n8n e ?client=                      No                                    Sí
+  code                                         No ( PARTNER_ADDED )                  Sí
+ Coexistencia                                  No documentada                        Sí
+Checklist
+☐ Abrí el Creador y entiendo que sin App Review solo funciona con usuarios con rol.
+☐ Creé el ajuste en la 6.3, no con el botón del Creador.
+☐ Autoricé mis dominios.
+☐ Generé el enlace con v5 y lo probé con «Iniciar sesión con Facebook».
+☐ Sé que no devuelve code y que su coexistencia no está documentada.
+
+
+
+
+   6.3 · Crea el config_id
+Objetivo: tu config_id . Requisito: app declarada como Tech Provider (4.5).
+En Inicio de sesión con Facebook hay dos menús parecidos: Configuración (OAuth y dominios, 6.4) y
+Ajustes (las login configurations, donde vive el config_id ). Aquí trabajas en Ajustes, y es un paso
+manual.
+Paso 1. Inicio de sesión con Facebook → Ajustes → Crear ajuste. Crea uno nuevo aunque tengas uno
+viejo. El asistente tiene seis pasos: Nombre · Variación de inicio de sesión · Products · Identificador de
+acceso · Activos · Permisos.
+  🔴 Tres pasos son irreversibles (This can't be changed later). Si te equivocas, toca crear otro
+  ajuste.
+ Facebook Login for Business → Configurations, todavía sin configuraciones. Captura del panel de Meta (interfaz en inglés) con
+                                              IDs, nombres y dominio tapados.
+Paso 2 — Nombre. Hasta 30 caracteres, editable. Usa nombres que distingan tus futuros ajustes: ES
+coexistencia prod , ES cloud api staging .
+
+Paso 3 — Variación 🔴 . Elige WhatsApp Embedded Signup («Registro insertado de WhatsApp»), no
+«General». Con General el ajuste no sirve para este flujo.
+
+
+
+
+  Ojo: en una app que todavía no termina la incorporación como Tech Provider, el paso de variación solo ofrece «General».
+ «WhatsApp Embedded Signup» aparece después. Captura del panel de Meta (interfaz en inglés) con IDs, nombres y dominio
+                                                         tapados.
+Paso 4 — Products 🔴 . WhatsApp Cloud API viene bloqueado. Agrega Mensajes de marketing si los vas a
+ofrecer. CTWA, Click to Direct, Click to Messenger y Conversions API solo si de verdad los usarás; pedir
+de más es causa de rechazo. Si dudas, crea después un ajuste aparte.
+   🔄 Actualizado (nov-2026): cada producto extra suma permisos con Advanced access (CTWA,
+   permisos de anuncios; Conversions API, whatsapp_business_manage_events ).
+Paso 5 — Identificador de acceso 🔴 . Tipo: usuario (el cliente entra con su Facebook); el de usuario del
+sistema solo si necesitas acceso continuo a páginas, cuentas publicitarias o Instagram. Caducidad:
+Nunca. Meta recomienda 60 días, pero te obligaría a repetir el onboarding cada dos meses.
+Paso 6 — Activos. Deja solo Cuentas de WhatsApp (viene bloqueada). En Select Asset Task Permissions,
+aunque diga «Opcional», vacío equivale a MANAGE: control total de la cuenta del cliente. Marca estos
+cinco:
+ Permiso                 Para qué
+  MANAGE_TEMPLATES       Crear, editar y borrar plantillas
+  VIEW_TEMPLATES         Ver y usar plantillas
+  VIEW_PHONE_ASSETS      Consultar números y perfiles
+  MANAGE_PHONE_ASSETS    Perfil de negocio ( /{phone_number_id}/whatsapp_business_profile ), registro con
+                         PIN ( /{phone_number_id}/register ), nombre para mostrar
+  MESSAGING              Enviar y responder
+
+MANAGE es demasiado amplio y DEVELOP es redundante. Puedes editar este paso después, pero los
+clientes ya conectados no heredan los cambios: tendrían que repetir el flujo. Decídelo antes del primer
+cliente real.
+  ⚠️ La documentación oficial no lista estos permisos de tarea; solo pide activos y permisos
+  mínimos. La lista sale del panel y de las llamadas de esta guía. Ante un permission denied
+  inesperado, revisa esto primero y confírmalo en tu cuenta.
+Las dos capas de permisos. Los permisos de app ( whatsapp_business_messaging ,
+ whatsapp_business_management ) los da Meta en App Review y responden «¿la app puede hacer este
+tipo de llamada?». Los permisos de tarea los da el cliente en el flujo y responden «¿este token puede
+tocar este activo?». Necesitas los dos, como licencia de manejo y llaves del coche. Marcar DEVELOP no
+te da métricas si tu app no tiene el permiso de app; solo pide más confianza de la necesaria y te
+expone en App Review. Primero el permiso de app, luego el de tarea.
+Paso 7 — Permisos. Marca whatsapp_business_management y whatsapp_business_messaging ;
+ public_profile lo agrega el caso de uso solo. Hasta aprobar App Review y publicar, solo completan el
+flujo usuarios con rol en la app. Guarda.
+Paso 8. Copia el config_id de la lista y guárdalo junto a tu <APP_ID> (lo usas en 6.2 y 6.7).
+  ⚠️ Según el curso, un ajuste con variación General no muestra coexistencia y no da error. Ninguna
+  página oficial lo documenta, pero es lo primero que revisas si la coexistencia no sale.
+Checklist
+☐ Entré por Ajustes, no por «Configuración».
+☐ 🔴 Variación WhatsApp Embedded Signup.
+☐ 🔴 Products: Cloud API y, si aplica, marketing; nada más.
+☐ 🔴 Identificador de usuario, caducidad Nunca.
+☐ Cuentas de WhatsApp con los cinco permisos de tarea.
+☐Los dos permisos de WhatsApp.
+☐ config_id guardado.
+
+
+
+
+    6.4 · OAuth y dominios
+Objetivo: OAuth correcto y dominio autorizado. Requisito: config_id (6.3).
+Ruta: Inicio de sesión con Facebook → Configuración (se ve igual aunque tu menú lateral sea distinto).
+
+
+
+
+ Client OAuth settings antes de configurarlo: varios interruptores siguen en No. Ponlos en Yes como dice la lección. Captura del
+                            panel de Meta (interfaz en inglés) con IDs, nombres y dominio tapados.
+Validador de URI de redireccionamiento: vacío; es solo una herramienta de prueba.
+Configuración del cliente de OAuth: en Sí Client OAuth login, Web OAuth login, Enforce HTTPS,
+Embedded Browser OAuth Login, Use Strict Mode for redirect URIs y Login with the JavaScript SDK. En
+No solo Force Web OAuth reauthentication.
+    🔄 Actualizado (nov-2026): el curso deja el modo estricto en No; la guía de implementación de
+    Meta lo pide en Sí.
+URI de redireccionamiento de OAuth válidos 🔴 : la URL exacta de la página del botón, por ejemplo
+ https://tuagencia.com/embedded-whatsapp . HTTPS, coincidencia exacta (una / de más falla), sin
+comodines ni URLs dinámicas, sin ngrok ni localhost en producción.
+Dominios admitidos para el SDK de JavaScript 🔴 : solo el dominio ( tuagencia.com o
+ app.tuagencia.com ), sin https:// ni rutas. Incluye staging.
+
+
+  🔄 Actualizado (nov-2026): cada dominio debe estar en Allowed domains y en Valid OAuth
+  redirect URIs; si falta en uno, el flujo no devuelve datos.
+Pulsa Guardar cambios y recarga para confirmar (Meta casi no avisa).
+ Síntoma                                               Causa probable
+ «URL bloqueada: esta redirección falló»               URI no registrada o distinta
+ La ventana se abre y se cierra sola                   Falta el dominio del SDK
+ Funciona en staging y no en producción                Registraste solo uno
+ «Can't load URL»                                      Sin HTTPS o dominio distinto al de la app (3.2)
+
+Checklist
+☐ Validador vacío.
+☐ Seis interruptores en Sí, incluido el modo estricto; reautenticación en No.
+☐ URI exacta en HTTPS.
+☐ Dominio en los dominios del SDK y en las URI válidas, también staging.
+☐ Guardado y comprobado tras recargar.
+
+
+
+
+   6.5 · Webhooks de desautorización y eliminación de datos
+Objetivo: los dos endpoints de cumplimiento. Requisito: 6.4.
+ Webhook                     Cuándo llega                           Qué haces
+ Desautorización             El cliente revoca tu app               Registrar y dejar de operar su cuenta
+ Eliminación de datos        Alguien pide borrar sus datos          Registrar, borrar y confirmar
+
+No son el webhook de mensajes (7.2), que va en otra pantalla. Puedes usar el mismo dominio de n8n
+con paths distintos.
+   🔄 Actualizado (nov-2026): el callback de eliminación recibe un POST con signed_request , inicia
+   el borrado y responde JSON { "url": "<PAGINA_DE_ESTADO>", "confirmation_code": "<CODIGO>" } .
+   En Settings → Basic basta una URL de instrucciones o este callback. La de desautorización no la
+   exige ninguna doc oficial, pero conviene tenerla.
+Paso 1. En Inicio de sesión con Facebook → Configuración, debajo de OAuth, están Desautorizar y
+Solicitudes de eliminación de datos.
+
+
+
+
+ Los campos Deauthorize callback URL y Data Deletion Request URL, al final de Settings. Captura del panel de Meta (interfaz en
+                                        inglés) con IDs, nombres y dominio tapados.
+Paso 2 — Desautorización: https://n8n.tuagencia.com/webhook/meta-deauthorize-<SUFIJO_ALEATORIO> . El
+sufijo evita que te llenen el registro de basura. Necesitas dos workflows (desautorización y
+eliminación) y una tabla de registro.
+ 1. Importa la plantilla y pega el path del webhook en Meta.
+ 2. Crea el Worker de la 6.6 y pon su URL en la plantilla.
+ 3. Importa la tabla de registro y selecciónala en el nodo «log evento».
+ 4. Crea una credencial SMTP para los avisos.
+ 5. Publica el workflow; en borrador Meta no recibe respuesta.
+Paso 3 — Eliminación: https://n8n.tuagencia.com/webhook/meta-data-deletion-<SUFIJO_ALEATORIO> .
+Mismos pasos (sin SMTP obligatorio) y verifica que la respuesta lleve url y confirmation_code .
+Publícalo.
+Paso 4 — Registro. Ambos workflows anotan cada evento. Ante una auditoría o reclamo, mostrar
+cuándo llegó y cuándo se procesó cada solicitud te salva.
+Por qué el Worker no es opcional: el signed_request va firmado con tu App Secret. Sin verificarlo,
+cualquiera con tu URL puede mandarte bajas o borrados falsos, y n8n no valida HMAC-SHA256
+cómodamente.
+Checklist
+☐ Dos URLs con sufijo aleatorio en Meta.
+☐ Ambos workflows importados, con tabla de registro y SMTP.
+☐ La respuesta de eliminación devuelve url y confirmation_code .
+☐ 🔴 Ambos workflows publicados.
+
+
+
+
+   6.6 · Cloudflare Worker para validar               signed_request
+
+Objetivo: un endpoint gratuito que confirme que la petición viene de Meta. Requisito: 6.5 y tu App
+Secret (3.2).
+El signed_request es <firma>.<payload> en base64url. La firma es un HMAC-SHA256 del texto
+codificado del payload (no del JSON decodificado; es el error más común) con tu App Secret. El Worker
+la recalcula y le responde a n8n is_valid_signature . Es como revisar un sello de lacre cuyo molde solo
+tienen Meta y tú.
+Paso 1. Cloudflare → Workers & Pages → Crear → Worker, con la plantilla por defecto (plan gratuito).
+Paso 2. Reemplaza el código por algo así:
+  export default {
+    async fetch(req, env) {
+      if (new URL(req.url).pathname !== "/verify") return out({ error: "not_found" }, 404);
+      if (req.method !== "POST") return out({ error: "method_not_allowed" }, 405);
+      if (env.INTERNAL_AUTH_TOKEN &&
+          req.headers.get("authorization") !== `Bearer ${env.INTERNAL_AUTH_TOKEN}`)
+        return out({ error: "unauthorized" }, 401);
+      if (!env.META_APP_SECRET) return out({ error: "missing_secret" }, 500);
+
+      const sr = (await req.json().catch(() => null))?.signed_request;
+      if (typeof sr !== "string" || !sr.includes("."))
+        return out({ error: "missing_signed_request" }, 400);
+
+      const [sig, body] = sr.split(".", 2);
+      let payload;
+      try { payload = JSON.parse(new TextDecoder().decode(b64url(body))); }
+      catch { return out({ error: "bad_payload" }, 400); }
+
+      const key = await crypto.subtle.importKey(
+        "raw", new TextEncoder().encode(env.META_APP_SECRET),
+        { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+        // Signature is computed over the encoded payload string
+        const valid = payload.algorithm?.toUpperCase() === "HMAC-SHA256" &&
+          await crypto.subtle.verify("HMAC", key, b64url(sig), new TextEncoder().encode(body));
+
+         return out({ is_valid_signature: valid,
+                      user_id: valid ? payload.user_id ?? null : null,
+                      issued_at: payload.issued_at ?? null });
+       },
+  };
+
+  const b64url = (s) => {
+     s = s.replace(/-/g, "+").replace(/_/g, "/");
+     s += "=".repeat((4 - (s.length % 4)) % 4);
+     return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  };
+  const out = (o, status = 200) =>
+     new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+
+
+crypto.subtle.verify   ya compara en tiempo constante. Además de la firma, el ejemplo exige
+ algorithm = HMAC-SHA256 ; si quieres más rigor, rechaza issued_at viejos. Sin signed_request responde
+400, no false .
+Paso 3 — Secretos. En el Worker: Settings → Variables and Secrets. META_APP_SECRET (tu App Secret) e
+ INTERNAL_AUTH_TOKEN (opcional, un token largo que inventas), ambos de tipo Secret, nunca «Text»: el
+texto plano lo ve cualquiera con acceso a tu cuenta.
+Paso 4 — Prueba. POST https://<NOMBRE_WORKER>.<TU_SUBDOMINIO>.workers.dev/verify con un
+ signed_request inventado debe dar is_valid_signature: false ; sin el campo, 400.
+
+Paso 5 — n8n. Pega la URL /verify en el nodo HTTP de las dos plantillas de la 6.5 y, si usas token
+interno, el header Authorization: Bearer <INTERNAL_AUTH_TOKEN> . Meta manda el signed_request como
+formulario; el workflow se lo pasa al Worker en JSON.
+Checklist
+ ☐ Worker creado y desplegado.
+ ☐ META_APP_SECRET (y el token interno, si aplica) como Secret.
+ ☐ /verify responde false con basura y 400 sin signed_request .
+ ☐ URL pegada en los dos workflows.
+
+
+
+
+   6.7 · SDK en tu sitio
+Objetivo: la página con el botón funcionando. Requisito: 6.3, 6.4 y los webhooks de la 6.9 (puedes dejar
+sus URLs pendientes).
+Paso 1. Crea la página en la URI exacta registrada en la 6.4, por ejemplo
+ https://tuagencia.com/embedded-whatsapp .
+
+Paso 2. Ejemplo mínimo:
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+  <script>
+    const CFG = {
+      appId: "<APP_ID>", configId: "<CONFIG_ID>",
+      eventsUrl: "<N8N_WEBHOOK_EVENTOS>", codeUrl: "<N8N_WEBHOOK_CODE>",
+      header: "x-tuagencia-secret", headerValue: "<TOKEN_HEADER_N8N>"
+    };
+    const client = new URLSearchParams(location.search).get("client");
+
+    window.fbAsyncInit = () =>
+      FB.init({ appId: CFG.appId, version: "v27.0", xfbml: false,
+                fedCM: false }); // FedCM makes FB.login drop config_id
+
+    const send = (url, data) => fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", [CFG.header]: CFG.headerValue },
+      body: JSON.stringify({ client, ...data, received_at: new Date().toISOString() })
+    }).catch(console.error);
+
+    window.addEventListener("message", (e) => {
+      const host = new URL(e.origin).hostname;
+      if (host !== "facebook.com" && !host.endsWith(".facebook.com")) return;
+      let msg; try { msg = JSON.parse(e.data); } catch { return; }
+      if (msg.type === "WA_EMBEDDED_SIGNUP") send(CFG.eventsUrl, { embedded_event: msg });
+    });
+
+    function startSignup() {
+      FB.login((r) => send(CFG.codeUrl, r.authResponse?.code
+          ? { code: r.authResponse.code } : { error: r.status || "no_code" }), {
+        config_id: CFG.configId,
+        response_type: "code",
+        override_default_response_type: true,
+        extras: { version: "v5" }
+      });
+    }
+  </script>
+  <button onclick="startSignup()">Conectar mi WhatsApp</button>
+
+
+
+  🔄 Actualizado (nov-2026):
+      Graph API v27.0 (el curso usa v25.0); revisa el changelog antes de publicar.
+       extras: { version: "v5" } , sin featureType ni sessionInfoVersion .
+       fedCM: false : si el SDK activa FedCM, FB.login descarta el config_id .
+      En v5 la sesión trae messaging_account_ids (en vez de waba_id ), phone_number_id ,
+       business_id , is_on_biz_app y primary_waac_ids .
+
+
+Paso 3 — Placeholders. <APP_ID> (3.2), <CONFIG_ID> (6.3), <N8N_WEBHOOK_EVENTOS> (6.9, workflow 1),
+ <N8N_WEBHOOK_CODE> (6.9, workflow 2) y <TOKEN_HEADER_N8N> (un token largo y aleatorio).
+
+Paso 4 — Header Auth en n8n. Credenciales → Nueva → Header Auth, con el mismo nombre de header
+del código (el curso mezcla dos nombres; usa uno solo) y el mismo valor. Asígnala a los nodos Webhook
+de la 6.9; si no coincide, n8n rechaza.
+  ⚠️ Ese header queda visible en el código de tu página: filtra ruido, no es seguridad real. Usa IDs de
+  cliente difíciles de adivinar y valida en servidor: tras canjear el code , consulta GET /debug_token
+  y confirma que la cuenta de mensajería del cliente esté en los target_ids .
+Paso 5 — ?client= . Cada cliente recibe su enlace, https://tuagencia.com/embedded-whatsapp?client=
+<ID_CLIENTE> ; así sabes en qué fila guardar su token.
+
+Paso 6 — Botón. Centrado, limpio y profesional: es lo primero que el cliente ve del lado técnico.
+Checklist
+ ☐ Página en la URI exacta.
+ ☐ Cinco placeholders reemplazados.
+ ☐ version: "v27.0" y fedCM: false en FB.init ; extras: { version: "v5" } en FB.login .
+ ☐ Header Auth con el mismo nombre de header.
+ ☐ Con ?client=prueba el botón abre la ventana de Facebook.
+
+
+
+
+   6.8 · Activa Coexistence
+Objetivo: aceptar números que ya están en la app de WhatsApp Business. Requisito: 6.7 y ajuste con
+variación WhatsApp Embedded Signup (6.3).
+Sin coexistencia, tu cliente tendría que estrenar número, perder su historial y cambiarlo en tarjetas,
+fachada, Google Maps y web. Ningún negocio establecido acepta eso. Con ella conserva su número,
+sigue contestando desde el celular y tu automatización corre en paralelo: es lo que vuelve vendible el
+servicio.
+  🔄 Actualizado (nov-2026): el curso activa la coexistencia con setup: {} , featureType:
+  "whatsapp_business_app_onboarding" y sessionInfoVersion: "3" , sin version . Desde el 15-oct-
+  2026, v2 y v3 están deprecadas y lo que llega sin version válida Meta lo sirve como v4; hay
+  reportes de coexistencia que se pierde sin error. No uses esa combinación.
+En v5 la coexistencia viene activa por defecto: con el extras: { version: "v5" } de la 6.7 basta. Para
+un flujo solo Cloud API (números nuevos), apágala:
+  extras: { version: "v5", features: [{ name: "whatsapp_business_app_onboarding", enabled: false }] }
+
+
+Si dudas qué está sirviendo Meta, usa Embedded Signup Builder → Check a launch config.
+Cómo comprobarlo
+  🔄 Actualizado (nov-2026): el curso usa como prueba la pantalla «Conecta tu app de WhatsApp
+  Business existente». Con «Phone Number First» eso ya no aplica: el cliente escribe su número y,
+  si ya está en WhatsApp Business, ve directo un QR (Meta también le manda el enlace por
+  WhatsApp). Durante el rollout algunos aún ven la pantalla antigua; si aparece, su texto (el cliente
+  conserva acceso total a su app) es tu mejor argumento de venta.
+La prueba real: el evento FINISH trae is_on_biz_app: true y en el celular del cliente aparece tu
+plataforma en Dispositivos vinculados.
+Si no hay coexistencia, revisa en orden:
+ 1. 🔴 Variación del ajuste (6.3).
+ 2. extras : ¿ version: "v5" y la función no apagada por error?
+ 3. fedCM: false en FB.init .
+ 4. App publicada, o prueba con un usuario con rol en la app.
+ 5. Check a launch config.
+Lo que hace el cliente: abre WhatsApp Business → Dispositivos vinculados → Vincular un dispositivo →
+escanea el QR.
+  🔴 Si un cliente sale «conectado» en tu panel pero no tiene dispositivo vinculado, no hay
+  coexistencia real y no le llegarán mensajes (problema 4 de la 8.2).
+
+ Situación                                                                       Usa
+ Negocio que ya atiende por WhatsApp                                             Coexistence
+ Número nuevo dedicado a automatización                                          Cloud API
+ El cliente no quiere que nadie conteste a mano                                  Cloud API
+ SaaS que entrega números a sus usuarios                                         Cloud API
+
+Checklist
+☐ Ajuste con variación WhatsApp Embedded Signup.
+☐ extras: { version: "v5" } , sin featureType ni sessionInfoVersion ; fedCM: false .
+☐ Probé con un número que ya está en WhatsApp Business y vi el QR.
+☐ FINISH trajo is_on_biz_app: true y vi la sesión en Dispositivos vinculados.
+   6.9 · Workflows de n8n para el onboarding
+Objetivo: que los datos de cada cliente lleguen solos a tu tabla. Requisito: 6.7.
+Dos workflows: 1. Eventos (recibe WA_EMBEDDED_SIGNUP : avance, abandono e IDs) y 2. Code (canjea el
+ code por el token; el crítico).
+
+Paso 1 — Tabla primero. Campos: client (de quién es la fila), messaging_account_id (suscribir
+webhooks, 7.1), phone_number_id (enviar mensajes, 7.3), business_token (autenticar las llamadas del
+cliente), is_on_biz_app y primary_waac_ids .
+  🔄 Actualizado (nov-2026): el curso usa waba_id ; con v5 llega messaging_account_ids . Renombra
+  la columna y agrega is_on_biz_app y primary_waac_ids .
+Paso 2 — Workflow 1. Recibe algo así (ilustrativo):
+  { "client": "<ID_CLIENTE>",
+    "embedded_event": { "type": "WA_EMBEDDED_SIGNUP", "event": "FINISH",
+      "data": { "messaging_account_ids": ["<MESSAGING_ACCOUNT_ID>"],
+                "phone_number_id": "<PHONE_NUMBER_ID>", "business_id": "<BUSINESS_ID>",
+                "is_on_biz_app": true } },
+    "received_at": "<FECHA_ISO>" }
+
+
+Si el cliente abandona, llega una cancelación con current_step : la pantalla donde se quedó. Muchos
+ FINISH sin su code indican un problema en el callback de tu página. Apúntalo a
+ <N8N_WEBHOOK_EVENTOS> .
+
+Paso 3 — Workflow 2. Recibe { "client": "<ID_CLIENTE>", "code": "<CODE>", "received_at": "
+<FECHA_ISO>" } y:
+
+ 1. Canjea el code de servidor a servidor: GET https://graph.facebook.com/v27.0/oauth/access_token?
+   client_id=<APP_ID>&client_secret=<APP_SECRET>&code=<CODE>
+ 2. Valida la respuesta (idealmente con GET /debug_token ).
+ 3. Guarda IDs y business_token en la fila de ese client .
+En el nodo «Intercambiar Token» crea una credencial Query Auth con nombre client_secret y tu App
+Secret como valor. Apunta el workflow a <N8N_WEBHOOK_CODE> .
+  🔴 El code vive 30 segundos y es de un solo uso. Si el workflow falla, el cliente repite el flujo;
+  pruébalo antes del primer enlace real.
+
+  🔐 El business_token es la llave del WhatsApp del cliente: nunca en logs, chats ni repositorios.
+Paso 4. Asigna la credencial Header Auth de la 6.7 a los nodos Webhook de los dos workflows.
+Paso 5. 🔴 Publica los dos. En borrador no reciben nada en producción.
+Prueba de punta a punta
+ 1. Abre tu página con ?client=prueba .
+ 2. Completa el flujo con la cuenta sandbox de Quickstart → Testing Integrations o un número
+    desechable en un portafolio que no sea el dueño de la app (8.2). Nunca el número de un cliente.
+ 3. En n8n → Executions, confirma que corrieron los dos workflows.
+ 4. Revisa que la fila prueba tenga messaging_account_id , phone_number_id y business_token .
+Checklist
+☐ Tabla con los campos de v5.
+☐ Workflow 1 apuntando a su webhook.
+☐ Workflow 2 con Query Auth client_secret y canje en v27.0.
+☐ Header Auth en ambos webhooks.
+☐ 🔴 Los dos publicados.
+☐ Prueba de punta a punta exitosa y business_token guardado de forma segura.
+
+
+
+
+  ⚠️ Nota abierta: «conectar tu app existente» que no aparece
+  En un caso real de la clase, con la app de Meta y la WABA en el mismo portafolio del cliente, ni v4
+  ni v5 ofrecieron conectar la app de WhatsApp Business existente. La pista más fuerte es que el
+  portafolio dueño de la app no puede ser cliente de su propio Embedded Signup: en ese escenario
+  aparece el aviso de que el portafolio owns the app. No está resuelto. Si te pasa, prueba con un
+  portafolio distinto al dueño de la app antes de culpar a tu código o a tu ajuste, y documenta lo
+  que veas.
+Parte 4 · Operar clientes y troubleshooting
+   7.1 · Suscribe el WABA
+Objetivo: suscribir la WABA del cliente a tu app, que es lo que abre el ida y vuelta de mensajes.
+Necesitas: waba_id y token del cliente (6.9).
+Antes de empezar: sin publicar, tu app solo recibe los webhooks de prueba que lanzas desde el panel;
+ningún dato real llega, ni el de tus admins o testers. Puedes ver {"success": true} y no recibir nada: es
+el modo de la app (Development vs Live), no tu flujo. Si sigues en App Review, prueba con el número de
+prueba del portafolio + System User (5.1). No compres un chip para probar la recepción: generas
+eventos que no te llegan y arriesgas una restricción.
+Paso 1 · Endpoint (con el token del cliente, no el de tu System User):
+  POST https://graph.facebook.com/v27.0/<WABA_ID>/subscribed_apps
+  Authorization: Bearer <TOKEN_DEL_CLIENTE>
+
+
+
+  🔄 Actualizado (nov-2026): la versión vigente es v27.0 (el curso usa v25.0). Meta ahora llama a
+  ese ID «Messaging account», pero el endpoint no cambia.
+Paso 2 · Workflow en n8n: Set Client (escribes a mano el nombre del cliente) → Obtener Ids (trae
+ waba_id y token de su fila) → Suscripción Webhooks (el POST). Lo manual es a propósito: es un alta
+única y conviene revisarla. Con volumen puedes encadenarlo al final del workflow 2 de la 6.9. En el
+video, el token va en una credencial de n8n, no en la tabla.
+Paso 3 · Verifica con GET al mismo endpoint: tu app debe aparecer (y el override_callback_uri , si ya
+hiciste la 7.4). Desde aquí puedes enviar y recibir por ese número, siempre que la app esté en Live.
+Checklist
+ ☐ Sé si mi app está en Development o Live
+ ☐ Plantilla importada y cliente escrito en «Set Client»
+ ☐ POST con el waba_id y token del cliente → {"success": true}
+ ☐ GET muestra mi app suscrita
+
+
+
+
+   7.2 · Webhook de mensajes
+Objetivo: completar el handshake y suscribir los campos. Necesitas: 7.1.
+Paso 1 · Ruta: Casos de uso → Personalizar → Configuración básica → Paso 2. Configuración de
+producción → «Configurar Webhooks». En la variante de menú plano: Configuración de la API → Paso 3
+→ «Configurar webhooks». Ahí Meta repite el aviso de apps sin publicar; configúralo igual, pero no
+esperes mensajes reales hasta la 7.5.
+
+
+
+
+   Configure Webhooks con el aviso de Meta: sin publicar la app solo llegan webhooks de prueba. Captura del panel de Meta
+                                  (interfaz en inglés) con IDs, nombres y dominio tapados.
+Paso 2 · Campos: en URL de devolución de llamada, la Production URL de n8n (ej.
+ https://n8n.cliente.com/webhook/whatsapp ); en Identificador de verificación, un verify_token que
+inventas. Deja apagado «Asocia un certificado de cliente…» salvo que tu infraestructura lo pida.
+Paso 3 · Workflow del handshake: dos nodos Webhook con el mismo path. El GET recibe hub.mode ,
+ hub.verify_token y hub.challenge ; un IF compara el token y, si coincide, devuelve el hub.challenge
+con 200. El POST recibe los mensajes.
+ 1. Pega en el IF el mismo verify_token que en Meta.
+ 2. Publica el workflow (en borrador, el handshake falla).
+ 3. Pulsa Verificar y guardar: Meta hace el GET en ese instante.
+Paso 4 · Campos: aparecen tras un handshake exitoso. Activa messages .
+  🔄 Actualizado (nov-2026): activa también account_update (Meta lo pide para el Embedded
+  Signup) y, con Coexistence, history , smb_app_state_sync y smb_message_echoes . Meta reintenta
+  webhooks hasta 7 días y puede duplicarlos: deduplica por wamid .
+El verify_token no es un token de acceso; solo prueba que controlas la URL. Y suscribirse no es recibir.
+ Síntoma                                                           Causa probable
+  The callback URL or verify token couldn't be validated           Workflow sin publicar o token distinto
+ Handshake OK, sin mensajes                                        App en Development
+ Solo ves tus mensajes                                             Es smb_message_echoes , no messages
+ Test sí, producción no                                            Registraste la Test URL
+
+Checklist
+☐ Production URL y mismo verify_token en Meta y en el IF
+☐ Workflow publicado antes de «Verificar y guardar»
+☐ messages y account_update (más los de Coexistence si aplica)
+☐ Deduplico por wamid
+
+
+
+
+   7.3 · Prueba el envío
+Objetivo: mandar mensajes desde tu flujo y entender los rechazos. Necesitas: 7.1 y 7.2.
+  POST https://graph.facebook.com/v27.0/<PHONE_NUMBER_ID>/messages
+  Authorization: Bearer <TOKEN_DEL_CLIENTE>
+
+
+El flujo (Set Datos → Respuesta) es el de la plantilla de eventos de mensajes. Úsalo para pruebas
+manuales.
+Ventana de 24 h: solo hay mensajes libres si el contacto escribió en las últimas 24 h. Si no, Meta los
+rechaza, e insistir daña la reputación del número. Fuera de la ventana va una plantilla aprobada, que se
+gestiona con whatsapp_business_management .
+ Situación                                       Puedes enviar
+ Escribió hace 2 h                               Mensaje libre
+ Hace 30 h o nunca                               Solo plantilla aprobada
+
+  🔄 Actualizado (nov-2026): desde el 1-oct-2026, los mensajes de servicio son gratis solo hasta
+  1,000 por número al mes; luego se cobran. Las plantillas utility se cobran aunque la ventana esté
+  abierta. El cliente paga directo a Meta; avísale.
+Prueba correcta: el contacto escribe primero y el bot contesta dentro de la ventana (es el flujo ideal
+para el video de App Review, 5.2). En producción: verifica que el contacto escribió hace poco, guarda el
+message_id    en logs, evita envíos masivos sin interacción y, si Meta rechaza por ventana cerrada, cae a
+plantilla en vez de reintentar.
+ Código                                        Significado
+  #131047 Re-engagement message                Ventana cerrada → plantilla
+  #190 Access token expired                    Token vencido → System User o nuevo onboarding
+  #131030 Recipient not in allowed list        Número de prueba con destino fuera de la lista
+  #132000                                      Parámetros que no cuadran con la plantilla
+
+Confirma estos códigos en la página oficial de errores de Cloud API.
+Checklist
+☐ Endpoint v27.0 con el token del cliente
+☐ Entiendo ventana, plantillas y el cobro vigente
+☐ Probé: el contacto escribe → el bot responde
+☐ Guardo logs y message_id
+
+
+
+
+   7.4 · Override callback URL
+Objetivo: que cada cliente mande sus eventos a su instancia. Necesitas: 7.1.
+Tras el Embedded Signup, Meta manda todo al webhook principal de tu app. Con
+ override_callback_uri lo desvías por WABA o por número, sin condicionales gigantes.
+                Sin override todo cae en tu webhook principal; con override cada cliente va a su instancia.
+
+  POST https://graph.facebook.com/v27.0/<WABA_ID>/subscribed_apps
+  POST https://graph.facebook.com/v27.0/<PHONE_NUMBER_ID>/subscribed_apps
+  Authorization: Bearer <TOKEN_DEL_CLIENTE>
+
+  { "override_callback_uri": "https://n8n.cliente.com/webhook/whatsapp",
+    "verify_token": "<TOKEN_QUE_INVENTASTE>" }
+
+
+
+  🔄 Actualizado (nov-2026): el override solo cubre ciertos campos de webhook. Antes de apagar
+  nada en tu webhook principal, revisa la lista oficial («Supported webhook fields»): plantillas o
+   account_update podrían seguir llegando a tu app.
+
+
+Workflow:
+ 1. Set Datos: override_callback_url y verify_token .
+ 2. Obtener información del cliente: waba_id , phone_number_id y token de tu DataTable.
+ 3. Suscribir override: POST a la WABA o al número.
+ 4. Handshake en el destino (obligatorio): el mismo flujo de la 7.2, publicado en esa ruta. Sin el 200 con
+     hub.challenge , no hay override.
+ 5. Actualiza tu tabla con la nueva URL.
+ {"success": true} no lo prueba; solo confirma el enlace WABA ↔ app. Si «no llega», revisa: (1) GET
+/<WABA_ID>/subscribed_apps : ¿trae override_callback_uri ? Si no, todo va al callback por defecto; (2)
+ese callback y messages en el App Dashboard; (3) ¿escribe otro teléfono? Desde el número del
+negocio es smb_message_echoes ; (4) la URL: …/webhook-test/… solo escucha con «Listen for test event»
+y un evento; Meta usa …/webhook/… , que exige el workflow publicado. Mira Executions.
+ Por WABA                                    Por número
+ Un número, o varios con la misma            Varios números con usos distintos (ventas a un n8n, soporte a
+ automatización                              otro)
+
+Checklist
+☐ POST con override_callback_uri y verify_token
+☐ Handshake respondido en el destino
+☐ GET confirma el override y revisé qué campos cubre
+☐ Tabla actualizada y prueba con mensaje real de otro teléfono
+
+
+
+
+   7.5 · Publica la app Live
+Objetivo: pasar a Live y recibir mensajes reales. Necesitas: App Review aprobada y el bloque 6.
+En Development envías (el envío depende del token) pero no recibes de números reales: de ahí el «el
+bot manda pero no contesta».
+Paso 1 · Requisitos (en el menú lateral, Publicar dice «Sin publicar»):
+☐ Configuración básica completa: ícono, privacidad, términos, eliminación de datos, categoría, App
+Purpose y DPO si atiendes la UE (3.2)
+☐ Data Use Checkup completado
+☐ App Review aprobada con los permisos en Acceso avanzado
+☐ Verificación del negocio aprobada (2.1)
+
+
+  🔄 Actualizado (nov-2026): la «Verificación de acceso» que pide el curso se retiró el 9-oct-2026.
+  La verificación del negocio no bloquea Live, pero sin ella no hay Acceso avanzado ni clientes.
+  Publica justo después de la aprobación.
+Paso 2 · Publica: Meta indica que la configuración obligatoria está completa y lista el caso de uso
+«Conecta con los clientes a través de WhatsApp». Revísalo y pulsa Publicar; el estado pasa a Live. Si el
+botón está gris o hay advertencias, abre el caso de uso: dice qué falta.
+La pantalla Publish con la configuración completa. Solo publica después de la aprobación del App Review. Captura del panel de
+                                 Meta (interfaz en inglés) con IDs, nombres y dominio tapados.
+Paso 3 · Prueba de humo: que otra persona escriba al número de un cliente y busca la ejecución del
+Webhook POST en n8n → Executions. Si no aparece: ¿Live? ¿ messages (7.2)? ¿WABA suscrita (7.1)?
+¿override (7.4)? ¿workflow publicado y no «Listen for test event»?
+ Límite                                    Valor vigente
+ Alta de clientes                          10 nuevos por 7 días móviles por defecto; arriba de 200, Tech Partner
+ Mensajería por portafolio                 250 → 2,000 → 10K → 100K → ilimitado, según calidad
+ Números por portafolio del cliente        2 al inicio; 20 al verificar su negocio
+
+  🔄 Actualizado (nov-2026): el curso habla de ~200 clientes por semana y 20 números por WABA.
+  Hoy el default es 10 por 7 días; la regla que ligaba los 200 a la verificación de acceso quedó sin
+  sustento. Confirma tu cupo en WhatsApp Manager → Partner overview.
+Cada cliente nuevo es repetir el bloque 7: enlace, conexión, suscripción, override y a operar. En Live:
+nada de mensajes no solicitados, solo plantillas fuera de la ventana, cuida los tokens como
+contraseñas y atiende los webhooks de eliminación de datos (6.5). Una restricción del portafolio pega
+a todos tus clientes.
+Checklist
+☐ Configuración básica y Data Use Checkup completos
+☐ App en Live y prueba de humo exitosa
+☐ Revisé mi cupo en Partner overview
+☐ Conozco límites y responsabilidades
+
+
+
+
+    8.1 · Guía para clientes
+Objetivo: preparar al cliente para la sesión de conexión. Necesitas: app en Live.
+Prepara una guía para clientes que explique el Embedded Signup, el QR, Coexistence vs Cloud API, qué
+pasa al conectar y errores comunes.
+Qué preparar con el cliente
+Antes: su Facebook con acceso de admin al portafolio del negocio; computadora con la sesión
+iniciada; el celular del número con WhatsApp Business 2.24.17 o superior, a la mano; y la regla de oro:
+no compartir contraseñas ni códigos fuera de las ventanas de Meta.
+Modo: si ya atiende por WhatsApp Business en su celular, Coexistence (sigue contestando y la
+automatización corre en paralelo). Número nuevo o línea solo para bots, Cloud API: registrará el número
+con un PIN de 6 dígitos (en 14 días) y pondrá su tarjeta en WhatsApp Manager.
+Durante: él abre tu enlace, elige portafolio y, en Coexistence, escanea el QR. Tú guías; él da los clics.
+Después, antes de automatizar: token, WABA ID y Phone Number ID guardados; webhook recibiendo; y
+en Coexistence, Ajustes → Dispositivos vinculados muestra un dispositivo de API.
+Trampa: en WhatsApp Manager (Cuentas → Cuentas de WhatsApp → «+ Añadir»), «Vincula una cuenta
+de WhatsApp Business» solo da de alta el número como activo; no genera QR ni sesión. Sale
+«Conectado», subscribed_apps en true , y no llega nada. La Coexistence real exige el QR del
+Embedded Signup (6.8).
+Checklist
+ ☐ Le mandé al cliente qué preparar
+ ☐ Elegimos Coexistence o Cloud API
+ ☐ Sé por qué «Vincula una cuenta» no sirve
+ ☐ Valido IDs, token, webhook y «Dispositivos vinculados»
+
+
+
+
+    8.2 · Troubleshooting
+Guarda esta lección; vas a volver.
+1 · Permisos de más en Solicitudes. Alguien agregó permisos como business_management siguiendo
+guías viejas, y pedir de más es causa de rechazo. Bórralos y deja whatsapp_business_messaging y
+ whatsapp_business_management .
+
+
+   🔄 Actualizado (nov-2026): no borres public_profile : debe tener Acceso avanzado para que
+   clientes sin rol abran el Embedded Signup (5.4).
+2 · «This business portfolio owns [tu app]». Por diseño: el portafolio dueño de la app es el proveedor y
+no puede ser cliente del mismo flujo. Para tu propio número, Configuración de la API directo (SMS o
+llamada); para probar el flujo, otro portafolio tuyo.
+   🔄 Actualizado (nov-2026): una persona solo puede crear 2 portafolios; mejor usa uno existente
+   con cuenta sandbox o número desechable.
+3 · success: true y no llega nada. Causa n.º 1: app en Development (enviar funciona, recibir no).
+Publica (7.5) o prueba con número de prueba + System User. Si ya estás en Live, revisa: messages
+suscrito; suscripción a nivel de app al objeto WhatsApp (sin ella la de la WABA puede decir «listo» sin
+guardarse y el override falla); WABA suscrita ( GET /<WABA_ID>/subscribed_apps ); override hacia otra URL
+o instancia; Production URL con workflow publicado; que no sea un eco ( smb_message_echoes );
+remitente permitido; y Ctrl + F5 en tu panel.
+4 · No aparece Coexistence. El flujo solo ofrece número nuevo.
+   🔄 Actualizado (nov-2026): el curso culpa a un config_id de «tipo Cloud API»; ese tipo ya no
+   existe. La configuración tiene la variación de login («WhatsApp Embedded Signup», no
+   «General») y los productos (Cloud API, Marketing Messages, CTWA, Conversions API). La
+   Coexistence va en los extras y en v5 viene activa.
+Revisa en los extras del FB.login() (6.8) version: "v5" y que features no traiga opt-out; luego el
+ config_id (6.3). Si está mal, crea uno nuevo.
+
+5 · Número «Conectado» y mudo. Lo dieron de alta con «Vincula una cuenta» (8.1). Si en Dispositivos
+vinculados no hay dispositivo de API, repite con el Embedded Signup completo.
+6 · Diálogo de Chrome en vez del popup. El SDK activa FedCM y FB.login descarta config_id y
+ response_type: "code" . Arreglo: FB.init({ …, fedCM: false }) .
+
+7 · «Función no disponible». La sesión de Facebook del navegador no tiene rol en tu app. Usa el perfil
+admin; un cliente verá lo mismo hasta que tengas en Acceso avanzado los dos permisos de WhatsApp
+y public_profile .
+8 · #2655111 al registrar el número. Revisa: rol en la app del perfil del popup (el control del portafolio no
+basta); WhatsApp → Información general en Hazte socio; verificación del negocio; SDK/Graph en v27.0;
+portafolio y WABA sin restricciones y Test WABA activa. Publicar la app no lo causa ni lo arregla.
+Si nada funciona: descarta un incidente en metastatus.com; consulta GET /<BUSINESS_ID>?
+fields=verification_status , GET /<WABA_ID> ( account_review_status ) y GET
+/<WABA_ID>/subscribed_apps ; y abre ticket en developers.facebook.com/support (como Tech Provider
+tienes todos los canales), en inglés, con App ID, WABA ID, Phone Number ID, hora exacta y qué
+esperabas.
+Checklist
+ ☐ Solicitudes: dos permisos de WhatsApp y public_profile
+ ☐ Sé por qué mi portafolio dueño no puede ser cliente
+ ☐ Reviso las tres capas: app, WABA y override
+ ☐ Sé revisar extras v5, config_id y «Dispositivos vinculados»
+ ☐ Distingo FedCM, «Función no disponible» y #2655111
+ ☐ Conozco metastatus.com, las consultas por API y el soporte
+Parte 5 · Conversions API (opcional)
+  Extra opcional: no lo necesitas para ser Tech Provider ni para pasar a Live. Es un servicio que
+  puedes venderle a clientes con anuncios Click-to-WhatsApp.
+
+
+   9.0 · Enséñale a Meta quién sí te compra
+Sin CAPI, Meta optimiza los anuncios hacia quien abre conversaciones, no hacia quien compra, porque
+nadie le dice qué pasó después del primer mensaje.
+El circuito:
+ 1. La persona toca "Enviar mensaje" en el anuncio.
+ 2. Meta crea un ctwa_clid para ese clic y lo manda en el webhook, dentro de referral .
+ 3. Tu CRM lo guarda con el lead.
+ 4. Cuando el lead califica o compra, mandas un evento a Meta con ese ctwa_clid . Meta une clic y
+    resultado, y busca más gente así.
+Señal de éxito: el evento aparece en el Administrador de eventos con tu ID de dataset y tu WABA ID.
+No lo confundas con: Marketing Messages Lite API (envía campañas, no reporta), Meta Verified
+(suscripción de pago) ni tu Advanced Access de whatsapp_business_messaging (no cubre esto). El
+permiso que necesitas es whatsapp_business_manage_events .
+  🔄 Actualizado (nov-2026): si activas el producto Conversions API en la configuración de
+  Embedded Signup, el flujo agrega el permiso whatsapp_business_manage_events , que requiere
+  acceso avanzado.
+Requisitos: app Business verificada como Tech Provider; un número con tráfico real de Meta Ads (un
+ ctwa_clid inventado no sirve); y un CRM que guarde el referral completo. Si no lo guardas hoy,
+arregla eso primero.
+Ruta: 9.1 permiso en borrador → 9.2 Marketing API en Full (tarda días) → 9.3 events_received: 1 → 9.4
+permiso aprobado → 9.5 eventos usables en campañas de Ventas → 9.6 página vinculada al dataset →
+9.7 mapa de errores.
+El papeleo toma horas; lo lento es juntar llamadas en la 9.2, así que empieza por ahí. En el caso del
+curso, la primera solicitud se rechazó por enviarse antes de tiempo y la segunda se aprobó el mismo
+día (observación, no plazo de Meta).
+Checklist
+☐ Mi CRM guarda el referral completo.
+☐   Tengo a mano el ctwa_clid de un lead real que llegó por anuncio.
+
+
+    9.1 · Pide el permiso correcto (no el parecido)
+En tu app: WhatsApp → Inicio rápido → "Ofrece más a tus clientes". Hay tres tarjetas con la etiqueta
+"Revisión de la aplicación obligatoria":
+ Tarjeta                                                                Qué es
+ "Mejora el ROI con los mensajes de marketing…"                         Marketing Messages Lite API ❌
+ "Obtén información práctica en la API de conversiones"                 Conversions API ✅
+ "Impulsa el descubrimiento y la demanda con la API de marketing"       Anuncios por código ❌
+
+    🔴 Casi todos entran a la primera. La correcta es la del medio.
+
+    🔄 Actualizado (nov-2026): Meta no documenta estas tarjetas ni su orden; guíate por el texto
+    "API de conversiones".
+Si entraste a la equivocada, verás un formulario de "Incorporar clientes" con el botón "Enviar
+solicitudes" en gris. Sal sin miedo: no se envía nada, aunque hayas aceptado sus términos.
+ 1. En la tarjeta correcta haz clic en "Empezar". El modal pide acceso avanzado a
+     whatsapp_business_management (renovación) y whatsapp_business_manage_events (nuevo).
+ 2. Clic en "Solicitar permisos". El formulario de Uso permitido pide descripción, screencast del
+    permiso funcionando y una casilla de confirmación.
+ 3. No lo llenes todavía. El video debe mostrar un evento real, y eso está bloqueado hasta la 9.2. Cierra
+    sin enviar: Meta guarda solo y la solicitud queda como "Sin enviar" en Envíos de revisión.
+Checklist
+ ☐ La solicitud está en Envíos de revisión como "Sin enviar".
+ ☐ El permiso dice whatsapp_business_manage_events (si no, entraste por otra tarjeta).
+
+
+
+
+    9.2 · Desbloquea el candado (Marketing API)
+Aunque seas dueño de todo, el endpoint de eventos responde (#270) This Ads API call requires the
+app to have Standard access . No es límite de velocidad: tu app está en nivel Limited de Marketing API y
+necesitas Full. Compartir la cuenta publicitaria con el negocio no sirve (en el curso se probó): el
+candado es de la app.
+Paso 1 — Agrega el producto. Panel de la app → Añadir producto → API de marketing → Configurar.
+Quedas en Limited sin botón para pedir más; verifícalo en API de marketing → Configuración.
+Paso 2 — Token exclusivo. Tu token de WhatsApp no tiene lectura de anuncios (daría (#200) … has NOT
+grant ads_management or ads_read permission ). En Configuración del negocio → Usuarios del sistema,
+elige el de tu agencia → Generar identificador → tu app → caducidad Nunca → solo ads_read (no
+ ads_management ). Cópialo a tu .env o a las credenciales de n8n: solo se muestra una vez. Así no tocas
+el token de producción de tus clientes.
+Paso 3 — Junta llamadas. Según el curso, Full pide 500 llamadas en 15 días con menos de 15 % de error
+(sobre las últimas 500). Como los eventos están bloqueados, sumas con lecturas, que sí funcionan en
+Limited, automatizadas cada 5 minutos.
+  🔄 Actualizado (nov-2026): esos umbrales vienen del curso y no están cotejados con la doc
+  oficial. Revisa tu panel.
+La plantilla marketing-api-acumular-llamadas.json : impórtala (Workflows → ⋯ → Import from File), pon
+tu ID de cuenta publicitaria en el nodo 1 · Tu cuenta, asigna la credencial ads_read a los tres nodos
+HTTP y actívala. Las tres lecturas que hace:
+  BASE="https://graph.facebook.com/v27.0/act_<AD_ACCOUNT_ID>"
+  curl -G "$BASE" --data-urlencode "fields=id,name,account_status,currency" --data-urlencode
+  "access_token=$ADS_READ_TOKEN"
+  curl -G "$BASE/campaigns" --data-urlencode "fields=id,name,status,objective" --data-urlencode
+  "limit=10" --data-urlencode "access_token=$ADS_READ_TOKEN"
+  curl -G "$BASE/insights" --data-urlencode "fields=impressions,clicks,spend,reach" --data-urlencode
+  "date_preset=last_7d" --data-urlencode "access_token=$ADS_READ_TOKEN"
+
+
+
+  🔄 Actualizado (nov-2026): el curso usa v25.0 ; la versión vigente de la Graph API es v27.0.
+
+  💡 Con "Full Response" activado en el nodo HTTP, revisa el header x-business-use-case-usage : son
+  porcentajes de cuota (0–100), no llamadas; con 2 % tienes margen para acelerar. Si ves
+   ads_api_access_tier: "development_access" , sigues en Limited.
+
+
+Paso 4 — Solicita Full. El avance está en Revisión de la aplicación → Permisos y funciones, columna
+"Llamadas a la API".
+  🔴 La trampa más cara: el popover de "Requisitos" muestra palomita verde antes de tiempo. En el
+  caso del curso marcaba verde con 186 llamadas y la solicitud se rechazó. Guíate por el número, no
+  por la palomita.
+Con unas 800 llamadas (~60 % de margen): "Volver a solicitar" → confirma que "Nuevas solicitudes"
+solo traiga Marketing API Access Tier → envía. No pide video. En el curso: 186 llamadas, rechazo en 1–2
+días; 801 llamadas, aprobado el mismo día.
+Checklist
+ ☐ Producto API de marketing agregado.
+ ☐ Token de usuario del sistema con solo ads_read , caducidad "Nunca".
+ ☐ Flujo de lecturas activo cada 5 min.
+ ☐ Solicité guiándome por "Llamadas a la API", no por la palomita.
+ ☐ Estoy en Full access.
+
+
+
+
+   9.3 · Tu primer evento (y la plantilla de n8n)
+Objetivo: que Meta te responda events_received: 1 . La plantilla capi-whatsapp-enviar-evento.json
+viene sin credenciales y con seis notas en el lienzo.
+Tokens: ads_read solo para acumular llamadas. Para /dataset y /events usa el business token con el
+que ya mandas mensajes por ese cliente (lo que recomienda Meta).
+Paso 1 — Crea el dataset (el buzón de eventos, colgado de la WABA):
+  curl -X POST "https://graph.facebook.com/v27.0/<WABA_ID>/dataset" -d "access_token=<TOKEN>"
+
+
+Según el curso, repetir la llamada devuelve el mismo ID, por eso la plantilla la ejecuta siempre.
+  🔄 Actualizado (nov-2026): la doc del dataset muestra versiones viejas en su ejemplo; usa v27.0.
+  Lo del ID repetido no está confirmado: guárdalo en tu base de todos modos.
+Paso 2 — Un ctwa_clid real, sacado del referral de un lead de anuncio. Si lo inventas, Meta acepta el
+evento pero no lo atribuye y nunca sabrás si funciona. Guárdalo en tu base y no lo expongas en tu API.
+  💡 El referral también trae texto, video y miniatura del anuncio: puedes mostrar en tu CRM qué
+  creativo trajo a cada lead.
+Paso 3 — Manda el evento:
+  curl -X POST "https://graph.facebook.com/v27.0/<DATASET_ID>/events" \
+    -H "Authorization: Bearer <TOKEN>" -H "Content-Type: application/json" \
+    -d '{"data":[{
+      "event_name":"LeadSubmitted",
+      "event_time":<UNIX_TIMESTAMP>,
+      "action_source":"business_messaging",
+      "messaging_channel":"whatsapp",
+      "user_data":{"whatsapp_business_account_id":"<WABA_ID>","ctwa_clid":"<CTWA_CLID>"},
+      "custom_data":{"lead_stage":"qualified"}
+    }]}'
+
+
+Éxito: {"events_received": 1, "messages": [], "fbtrace_id": "..."} .
+Errores típicos:
+    (#270) … requires the app to have Standard access → sigues en Limited (9.2).
+    (#200) Ad account owner has NOT grant ads_management or ads_read permission     → es el token, no la
+   app.
+    The event name parameter value 'Lead' … is invalid   → business_messaging tiene catálogo cerrado;
+    Leades de la CAPI web. Usa LeadSubmitted (calificó, no compró), InitiateCheckout (avanza a
+   compra, clave en 9.5), Purchase (compró) o ViewContent (vio algo concreto).
+  🔄 Actualizado (nov-2026): ese catálogo viene del curso; confírmalo en tu cuenta.
+Prueba sin ensuciar datos. Los eventos reales no se deshacen. Agrega "test_event_code": "
+<TEST_EVENT_CODE>" (lo sacas de Administrador de eventos → Probar eventos) y el evento aparece ahí al
+instante. Los de prueba no mueven contadores. Un evento real tardó 34 minutos en contarse en el
+caso del curso.
+  ⚠️ Manda siempre algo en custom_data , aunque sea lead_stage : es lo único que las herramientas
+  de Meta pueden usar después y no se agrega retroactivamente.
+
+  💡 ¿No ves el dataset? Cuelga del negocio dueño de la WABA. Cambia el selector de negocio o
+  entra a https://business.facebook.com/events_manager2/list/dataset/<DATASET_ID>/overview .
+Checklist
+☐ Dataset creado y su ID guardado.
+☐ Evento de prueba visible en "Probar eventos".
+☐ Evento real con ctwa_clid real: events_received: 1 .
+☐ Evento contado en el Administrador de eventos.
+   9.4 · Graba el video y consigue la aprobación
+  🔄 Actualizado (nov-2026): la página de App Review de WhatsApp dice que
+   whatsapp_business_manage_events    se aprueba automáticamente si ya tienes Advanced en
+   whatsapp_business_messaging , y que solo se solicita si usas Marketing Messages API con
+  Conversions API. Eso explicaría el "mismo día" del curso. Si tu panel igual pide video, sigue esta
+  lección.
+Paso 1 — Screencast del permiso, no del onboarding. La causa número uno de rechazo es grabar solo el
+Embedded Signup; el revisor solo ve tu video. Orden:
+ 1. Quién eres: agencia Tech Provider, infraestructura propia por cliente.
+ 2. Número conectado por Embedded Signup (unos segundos).
+ 3. Un lead califica en el CRM y el evento sale solo a CAPI con el ctwa_clid .
+ 4. Ese evento en el Administrador de eventos con dataset ID y WABA ID visibles.
+Formato que funcionó tres veces en el curso: inglés, cámara circular en una esquina, subtítulos
+grandes incrustados, ~1:30. Cuando nombres el permiso, que el subtítulo diga
+ whatsapp_business_manage_events literal.
+
+Paso 2 — Retoma el borrador. App Review → Permissions and Features → fila del permiso → "Solicitar
+acceso avanzado". Meta lo agrupa con la renovación de tus permisos actuales (normal). Quita con el
+bote de basura cualquier borrador que no esté listo; no se pierde.
+Paso 3 — Uso permitido. Sube el video y escribe en inglés: modelo de agencia con infraestructura por
+cliente; números vía Embedded Signup oficial; envío servidor a servidor sin intervención manual; los
+datos de la conversación no salen de la infraestructura del cliente y el evento solo se usa para
+optimizar anuncios. Marca la casilla. En Renewal basta una casilla por permiso.
+Paso 4 — Tratamiento de datos. Viene autorrellenado; revísalo. Si pide URL, usa tu dominio raíz estable
+( https://<TU_DOMINIO> ), nunca una ruta con parámetros sin resolver.
+Paso 5 — Instrucciones para el revisor. Es un solo campo para todo el envío y llega con el texto de tu
+envío anterior, sin mencionar el permiso nuevo. No lo borres: agrega un párrafo al final explicando qué
+demuestra el video.
+Paso 6 — Envía. Las cinco secciones en verde (Verificación · Configuración de la aplicación · Uso
+permitido · Gestión de datos · Instrucciones para el revisor) y el responsable debe ser tu razón social
+verificada, no tu marca. Enviar a revisión. Meta habla de hasta 20 días; en el curso, con el permiso
+demostrado de punta a punta, se aprobó el mismo día en tres casos seguidos.
+Checklist
+ ☐ Guion de cuatro renglones, menos de 2 minutos leído.
+ ☐ Video en inglés con el nombre literal del permiso.
+ ☐ Borradores ajenos fuera del envío.
+☐Párrafo nuevo al final de "Instrucciones para el revisor".
+☐ whatsapp_business_manage_events Approved; permisos previos Renewed.
+
+
+
+
+    9.5 · El espejo de ventas
+LeadSubmitted    solo se puede elegir en campañas de Clientes potenciales. La campaña de Ventas con
+destino a mensajes ofrece eventos de comercio, y de ellos solo tres existen en mensajería: Iniciar pago
+( InitiateCheckout ), Comprar ( Purchase ) y Ver contenido ( ViewContent ).
+Solución: al calificar un lead, manda dos eventos con el mismo ctwa_clid , conversación y event_time :
+ LeadSubmitted (tu registro) e InitiateCheckout (el espejo). Al ganar el trato, un Purchase :
+
+  "custom_data": { "lead_stage": "won", "value": <MONTO>, "currency": "MXN" }
+
+
+Es honesto: un lead calificado sí avanza hacia la compra.
+  Clic en anuncio (ctwa_clid) → WhatsApp → CRM
+    ├─ CALIFICA → LeadSubmitted + InitiateCheckout (lead_stage: qualified)
+    └─ GANA     → Purchase (lead_stage: won, value, currency)
+
+
+
+Reglas:
+     value  en unidades: 45000 = $45,000. Si guardas centavos, divide entre 100.
+    Sin monto real, omite value y currency ; nunca value: 0 .
+    El espejo es para hechos recientes; reprocesar un lead viejo con fecha de hoy rompe la atribución.
+    No dupliques Purchase : no hay forma de anularlo y Meta se queda con el primero.
+Backfill. Para leads calificados antes del espejo, manda su InitiateCheckout con el event_time
+original. En el curso: 30 de 30 aceptados, visibles al día siguiente. Debe ser repetible (la segunda
+corrida envía cero); los leads sin ctwa_clid quedan fuera solos.
+    ✅ La doc habla de ~7 días de antigüedad para mensajería, pero en el curso Meta aceptó eventos
+    de hasta 39 días (observación, no regla). Si uno falla por viejo, el fallo es definitivo: márcalo y no
+    reintentes. Ojo: a veces llega 200 con events_received: 0 sin decir por qué; decide por la edad
+    del evento.
+En la campaña de Ventas elige tu dataset + "Iniciar pago". Con volumen de compras reales, pasa a
+optimizar por "Comprar", la única señal con dinero (permite optimizar por valor).
+    🔄 Actualizado (nov-2026): sigue sin resolverse cómo aplica esto a categorías especiales de
+    anuncios (seguros, finanzas). Prueba antes de prometer.
+Checklist
+☐ Al calificar envío LeadSubmitted + InitiateCheckout ; al ganar, Purchase sin duplicar.
+☐ Backfill corrido con event_time original antes de la próxima campaña.
+☐ El dataset muestra un embudo (más LeadSubmitted , menos "Comprar").
+☐ "Iniciar pago" se puede elegir en mi campaña de Ventas.
+
+
+
+
+   9.6 · Deja el Administrador de eventos configurado
+Meta pide vincular tu página de Facebook con el dataset, pero antes hay un candado invisible.
+Paso 1 — Date acceso. Un dataset creado por API nace sin personas: solo lo administra el usuario del
+sistema, y hasta el admin del portafolio recibe "Necesitas acceso". Ve a Configuración del negocio →
+Orígenes de datos → Conjuntos de datos y píxeles → tu dataset → Personas → Asignar personas → tú
+→ acceso total (Administrar conjunto de datos).
+Paso 2 — Conecta la actividad de chat. En el dataset: Acciones → "Conéctate a la actividad de chat
+desde las apps de mensajes comerciales". Es el único asistente que vale la pena.
+ 1. Página de Facebook (dice "WhatsApp y Messenger"), no Instagram.
+ 2. La página que publica tus anuncios. Si hay dos parecidas ("Tu Marca" / "tu.marca"), una suele ser
+    sombra creada por Instagram: confírmalo en el Administrador de anuncios.
+ 3. "Configurar con datos existentes" → tu dataset existente. Es irreversible; crear otro partiría tus
+    datos en dos.
+ 4. Instagram (opcional): conéctalo para dejar listo clic-a-DM; puede pedirte iniciar sesión.
+ 5. Confirmar → Iniciar integración.
+ 6. "Elige una ruta" → Integración directa (la de socios es para proveedores externos).
+Paso 3 — Parámetros. Debes ver Origen: Web / App / Offline / Mensajes con Mensajes activo; si no, estás
+en el asistente web (9.7). Marca solo lo obligatorio y lo que realmente mandas. Nada de email, nombre
+ni teléfono: son una declaración, no una mejora, y el ctwa_clid ya da coincidencia exacta. Revisar →
+Confirmar configuración → Finalizar (sin "enviar instrucciones al desarrollador").
+Paso 4 — Segunda pasada. El asistente configura Comprar y LeadSubmitted. Al correrlo de nuevo
+puede ofrecer Iniciar pago: márcalo. Las "categorías" del desplegable son giros de negocio, y su
+"Cliente potencial" es el Lead web: no lo marques.
+Checklist
+ ☐ Tengo acceso total al dataset.
+ ☐ Confirmé con datos qué página publica los anuncios.
+ ☐ Integración de actividad de chat "Completada" con el dataset existente.
+ ☐ Solo parámetros que envío; sin email, nombre ni teléfono.
+ ☐ Veo Comprar, LeadSubmitted y, si apareció, Iniciar pago.
+   9.7 · Mapa de errores
+No uses conversiones personalizadas. Meta y medio internet te las recomendarán; en el curso se
+probaron semanas y no pueden funcionar: las reglas solo leen custom_data y la URL (no event_name ), y
+"Origen de acción" solo ofrece Sitio web / Tienda física, mientras tus eventos son business_messaging .
+Quedan en "Inactivo · 0" para siempre. Si creaste una, bórrala y usa el espejo (9.5).
+Cuatro espejismos que debes ignorar:
+ 1. Asistente de "implementación manual" / "Configurar evento de conversión": es el flujo web (pide
+    "URL de origen del evento" y "Agente de usuario del cliente" y no tiene selector Mensajes).
+    Cancélalo.
+ 2. Banner "0 % completado": es para quien empieza de cero. La pestaña Integraciones ya muestra
+    "API de conversiones" con palomita verde. No generes tokens nuevos.
+ 3. CAPI Gateway ("Solo web", promete −17.8 % de costo por resultado): de pago (desde ~10 USD/mes)
+    y solo procesa píxel web. Si pide "agregar un correo al negocio", cancela.
+ 4. Aviso amarillo de "sin evento configurado" en la campaña: es un registro del píxel web que un
+    dataset de mensajería no puede cumplir. Es informativo: publica igual; la atribución va por
+     ctwa_clid .
+
+ Síntoma                             Causa                    Qué hacer
+ Error 270                           App en Limited           9.2
+  200 "NOT grant ads_read"           Token equivocado         Token ads_read
+ "event name 'Lead' is invalid"      Catálogo cerrado         LeadSubmitted , InitiateCheckout ,
+                                                              Purchase , ViewContent
+
+  200 con events_received: 0         Evento demasiado viejo   Decide por la edad; no reintentes
+ Palomita verde en "Requisitos"      No es confiable          Mira "Llamadas a la API"
+ No encuentras el dataset            Es del negocio dueño     Cambia de negocio o usa la URL
+                                     de la WABA
+ "Necesitas acceso" siendo admin     Dataset sin personas     Asígnate acceso (9.6)
+ "Conjuntos de anuncios: 0" / "0     Paneles heredados        Ignóralos
+ activos conectados"
+ El evento no sale en el selector    Campaña de Clientes      Ventas + espejo
+                                     potenciales
+ Conversión personalizada en 0       No puede funcionar       Bórrala
+ Aviso amarillo                      Registro del píxel       Publica igual
+ Síntoma                             Causa                  Qué hacer
+ Columna de resultados vacía         Campaña apagada        Solo cuenta con campaña activa
+
+La prueba que no puedes adelantar: la columna de resultados solo cuenta conversiones de clics de
+esa campaña, mientras está activa y dentro de su ventana de atribución. La validación final es
+campaña activa → clic real → conversión real. Todo lo demás (payload, identificador, fechas, montos,
+duplicados) déjalo verificado antes.
+Checklist
+☐ Sin conversiones personalizadas para mensajería.
+☐ Ignoré asistente web, banner de 0 %, Gateway y aviso amarillo.
+☐ Revisé la tabla y marqué los errores que ya me pasaron.
+☐ Mi validación final será con campaña activa y clics reales.
+
