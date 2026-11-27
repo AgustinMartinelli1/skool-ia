@@ -1,0 +1,25 @@
+# Videos descargados (muy pesados para GitHub)
+videos/
+*.mp4
+*.mkv
+*.webm
+*.part
+*.ytdl
+
+# Sesión del navegador de Skool (contiene tus cookies: nunca subir)
+herramientas/descargar-videos/.perfil-navegador/
+
+# Secretos
+.env
+.env.*
+*.key
+credentials*.json
+.claude/settings.local.json
+
+# Python / Node / SO
+__pycache__/
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
