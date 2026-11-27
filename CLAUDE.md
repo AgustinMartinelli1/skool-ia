@@ -22,4 +22,8 @@ convertir lo que enseña el curso en skills/agentes reutilizables y construir lo
   (necesita su login), no en la nube.
 
 ## Registro del curso
-(Ir completando: módulos vistos, qué se aprendió, pendientes.)
+Comunidad: **Imperio Agéntico** (skool.com/imperio).
+- Curso "Dashboard Agentes de Whatsapp" → proyecto `proyectos/whatsapp-saas/` (instalación en curso).
+- Curso "CRM Omnicanal - IG, FB, WA, Voz, Web y Email" (20 clases) → videos descargados.
+
+Las compus del usuario son Windows con Windows PowerShell 5.1: no usar `&&` ni `VAR=valor comando` en los comandos que le paso.
