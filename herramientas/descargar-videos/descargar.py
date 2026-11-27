@@ -157,13 +157,29 @@ def descargar(video_url: str, destino: Path, referer: str) -> bool:
     return subprocess.run(cmd).returncode == 0
 
 
+def abrir_navegador(p, headless: bool):
+    """Usa el Chrome o Edge instalado (reproducen los videos); si no hay, el Chromium de Playwright."""
+    args = ["--autoplay-policy=no-user-gesture-required"]
+    for canal in ("chrome", "msedge", None):
+        try:
+            return p.chromium.launch_persistent_context(
+                str(PERFIL), channel=canal, headless=headless, args=args,
+                ignore_default_args=["--enable-automation"],
+            )
+        except Exception as e:
+            ultimo = e
+    raise ultimo
+
+
 def cmd_login():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        ctx = p.chromium.launch_persistent_context(str(PERFIL), headless=False)
+        ctx = abrir_navegador(p, headless=False)
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.goto("https://www.skool.com/login")
-        print("Iniciá sesión en la ventana del navegador. Cuando veas tu comunidad, volvé acá y apretá Enter.")
+        print("Iniciá sesión en la ventana del navegador.")
+        print("No hace falta que los videos se reproduzcan acá: solo entrá a tu comunidad.")
+        print("Después volvé a esta ventana y apretá Enter.")
         input()
         ctx.close()
     print("Sesión guardada.")
@@ -175,7 +191,7 @@ def cmd_descargar(urls, salida: Path, solo_listar: bool, ver: bool):
         sys.exit("Primero corré:  python descargar.py login")
     fallidos = []
     with sync_playwright() as p:
-        ctx = p.chromium.launch_persistent_context(str(PERFIL), headless=not ver)
+        ctx = abrir_navegador(p, headless=not ver)
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
 
         for url in urls:
