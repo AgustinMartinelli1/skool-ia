@@ -36,6 +36,8 @@ Comunidad: **Imperio Agéntico** (skool.com/imperio).
   Kits aparte: github.com/benjacord/mm-kit-videos y mm-kit-graficos.
 - Repos de Carlos Domínguez (profesor) → catálogo en `materiales/repos-carlos-dominguez.md`: skills en `.claude/skills/`,
   kits chicos en `kits/`, apps grandes se clonan con `herramientas/clonar-apps-carlos.ps1`. Objetivo: armar un SaaS a futuro.
+- Masterclasses de los miércoles (n8n kit, agente Cloudflare 5 USD, cobro WhatsApp oct-2026) → `materiales/masterclasses/`,
+  resumen en `notas/masterclasses.md`. Falta el skill "WhatsApp Doctor" y la calculadora de costos.
 - Crear agentes en Cloudflare + OpenRouter ("La Forja") → skill `crear-agente-imperio` instalado; info en
   `materiales/crear-agente-imperio/`. El skill pide tuteo, pero con Agustín seguir en rioplatense.
 
