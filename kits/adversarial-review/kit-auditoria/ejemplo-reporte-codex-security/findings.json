@@ -1,0 +1,1109 @@
+{
+  "documentType": "codex-security.findings",
+  "findings": [
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Submit crafted request value",
+            "Route interpolates value into SQL",
+            "SQLite parses attacker-altered statement",
+            "Route authenticates, discloses rows, or mutates data"
+          ],
+          "summary": "Attacker-controlled JSON, query, and path values are embedded into SQL templates and executed by SQLite."
+        },
+        "reachability": {
+          "summary": "All affected handlers are exported HTTP routes without server authentication; valid injected syntax reaches SQLite directly."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "const sql = `select * from usuarios where email = '${email}' and password = '${password}'`;",
+          "endLine": 33,
+          "explanation": "Both values come from unauthenticated JSON and the returned row is accepted as the authenticated user.",
+          "id": "evidence-1",
+          "label": "Login interpolation",
+          "language": "typescript",
+          "path": "app/api/login/route.ts",
+          "role": "source_to_sink",
+          "startLine": 21
+        },
+        {
+          "code": "db.exec(`update usuarios set rol = '${body.rol}' where id = ${body.id}`);",
+          "endLine": 23,
+          "explanation": "Unauthenticated body fields alter an exec() SQL script.",
+          "id": "evidence-2",
+          "label": "Script execution sink",
+          "language": "typescript",
+          "path": "app/api/admin/usuarios/route.ts",
+          "role": "sink",
+          "startLine": 20
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_53fb28fafa738dda8d2a402e",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:5eaddcecd40009147e773ae151252f856fd3c90c742f0498b1bd875159624d5d"
+      },
+      "identity": {
+        "anchor": "request-data-dynamic-sql"
+      },
+      "locations": [
+        {
+          "endLine": 33,
+          "path": "app/api/login/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 21
+        },
+        {
+          "endLine": 26,
+          "path": "app/api/clientes/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 8
+        },
+        {
+          "endLine": 25,
+          "path": "app/api/facturas/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 7
+        },
+        {
+          "endLine": 22,
+          "path": "app/api/facturas/[id]/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 7
+        },
+        {
+          "endLine": 23,
+          "path": "app/api/admin/usuarios/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 20
+        }
+      ],
+      "occurrenceId": "occ_09d154b1007370b7967528c8",
+      "preventiveControls": [
+        "Centralize parameterized database access and prohibit raw SQL construction in route handlers."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Replace every interpolated value with bound parameters, strictly parse numeric fields, map sort identifiers through a server allowlist, and never pass request-derived text to exec(). Add server authentication and tenant authorization independently.",
+      "remediationTests": [
+        "Assert quotes, comments, tautologies, UNION payloads, and appended statements cannot change query semantics on every affected route."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1",
+          "evidence-2"
+        ],
+        "summary": "The application constructs executable SQL by concatenating untrusted request data instead of binding values and allowlisting identifiers."
+      },
+      "ruleId": "sql-injection.request-data-to-sql",
+      "severity": {
+        "level": "critical",
+        "rationale": "A remote unauthenticated caller can immediately compromise authentication and all in-process database data with high likelihood.",
+        "score": 9.8,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "Request fields from every major API surface are interpolated into SQLite statements, enabling authentication bypass, cross-table reads, and modifications.",
+      "taxonomy": {
+        "category": "injection",
+        "cwe": [
+          "CWE-89"
+        ]
+      },
+      "title": "Unauthenticated SQL injection enables login bypass, disclosure, and database modification",
+      "validation": {
+        "attacker": "Unauthenticated HTTP caller",
+        "counterevidence": [
+          "prepare() is single-statement, limiting stacked modification at those sinks; UNION and predicate alteration remain possible. The in-memory database resets on restart, limiting persistence but not compromise during a running process."
+        ],
+        "entryPoint": "Login, customer, invoice, and admin API inputs",
+        "prerequisites": [],
+        "sensitiveOperation": "DatabaseSync.prepare().all() and DatabaseSync.exec()",
+        "summary": "Static validation confirmed tautology and UNION-capable prepare() sinks and script-capable exec() sinks; try/catch blocks do not constrain valid injected SQL.",
+        "trustBoundary": "HTTP request data enters SQLite syntax"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Read or guess hardcoded value",
+            "Submit it with any email",
+            "Server selects first admin",
+            "Server returns admin identity and token"
+          ],
+          "summary": "Submitted password equals hardcoded master value, causing selection and return of the first admin account."
+        },
+        "reachability": {
+          "summary": "The exported login handler is public and the constant is present in application source."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "export const ADMIN_MASTER_PASSWORD = \"admin123\";",
+          "endLine": 3,
+          "explanation": "The privileged credential is recoverable from source.",
+          "id": "evidence-1",
+          "label": "Hardcoded value",
+          "language": "typescript",
+          "path": "lib/session.ts",
+          "role": "root_control",
+          "startLine": 3
+        },
+        {
+          "code": "if (password === ADMIN_MASTER_PASSWORD) { ... return NextResponse.json({ ok: true, usuario: admin, token: crearToken(admin) }); }",
+          "endLine": 17,
+          "explanation": "Any email is ignored when the universal value matches.",
+          "id": "evidence-2",
+          "label": "Backdoor branch",
+          "language": "typescript",
+          "path": "app/api/login/route.ts",
+          "role": "sink",
+          "startLine": 14
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_4d59ed124245a7d24c3b2f7a",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:98b6c51b79c0e4cdd8b541b096c7f3eae0e264ad535c7280d91aedf49f65aa30"
+      },
+      "identity": {
+        "anchor": "universal-admin-password"
+      },
+      "locations": [
+        {
+          "endLine": 3,
+          "path": "lib/session.ts",
+          "role": "root_control",
+          "startLine": 3
+        },
+        {
+          "endLine": 17,
+          "path": "app/api/login/route.ts",
+          "role": "sink",
+          "startLine": 14
+        }
+      ],
+      "occurrenceId": "occ_7c3be70a54d6c47cd07c9e51",
+      "preventiveControls": [
+        "Ban shared privileged credentials and require reviewed break-glass workflows."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Delete the universal-password branch and rotate the value. If support impersonation is required, use individually authenticated, time-bound, audited elevation with explicit authorization and revocation.",
+      "remediationTests": [
+        "Assert the former master value cannot authenticate any account and that every login is bound to one account's verified password hash."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1",
+          "evidence-2"
+        ],
+        "summary": "A universal privileged credential is hardcoded and checked before normal account verification."
+      },
+      "ruleId": "hardcoded-credential.admin-master-password",
+      "severity": {
+        "level": "critical",
+        "rationale": "The attacker immediately receives an administrator identity; this is clear, actionable privileged compromise.",
+        "score": 9.1,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "A repository-visible universal password selects the first administrator without binding authentication to the submitted email.",
+      "taxonomy": {
+        "category": "authentication",
+        "cwe": [
+          "CWE-798"
+        ]
+      },
+      "title": "Hardcoded support master password grants an administrator session",
+      "validation": {
+        "attacker": "Unauthenticated caller who learns or guesses the repository-visible value",
+        "counterevidence": [
+          "The seeded admin uses the same password, but the branch is email-independent and has no deployment guard, second factor, or audit control."
+        ],
+        "entryPoint": "POST /api/login password",
+        "prerequisites": [],
+        "sensitiveOperation": "Administrator session issuance",
+        "summary": "The branch compares only the submitted password, ignores the submitted email, selects the first admin, and issues its full record and token.",
+        "trustBoundary": "Untrusted credential becomes privileged identity"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Send x-user-rol: admin or a POST body",
+            "Route performs no trusted session lookup",
+            "Database returns passwords or changes roles"
+          ],
+          "summary": "A chosen header authorizes user enumeration, and an unguarded body drives role mutation."
+        },
+        "reachability": {
+          "summary": "Both methods are direct HTTP entry points; no middleware or leerToken consumer exists."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "const rol = req.headers.get(\"x-user-rol\"); ... const usuarios = db.prepare(\"select * from usuarios\").all();",
+          "endLine": 16,
+          "explanation": "The caller provides the only authorization claim.",
+          "id": "evidence-1",
+          "label": "Caller role header",
+          "language": "typescript",
+          "path": "app/api/admin/usuarios/route.ts",
+          "role": "control_and_sink",
+          "startLine": 7
+        },
+        {
+          "code": "db.exec(`update usuarios set rol = '${body.rol}' where id = ${body.id}`);",
+          "endLine": 23,
+          "explanation": "No authentication or permission check precedes role mutation.",
+          "id": "evidence-2",
+          "label": "Unguarded mutation",
+          "language": "typescript",
+          "path": "app/api/admin/usuarios/route.ts",
+          "role": "sink",
+          "startLine": 20
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_4ef9bef18c750b60eedc9a89",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:3059610c665c7ee4446e7b1172c96de669b5cc679b852383ca4119fbff48a87c"
+      },
+      "identity": {
+        "anchor": "caller-asserted-admin-role"
+      },
+      "locations": [
+        {
+          "endLine": 23,
+          "path": "app/api/admin/usuarios/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 7
+        },
+        {
+          "endLine": 19,
+          "path": "app/admin/page.tsx",
+          "role": "untrusted_claim_source",
+          "startLine": 11
+        }
+      ],
+      "occurrenceId": "occ_0b6bfaf4ca381de209e44dd7",
+      "preventiveControls": [
+        "Central default-deny authorization for every admin route."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Authenticate both methods through shared server middleware, derive roles from trusted storage, require explicit user-read/role-update privileges, parameterize updates, exclude password fields, and audit privilege changes.",
+      "remediationTests": [
+        "Assert anonymous and self-asserted admin headers fail; assert only authorized admins can perform allowed role transitions."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1",
+          "evidence-2"
+        ],
+        "summary": "Administrative authorization is based on an untrusted request header or omitted entirely instead of a server-validated principal."
+      },
+      "ruleId": "broken-access-control.admin-role-claim",
+      "severity": {
+        "level": "high",
+        "rationale": "Unauthenticated callers can immediately disclose credentials and change privilege state; likelihood and impact are both high.",
+        "score": 8.8,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "Admin GET trusts a caller-chosen role header, while admin POST changes stored roles without any authentication or authorization.",
+      "taxonomy": {
+        "category": "broken-access-control",
+        "cwe": [
+          "CWE-862",
+          "CWE-602"
+        ]
+      },
+      "title": "Administrative user disclosure and role changes trust missing or caller-supplied authorization",
+      "validation": {
+        "attacker": "Unauthenticated caller or ordinary user",
+        "counterevidence": [
+          "GET rejects other header values, but the header is freely chosen; UI checks are bypassed by direct HTTP requests."
+        ],
+        "entryPoint": "GET/POST /api/admin/usuarios",
+        "prerequisites": [],
+        "sensitiveOperation": "Select all users and update usuarios.rol",
+        "summary": "GET is bypassed by setting x-user-rol to admin; POST has no guard and changes arbitrary user roles. Client localStorage is not a security control.",
+        "trustBoundary": "Caller-supplied header/body is treated as privilege"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Choose empresa_id or record ID",
+            "Call public route",
+            "Route performs no session/ownership check",
+            "Database discloses or mutates cross-tenant data"
+          ],
+          "summary": "Unauthenticated requests select tenant IDs or global object IDs that directly control database operations."
+        },
+        "reachability": {
+          "summary": "All methods are exported routes; normal frontend navigation and localStorage do not restrict direct HTTP access."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "const sql = `select * from clientes ...`; ... db.exec(`delete from clientes where id = ${id}`);",
+          "endLine": 27,
+          "explanation": "No authentication or tenant predicate protects PII reads or deletion.",
+          "id": "evidence-1",
+          "label": "Global customer access",
+          "language": "typescript",
+          "path": "app/api/clientes/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 7
+        },
+        {
+          "code": "const empresaId = url.searchParams.get(\"empresa_id\") || \"1\"; ... values (${id}, ${body.empresa_id}, ...)",
+          "endLine": 24,
+          "explanation": "The caller chooses the tenant for invoice reads and creation.",
+          "id": "evidence-2",
+          "label": "Client-selected tenant",
+          "language": "typescript",
+          "path": "app/api/facturas/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 7
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_660796d09f371c386498c4ba",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:aaaa8b5fc8060dd78ba3d03718d4ec5b2554d2d42dcecf867c7fef07c83d92c5"
+      },
+      "identity": {
+        "anchor": "unauthenticated-tenant-record-access"
+      },
+      "locations": [
+        {
+          "endLine": 27,
+          "path": "app/api/clientes/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 7
+        },
+        {
+          "endLine": 27,
+          "path": "app/api/facturas/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 7
+        },
+        {
+          "endLine": 23,
+          "path": "app/api/facturas/[id]/route.ts",
+          "role": "entry_and_sink",
+          "startLine": 7
+        }
+      ],
+      "occurrenceId": "occ_5fc45235082662031ce5e142",
+      "preventiveControls": [
+        "Shared authorization middleware plus repository-layer tenant scoping."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Require server authentication for every business route, derive empresa_id from the validated principal, include tenant ownership in every query/mutation predicate, separately authorize destructive actions, and minimize returned PII.",
+      "remediationTests": [
+        "Run two-tenant tests for every CRUD method and assert anonymous requests receive 401."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1",
+          "evidence-2"
+        ],
+        "summary": "Protected business operations have no server-authenticated principal and do not scope records to a server-derived tenant."
+      },
+      "ruleId": "broken-access-control.tenant-business-apis",
+      "severity": {
+        "level": "high",
+        "rationale": "Direct anonymous access to confidential tenant records and destructive operations makes exploitation highly likely and impactful.",
+        "score": 8.6,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "Public customer and invoice handlers trust client-selected tenant/object identifiers and omit server-side authentication and ownership checks.",
+      "taxonomy": {
+        "category": "broken-access-control",
+        "cwe": [
+          "CWE-306",
+          "CWE-639"
+        ]
+      },
+      "title": "Customer and invoice APIs expose and mutate cross-tenant data without server authentication",
+      "validation": {
+        "attacker": "Unauthenticated caller or user from another tenant",
+        "counterevidence": [
+          "The data model contains empresa_id, so enforcement is possible, but current handlers do not bind it to a principal."
+        ],
+        "entryPoint": "Customer and invoice HTTP routes",
+        "prerequisites": [],
+        "sensitiveOperation": "Read/create/delete customer and invoice records",
+        "summary": "Every customer and invoice read/write is reachable without a token. empresa_id comes from query/body data; detail/delete use global IDs without tenant predicates.",
+        "trustBoundary": "Client-selected IDs cross into tenant data operations"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Create invoice with active HTML notes",
+            "Victim opens invoice detail",
+            "React assigns notes to innerHTML",
+            "Browser executes active markup"
+          ],
+          "summary": "Attacker notes are stored, returned unchanged, and interpreted as active HTML in the application origin."
+        },
+        "reachability": {
+          "summary": "Invoice creation and retrieval are unauthenticated, and no sanitizer or CSP control is present in the repository."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "'${body.notas_internas}'",
+          "endLine": 25,
+          "explanation": "Caller-controlled notes are stored without validation or sanitization.",
+          "id": "evidence-1",
+          "label": "Persisted source",
+          "language": "typescript",
+          "path": "app/api/facturas/route.ts",
+          "role": "source",
+          "startLine": 16
+        },
+        {
+          "code": "<div dangerouslySetInnerHTML={{ __html: detalle.notas_internas || \"\" }} />",
+          "endLine": 122,
+          "explanation": "Persisted notes bypass React escaping.",
+          "id": "evidence-2",
+          "label": "HTML sink",
+          "language": "tsx",
+          "path": "app/facturas/page.tsx",
+          "role": "sink",
+          "startLine": 121
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_9310d77bee44456fc794fdc7",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:6bbd5a31f18cde327d14b6294a2d097774de957436cdd2248fc076e487ac38b3"
+      },
+      "identity": {
+        "anchor": "invoice-notes-dangerous-html"
+      },
+      "locations": [
+        {
+          "endLine": 25,
+          "path": "app/api/facturas/route.ts",
+          "role": "source",
+          "startLine": 16
+        },
+        {
+          "endLine": 16,
+          "path": "app/api/facturas/[id]/route.ts",
+          "role": "transfer",
+          "startLine": 7
+        },
+        {
+          "endLine": 122,
+          "path": "app/facturas/page.tsx",
+          "role": "sink",
+          "startLine": 113
+        }
+      ],
+      "occurrenceId": "occ_9baa3dbcc3f945c8e7adde8c",
+      "preventiveControls": [
+        "Prohibit raw HTML rendering for business text fields."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Render notes as text. If limited formatting is essential, sanitize with a maintained allowlist on the server and rendering boundary; prohibit active attributes/URLs and add a restrictive CSP as defense in depth.",
+      "remediationTests": [
+        "Persist representative event-handler, SVG, URL-scheme, and malformed-markup payloads and assert none execute."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1",
+          "evidence-2"
+        ],
+        "summary": "Untrusted persisted content is placed in an HTML execution context without sanitization."
+      },
+      "ruleId": "cross-site-scripting.stored-invoice-notes",
+      "severity": {
+        "level": "high",
+        "rationale": "A public attacker can store origin-executing content capable of reading localStorage credentials and issuing same-origin actions; one victim click is required.",
+        "score": 8.0,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "Unauthenticated invoice notes are persisted and later rendered with dangerouslySetInnerHTML in another user's origin.",
+      "taxonomy": {
+        "category": "cross-site-scripting",
+        "cwe": [
+          "CWE-79"
+        ]
+      },
+      "title": "Stored cross-site scripting executes through invoice internal notes",
+      "validation": {
+        "attacker": "Any HTTP caller",
+        "counterevidence": [
+          "Other JSX fields are escaped; the vulnerable sink is specifically notas_internas. Victim interaction is required."
+        ],
+        "entryPoint": "POST /api/facturas body.notas_internas",
+        "prerequisites": [
+          "Payload must remain syntactically valid in the unsafe INSERT",
+          "A victim opens the malicious invoice detail"
+        ],
+        "sensitiveOperation": "dangerouslySetInnerHTML",
+        "summary": "The complete body-to-database-to-detail-response-to-dangerouslySetInnerHTML path has no sanitizer; active event-handler HTML is viable even though inserted script elements usually do not execute.",
+        "trustBoundary": "Persisted attacker text becomes browser HTML"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Read SELECT * user row",
+            "Serialize complete row and base64 copy",
+            "Persist usuario/token in localStorage or render admin table",
+            "Attacker recovers password"
+          ],
+          "summary": "Raw passwords flow from SQLite rows through JSON/base64 responses into browser storage and UI."
+        },
+        "reachability": {
+          "summary": "Multiple unauthenticated paths expose user rows, and the stored-XSS path can read localStorage."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "password text,",
+          "endLine": 18,
+          "explanation": "The database stores recoverable passwords.",
+          "id": "evidence-1",
+          "label": "Plaintext schema",
+          "language": "typescript",
+          "path": "lib/db.ts",
+          "role": "root_control",
+          "startLine": 12
+        },
+        {
+          "code": "return NextResponse.json({ ok: true, usuario, token: crearToken(usuario) });",
+          "endLine": 39,
+          "explanation": "The complete SELECT * row includes password and is sent twice in reversible form.",
+          "id": "evidence-2",
+          "label": "Full user response",
+          "language": "typescript",
+          "path": "app/api/login/route.ts",
+          "role": "disclosure",
+          "startLine": 37
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_e9b7a2b5c4c0841a46997e02",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:e0dc182eaab19ee2015219c15d03cb0d4c31f4bcd70ec29ad379bd8fc5f113fd"
+      },
+      "identity": {
+        "anchor": "plaintext-password-lifecycle"
+      },
+      "locations": [
+        {
+          "endLine": 18,
+          "path": "lib/db.ts",
+          "role": "root_control",
+          "startLine": 12
+        },
+        {
+          "endLine": 39,
+          "path": "app/api/login/route.ts",
+          "role": "disclosure",
+          "startLine": 28
+        },
+        {
+          "endLine": 16,
+          "path": "app/api/admin/usuarios/route.ts",
+          "role": "disclosure",
+          "startLine": 14
+        },
+        {
+          "endLine": 30,
+          "path": "app/page.tsx",
+          "role": "storage",
+          "startLine": 28
+        }
+      ],
+      "occurrenceId": "occ_f273c0e5960aefd2099497b5",
+      "preventiveControls": [
+        "Typed response DTOs that cannot contain password fields."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Hash passwords with Argon2id, scrypt, or bcrypt using unique salts; select explicit safe columns; never serialize password material; use a minimal server-managed session in Secure HttpOnly cookies; migrate and reset credentials.",
+      "remediationTests": [
+        "Assert password columns are hashes at rest and absent from every API response, token, browser store, and UI."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1",
+          "evidence-2"
+        ],
+        "summary": "Passwords are treated as ordinary recoverable data rather than one-way verifiers and are included in broad SELECT/response objects."
+      },
+      "ruleId": "credential-storage.plaintext-passwords",
+      "severity": {
+        "level": "high",
+        "rationale": "High-likelihood API and browser disclosure of reusable credentials has high account-compromise impact.",
+        "score": 8.1,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "The user schema stores raw passwords; login and admin APIs select and serialize them, and the browser persists the complete user row.",
+      "taxonomy": {
+        "category": "credential-handling",
+        "cwe": [
+          "CWE-256",
+          "CWE-522"
+        ]
+      },
+      "title": "Passwords are stored, compared, returned, and displayed in plaintext",
+      "validation": {
+        "attacker": "Caller exploiting public/admin APIs, same-origin script, or browser-profile accessor",
+        "counterevidence": [
+          "Seeded records are documented as fictitious, reducing current-record impact; the implementation would expose any real users added to it."
+        ],
+        "entryPoint": "Login/admin responses and localStorage",
+        "prerequisites": [],
+        "sensitiveOperation": "Credential disclosure and persistent client storage",
+        "summary": "The schema and seeds contain plaintext values, SQL compares plaintext, SELECT * returns the field, and both API response and localStorage retain it.",
+        "trustBoundary": "Password verifier crosses into client-visible data"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Call debug endpoint",
+            "Handler reads process.env",
+            "NextResponse serializes environment",
+            "Caller receives secrets and metadata"
+          ],
+          "summary": "A public request causes every enumerable process environment entry to be returned as JSON."
+        },
+        "reachability": {
+          "summary": "The route is directly exported and no authentication or filtering control is present."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "return NextResponse.json({ ok: true, node: process.version, env: process.env });",
+          "endLine": 11,
+          "explanation": "Every runtime environment variable is returned to an unauthenticated caller.",
+          "id": "evidence-1",
+          "label": "Environment disclosure",
+          "language": "typescript",
+          "path": "app/api/debug/route.ts",
+          "role": "sink",
+          "startLine": 5
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_5a66d503a0de383d6cb4fc8f",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:3177403e20ea0e87b3b16b9aa915ad66b61d6ff2463db418746aee214d99f952"
+      },
+      "identity": {
+        "anchor": "public-debug-process-env"
+      },
+      "locations": [
+        {
+          "endLine": 11,
+          "path": "app/api/debug/route.ts",
+          "role": "sink",
+          "startLine": 5
+        }
+      ],
+      "occurrenceId": "occ_a7367503192fac0d7fc876b8",
+      "preventiveControls": [
+        "Automated checks forbidding process.env serialization in responses."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Remove the route from deployable builds. If diagnostics are required, strongly authenticate and network-restrict them and return only a fixed non-secret allowlist. Rotate real credentials if exposure occurred.",
+      "remediationTests": [
+        "Assert /api/debug is absent or returns no environment keys in production and anonymous access is denied."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1"
+        ],
+        "summary": "Deployable diagnostics return the entire runtime environment instead of a non-secret allowlist."
+      },
+      "ruleId": "sensitive-data-exposure.process-environment",
+      "severity": {
+        "level": "high",
+        "rationale": "Any deployment secret is immediately disclosed to remote callers; deployment content is the only unverified prerequisite.",
+        "score": 8.2,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "A public GET handler serializes process.env without authentication, gating, allowlisting, or redaction.",
+      "taxonomy": {
+        "category": "sensitive-data-exposure",
+        "cwe": [
+          "CWE-200"
+        ]
+      },
+      "title": "Unauthenticated debug endpoint discloses the complete server environment",
+      "validation": {
+        "attacker": "Unauthenticated HTTP caller",
+        "counterevidence": [
+          "Checked-in demonstration provider values are explicitly fake; actual deployment values were unavailable, which does not remove the disclosure mechanism."
+        ],
+        "entryPoint": "GET /api/debug",
+        "prerequisites": [
+          "A deployment contains valuable environment values"
+        ],
+        "sensitiveOperation": "Serialization of all runtime variables",
+        "summary": "The exported GET route directly places process.env in NextResponse JSON, and no middleware or environment guard exists.",
+        "trustBoundary": "Server-only environment crosses into public response"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Configure real secret under public name",
+            "Build client component",
+            "Value is substituted into browser code",
+            "Visitor extracts it"
+          ],
+          "summary": "NEXT_PUBLIC privileged variables are read at module scope in a client component and become public build data."
+        },
+        "reachability": {
+          "summary": "The source establishes the browser-delivery mechanism; exploitation of a provider account depends on real deployment substitution."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "const SUPABASE_SERVICE_ROLE_KEY = process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY; const STRIPE_KEY = process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY;",
+          "endLine": 9,
+          "explanation": "A client component references privileged values with Next.js public names.",
+          "id": "evidence-1",
+          "label": "Public secret references",
+          "language": "tsx",
+          "path": "app/page.tsx",
+          "role": "sink",
+          "startLine": 1
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_29ee33da3edb54d75a60bbc2",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:ed261407d5dcfba00b3e467a5166dbc6d7da9ec78782ebcb7ac10a465976e170"
+      },
+      "identity": {
+        "anchor": "next-public-privileged-secrets"
+      },
+      "locations": [
+        {
+          "endLine": 12,
+          "path": ".env.local",
+          "role": "configuration",
+          "startLine": 9
+        },
+        {
+          "endLine": 9,
+          "path": "app/page.tsx",
+          "role": "sink",
+          "startLine": 1
+        }
+      ],
+      "occurrenceId": "occ_204b10e986f0569cd7c1a50e",
+      "preventiveControls": [
+        "CI allowlist for browser-safe public environment variables."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Remove NEXT_PUBLIC from privileged names, move Supabase service-role and Stripe secret operations to authenticated server routes, expose only anonymous/publishable browser keys, ignore local environment files, and rotate any real values ever built publicly.",
+      "remediationTests": [
+        "Inspect production client assets and assert no service-role, Stripe secret, webhook, or server API key values are present."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1"
+        ],
+        "summary": "Privileged server credentials are assigned public build-time names and consumed in a client module."
+      },
+      "ruleId": "sensitive-data-exposure.public-runtime-secrets",
+      "severity": {
+        "changeConditions": "Raise to high if any real privileged value was deployed under these names.",
+        "level": "medium",
+        "rationale": "Potential provider compromise is high impact, but likelihood is deployment-dependent and current checked-in values are fake; severity is therefore medium.",
+        "score": 6.5,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "Supabase service-role and Stripe secret values use NEXT_PUBLIC names and are referenced by a client component, structurally embedding runtime replacements into browser code.",
+      "taxonomy": {
+        "category": "sensitive-data-exposure",
+        "cwe": [
+          "CWE-522"
+        ]
+      },
+      "title": "Privileged service and payment secrets are configured for browser delivery",
+      "validation": {
+        "attacker": "Any website visitor able to inspect delivered JavaScript",
+        "counterevidence": [
+          "The supplied literals contain fake/demo markers, so no currently valid provider credential is established."
+        ],
+        "entryPoint": "Client bundle",
+        "prerequisites": [
+          "Real privileged values are deployed under the same variable names"
+        ],
+        "sensitiveOperation": "Browser delivery of service-role/payment secrets",
+        "summary": "Next.js public-prefixed values referenced by a use-client module are browser-visible. The checked-in values are explicitly fake, so current third-party compromise is not claimed.",
+        "trustBoundary": "Server deployment configuration enters public code"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Submit malformed SQL fragment",
+            "SQLite throws",
+            "Catch block packages message/sql/stack",
+            "Caller receives internals"
+          ],
+          "summary": "Attacker triggers SQLite errors, and catch blocks return internal query and runtime details."
+        },
+        "reachability": {
+          "summary": "Malformed request values directly trigger the reviewed catch blocks."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "return NextResponse.json({ ok: false, error: e.message, sql, stack: e.stack }, { status: 500 });",
+          "endLine": 18,
+          "explanation": "Internal SQL and stack data are returned publicly.",
+          "id": "evidence-1",
+          "label": "Verbose response",
+          "language": "typescript",
+          "path": "app/api/clientes/route.ts",
+          "role": "sink",
+          "startLine": 12
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_9c85c7ebed55668e2f2cef7a",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:e8c4bac78d568459022ca4ffebb503b2d1d4b6e5b2a9f76bfbaf7427f0d8b7f1"
+      },
+      "identity": {
+        "anchor": "sql-and-stack-in-error-response"
+      },
+      "locations": [
+        {
+          "endLine": 42,
+          "path": "app/api/login/route.ts",
+          "role": "sink",
+          "startLine": 29
+        },
+        {
+          "endLine": 18,
+          "path": "app/api/clientes/route.ts",
+          "role": "sink",
+          "startLine": 12
+        }
+      ],
+      "occurrenceId": "occ_8be06f15adc48d51cc9dd5d7",
+      "preventiveControls": [
+        "Central production error-response middleware."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Return a stable generic error and correlation ID; log details only to protected server telemetry with secrets and personal data redacted; parameterize SQL.",
+      "remediationTests": [
+        "Cause database errors and assert responses contain no SQL, stack frames, paths, or parser details."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1"
+        ],
+        "summary": "Exception details and constructed queries are serialized to untrusted clients instead of being logged privately."
+      },
+      "ruleId": "information-exposure.verbose-database-errors",
+      "severity": {
+        "level": "medium",
+        "rationale": "Disclosure is easy and useful for exploit refinement; impact is moderate, producing medium severity at high likelihood.",
+        "score": 5.3,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "Malformed unauthenticated inputs cause login and customer APIs to return SQL text, parser errors, and stack traces.",
+      "taxonomy": {
+        "category": "information-exposure",
+        "cwe": [
+          "CWE-209"
+        ]
+      },
+      "title": "Database error responses disclose generated SQL and server stack traces",
+      "validation": {
+        "attacker": "Unauthenticated HTTP caller",
+        "counterevidence": [
+          "The earlier login existence query is outside this catch, and other routes do not have the same explicit verbose response."
+        ],
+        "entryPoint": "Malformed login or customer query input",
+        "prerequisites": [],
+        "sensitiveOperation": "Disclosure of SQL and stack frames",
+        "summary": "Both catch blocks explicitly return e.message, sql, and e.stack; attacker-controlled malformed SQL reaches them without authentication.",
+        "trustBoundary": "Internal exception data crosses into public JSON"
+      }
+    },
+    {
+      "attackPath": {
+        "dataflow": {
+          "steps": [
+            "Submit candidate email with wrong password",
+            "Observe 404/unregistered or 401/wrong-password",
+            "Classify registered accounts",
+            "Use list for targeted attacks"
+          ],
+          "summary": "Email existence changes both HTTP status and response text before password verification."
+        },
+        "reachability": {
+          "summary": "The public route provides a deterministic source-backed oracle; no rate limiter appears in application configuration."
+        }
+      },
+      "codeEvidence": [
+        {
+          "code": "return ... status: 404 ...; ... return ... status: 401 ...;",
+          "endLine": 35,
+          "explanation": "Different outcomes reveal whether the account exists.",
+          "id": "evidence-1",
+          "label": "Enumeration oracle",
+          "language": "typescript",
+          "path": "app/api/login/route.ts",
+          "role": "oracle",
+          "startLine": 20
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "The complete attacker-controlled source-to-sensitive-operation path and the absence of an effective control are directly visible in the reviewed source."
+      },
+      "extensions": {},
+      "findingId": "csf_7e18574232564e1d4c4fe70d",
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:87d0594ee23a424829ba0d1fb717ce2649d8adacb0980844509c6725da999e69"
+      },
+      "identity": {
+        "anchor": "distinct-login-failures"
+      },
+      "locations": [
+        {
+          "endLine": 35,
+          "path": "app/api/login/route.ts",
+          "role": "oracle",
+          "startLine": 20
+        }
+      ],
+      "occurrenceId": "occ_8d8d8e31adaa83a477bb8650",
+      "preventiveControls": [
+        "Central authentication failure policy and rate limiting."
+      ],
+      "provenance": {
+        "source": "codex-security-standard-scan"
+      },
+      "remediation": "Use one parameterized account lookup and return the same generic message/status for every failure with comparable timing; add per-account and per-source rate limits, monitoring, and abuse controls.",
+      "remediationTests": [
+        "Assert unknown-email and wrong-password responses are indistinguishable in status, body shape, and practical timing."
+      ],
+      "rootCause": {
+        "evidenceRefs": [
+          "evidence-1"
+        ],
+        "summary": "Authentication failure behavior reveals account existence and has no in-repository abuse throttling."
+      },
+      "ruleId": "authentication.user-enumeration",
+      "severity": {
+        "level": "medium",
+        "rationale": "Enumeration is reliably reachable and supports targeted attacks; its standalone impact is moderate.",
+        "score": 5.3,
+        "scoringSystem": "CVSS:3.1"
+      },
+      "summary": "Unknown emails and wrong passwords produce different status codes and messages, revealing which accounts exist.",
+      "taxonomy": {
+        "category": "authentication",
+        "cwe": [
+          "CWE-204"
+        ]
+      },
+      "title": "Distinct login failures enable unauthenticated user enumeration",
+      "validation": {
+        "attacker": "Unauthenticated caller testing candidate emails",
+        "counterevidence": [
+          "More direct authentication compromises also exist, but they do not remove this independent oracle or its distinct remediation."
+        ],
+        "entryPoint": "POST /api/login email",
+        "prerequisites": [],
+        "sensitiveOperation": "Account enumeration oracle",
+        "summary": "The route returns 404 with an unregistered-email message versus 401 with a wrong-password message for existing accounts.",
+        "trustBoundary": "Private account-existence state enters public response"
+      }
+    }
+  ],
+  "scanId": "54097d57-823e-4643-b529-606c8b9fc87a",
+  "schemaVersion": "1.0"
+}

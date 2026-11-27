@@ -1,0 +1,6 @@
+{
+  "name": "criterio-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Marks scripts/ as ESM so .js helpers in lib/ load natively. No dependencies, ever."
+}

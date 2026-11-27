@@ -1,0 +1,775 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "automationDetails": {
+        "id": "54097d57-823e-4643-b529-606c8b9fc87a"
+      },
+      "properties": {
+        "codexSecuritySchemaVersion": "1.0",
+        "codexSecurityTargetKind": "directory_snapshot"
+      },
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/login/route.ts"
+                },
+                "region": {
+                  "endLine": 33,
+                  "startLine": 21
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/clientes/route.ts"
+                },
+                "region": {
+                  "endLine": 26,
+                  "startLine": 8
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/facturas/route.ts"
+                },
+                "region": {
+                  "endLine": 25,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/facturas/%5Bid%5D/route.ts"
+                },
+                "region": {
+                  "endLine": 22,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/admin/usuarios/route.ts"
+                },
+                "region": {
+                  "endLine": 23,
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Request fields from every major API surface are interpolated into SQLite statements, enabling authentication bypass, cross-table reads, and modifications."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:5eaddcecd40009147e773ae151252f856fd3c90c742f0498b1bd875159624d5d",
+            "primaryLocationLineHash": "696398564fe50c25:1"
+          },
+          "properties": {
+            "category": "injection",
+            "confidence": "high",
+            "findingId": "csf_53fb28fafa738dda8d2a402e",
+            "occurrenceId": "occ_09d154b1007370b7967528c8",
+            "severity": "critical"
+          },
+          "ruleId": "sql-injection.request-data-to-sql",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/admin/usuarios/route.ts"
+                },
+                "region": {
+                  "endLine": 23,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "untrusted_claim_source"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/admin/page.tsx"
+                },
+                "region": {
+                  "endLine": 19,
+                  "startLine": 11
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:evidence-1"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/admin/usuarios/route.ts"
+                },
+                "region": {
+                  "endLine": 16,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:evidence-2"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/admin/usuarios/route.ts"
+                },
+                "region": {
+                  "endLine": 23,
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Admin GET trusts a caller-chosen role header, while admin POST changes stored roles without any authentication or authorization."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:3059610c665c7ee4446e7b1172c96de669b5cc679b852383ca4119fbff48a87c",
+            "primaryLocationLineHash": "95a327a7acb7c34b:1"
+          },
+          "properties": {
+            "category": "broken-access-control",
+            "confidence": "high",
+            "findingId": "csf_4ef9bef18c750b60eedc9a89",
+            "occurrenceId": "occ_0b6bfaf4ca381de209e44dd7",
+            "severity": "high"
+          },
+          "ruleId": "broken-access-control.admin-role-claim",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "message": {
+                "text": "configuration"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env.local"
+                },
+                "region": {
+                  "endLine": 12,
+                  "startLine": 9
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/page.tsx"
+                },
+                "region": {
+                  "endLine": 9,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Supabase service-role and Stripe secret values use NEXT_PUBLIC names and are referenced by a client component, structurally embedding runtime replacements into browser code."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:ed261407d5dcfba00b3e467a5166dbc6d7da9ec78782ebcb7ac10a465976e170",
+            "primaryLocationLineHash": "6ca3327f8a53bbc2:1"
+          },
+          "properties": {
+            "category": "sensitive-data-exposure",
+            "confidence": "high",
+            "findingId": "csf_29ee33da3edb54d75a60bbc2",
+            "occurrenceId": "occ_204b10e986f0569cd7c1a50e",
+            "severity": "medium"
+          },
+          "ruleId": "sensitive-data-exposure.public-runtime-secrets",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/clientes/route.ts"
+                },
+                "region": {
+                  "endLine": 27,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/facturas/route.ts"
+                },
+                "region": {
+                  "endLine": 27,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "entry_and_sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/facturas/%5Bid%5D/route.ts"
+                },
+                "region": {
+                  "endLine": 23,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:evidence-2"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/facturas/route.ts"
+                },
+                "region": {
+                  "endLine": 24,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Public customer and invoice handlers trust client-selected tenant/object identifiers and omit server-side authentication and ownership checks."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:aaaa8b5fc8060dd78ba3d03718d4ec5b2554d2d42dcecf867c7fef07c83d92c5",
+            "primaryLocationLineHash": "cd71cc2ab488013d:1"
+          },
+          "properties": {
+            "category": "broken-access-control",
+            "confidence": "high",
+            "findingId": "csf_660796d09f371c386498c4ba",
+            "occurrenceId": "occ_5fc45235082662031ce5e142",
+            "severity": "high"
+          },
+          "ruleId": "broken-access-control.tenant-business-apis",
+          "ruleIndex": 2
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "root_control"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/session.ts"
+                },
+                "region": {
+                  "endLine": 3,
+                  "startLine": 3
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/login/route.ts"
+                },
+                "region": {
+                  "endLine": 17,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A repository-visible universal password selects the first administrator without binding authentication to the submitted email."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:98b6c51b79c0e4cdd8b541b096c7f3eae0e264ad535c7280d91aedf49f65aa30",
+            "primaryLocationLineHash": "174fe860ee2105b2:1"
+          },
+          "properties": {
+            "category": "authentication",
+            "confidence": "high",
+            "findingId": "csf_4d59ed124245a7d24c3b2f7a",
+            "occurrenceId": "occ_7c3be70a54d6c47cd07c9e51",
+            "severity": "critical"
+          },
+          "ruleId": "hardcoded-credential.admin-master-password",
+          "ruleIndex": 5
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/login/route.ts"
+                },
+                "region": {
+                  "endLine": 42,
+                  "startLine": 29
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/clientes/route.ts"
+                },
+                "region": {
+                  "endLine": 18,
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Malformed unauthenticated inputs cause login and customer APIs to return SQL text, parser errors, and stack traces."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:e8c4bac78d568459022ca4ffebb503b2d1d4b6e5b2a9f76bfbaf7427f0d8b7f1",
+            "primaryLocationLineHash": "4cf024acf05bf483:1"
+          },
+          "properties": {
+            "category": "information-exposure",
+            "confidence": "high",
+            "findingId": "csf_9c85c7ebed55668e2f2cef7a",
+            "occurrenceId": "occ_8be06f15adc48d51cc9dd5d7",
+            "severity": "medium"
+          },
+          "ruleId": "information-exposure.verbose-database-errors",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "message": {
+                "text": "oracle"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/login/route.ts"
+                },
+                "region": {
+                  "endLine": 35,
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Unknown emails and wrong passwords produce different status codes and messages, revealing which accounts exist."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:87d0594ee23a424829ba0d1fb717ce2649d8adacb0980844509c6725da999e69",
+            "primaryLocationLineHash": "e9a4061412547d39:1"
+          },
+          "properties": {
+            "category": "authentication",
+            "confidence": "high",
+            "findingId": "csf_7e18574232564e1d4c4fe70d",
+            "occurrenceId": "occ_8d8d8e31adaa83a477bb8650",
+            "severity": "medium"
+          },
+          "ruleId": "authentication.user-enumeration",
+          "ruleIndex": 0
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "source"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/facturas/route.ts"
+                },
+                "region": {
+                  "endLine": 25,
+                  "startLine": 16
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "transfer"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/facturas/%5Bid%5D/route.ts"
+                },
+                "region": {
+                  "endLine": 16,
+                  "startLine": 7
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/facturas/page.tsx"
+                },
+                "region": {
+                  "endLine": 122,
+                  "startLine": 113
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:evidence-2"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/facturas/page.tsx"
+                },
+                "region": {
+                  "endLine": 122,
+                  "startLine": 121
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Unauthenticated invoice notes are persisted and later rendered with dangerouslySetInnerHTML in another user's origin."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:6bbd5a31f18cde327d14b6294a2d097774de957436cdd2248fc076e487ac38b3",
+            "primaryLocationLineHash": "f9e8144d4a5f347c:1"
+          },
+          "properties": {
+            "category": "cross-site-scripting",
+            "confidence": "high",
+            "findingId": "csf_9310d77bee44456fc794fdc7",
+            "occurrenceId": "occ_9baa3dbcc3f945c8e7adde8c",
+            "severity": "high"
+          },
+          "ruleId": "cross-site-scripting.stored-invoice-notes",
+          "ruleIndex": 4
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/debug/route.ts"
+                },
+                "region": {
+                  "endLine": 11,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A public GET handler serializes process.env without authentication, gating, allowlisting, or redaction."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:3177403e20ea0e87b3b16b9aa915ad66b61d6ff2463db418746aee214d99f952",
+            "primaryLocationLineHash": "c219abf686c71d66:1"
+          },
+          "properties": {
+            "category": "sensitive-data-exposure",
+            "confidence": "high",
+            "findingId": "csf_5a66d503a0de383d6cb4fc8f",
+            "occurrenceId": "occ_a7367503192fac0d7fc876b8",
+            "severity": "high"
+          },
+          "ruleId": "sensitive-data-exposure.process-environment",
+          "ruleIndex": 7
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "root_control"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/db.ts"
+                },
+                "region": {
+                  "endLine": 18,
+                  "startLine": 12
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "disclosure"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/login/route.ts"
+                },
+                "region": {
+                  "endLine": 39,
+                  "startLine": 28
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "disclosure"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/admin/usuarios/route.ts"
+                },
+                "region": {
+                  "endLine": 16,
+                  "startLine": 14
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "storage"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/page.tsx"
+                },
+                "region": {
+                  "endLine": 30,
+                  "startLine": 28
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "evidence:evidence-2"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/api/login/route.ts"
+                },
+                "region": {
+                  "endLine": 39,
+                  "startLine": 37
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The user schema stores raw passwords; login and admin APIs select and serialize them, and the browser persists the complete user row."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:e0dc182eaab19ee2015219c15d03cb0d4c31f4bcd70ec29ad379bd8fc5f113fd",
+            "primaryLocationLineHash": "8b8be9ba095d002:1"
+          },
+          "properties": {
+            "category": "credential-handling",
+            "confidence": "high",
+            "findingId": "csf_e9b7a2b5c4c0841a46997e02",
+            "occurrenceId": "occ_f273c0e5960aefd2099497b5",
+            "severity": "high"
+          },
+          "ruleId": "credential-storage.plaintext-passwords",
+          "ruleIndex": 3
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Codex Security",
+          "rules": [
+            {
+              "id": "authentication.user-enumeration",
+              "name": "authentication.user-enumeration",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "authentication.user-enumeration"
+              }
+            },
+            {
+              "id": "broken-access-control.admin-role-claim",
+              "name": "broken-access-control.admin-role-claim",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "broken-access-control.admin-role-claim"
+              }
+            },
+            {
+              "id": "broken-access-control.tenant-business-apis",
+              "name": "broken-access-control.tenant-business-apis",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "broken-access-control.tenant-business-apis"
+              }
+            },
+            {
+              "id": "credential-storage.plaintext-passwords",
+              "name": "credential-storage.plaintext-passwords",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "credential-storage.plaintext-passwords"
+              }
+            },
+            {
+              "id": "cross-site-scripting.stored-invoice-notes",
+              "name": "cross-site-scripting.stored-invoice-notes",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "cross-site-scripting.stored-invoice-notes"
+              }
+            },
+            {
+              "id": "hardcoded-credential.admin-master-password",
+              "name": "hardcoded-credential.admin-master-password",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "hardcoded-credential.admin-master-password"
+              }
+            },
+            {
+              "id": "information-exposure.verbose-database-errors",
+              "name": "information-exposure.verbose-database-errors",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "information-exposure.verbose-database-errors"
+              }
+            },
+            {
+              "id": "sensitive-data-exposure.process-environment",
+              "name": "sensitive-data-exposure.process-environment",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "sensitive-data-exposure.process-environment"
+              }
+            },
+            {
+              "id": "sensitive-data-exposure.public-runtime-secrets",
+              "name": "sensitive-data-exposure.public-runtime-secrets",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "sensitive-data-exposure.public-runtime-secrets"
+              }
+            },
+            {
+              "id": "sql-injection.request-data-to-sql",
+              "name": "sql-injection.request-data-to-sql",
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "sql-injection.request-data-to-sql"
+              }
+            }
+          ],
+          "version": "0.1.15"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

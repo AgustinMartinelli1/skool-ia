@@ -1,0 +1,12 @@
+[Unit]
+Description=Ingesta diaria del segundo cerebro
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/brain/vault
+Environment=BRAIN_DIR=/opt/brain/vault
+ExecStart=/opt/brain/bin/ingest.sh
+TimeoutStartSec=1800
+StandardOutput=append:/opt/brain/logs/systemd-ingest.log
+StandardError=append:/opt/brain/logs/systemd-ingest.log

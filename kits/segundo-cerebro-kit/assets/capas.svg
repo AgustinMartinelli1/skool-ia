@@ -1,0 +1,69 @@
+<svg width="1280" height="330" viewBox="0 0 1280 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Las tres capas: raw inmutable, wiki que escribe el LLM, y CLAUDE.md como contrato">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="40%" r="85%">
+      <stop offset="0%" stop-color="#0E4224"/>
+      <stop offset="60%" stop-color="#092910"/>
+      <stop offset="100%" stop-color="#061A0C"/>
+    </radialGradient>
+    <pattern id="dots2" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#2BFF6A" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="330" rx="16" fill="url(#bg2)"/>
+  <rect width="1280" height="330" rx="16" fill="url(#dots2)"/>
+  <rect x="0.5" y="0.5" width="1279" height="329" rx="15.5" fill="none" stroke="#2BFF6A" stroke-opacity="0.14"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect x="56" y="34" width="8" height="8" fill="#2BFF6A"/>
+    <text x="76" y="42" fill="#2BFF6A" font-size="13" letter-spacing="2.4" font-weight="600">LAS TRES CAPAS · EL CONTRATO ES INVIOLABLE</text>
+  </g>
+
+  <!-- raw -->
+  <g transform="translate(56, 76)">
+    <rect x="0" y="0" width="368" height="212" rx="12" fill="#04120A" stroke="#8FB89B" stroke-opacity="0.30"/>
+    <text x="24" y="42" font-family="ui-monospace, monospace" font-size="26" font-weight="700" fill="#E6F2E9">raw/</text>
+    <text x="24" y="72" font-family="ui-monospace, monospace" font-size="13.5" fill="#8FB89B">FUENTES · INMUTABLES</text>
+    <line x1="24" y1="90" x2="344" y2="90" stroke="#2BFF6A" stroke-opacity="0.12"/>
+    <g font-family="ui-monospace, monospace" font-size="13.5" fill="#8FB89B">
+      <text x="24" y="118">Tú las curas.</text>
+      <text x="24" y="142" fill="#E0674A">El LLM lee, nunca escribe.</text>
+      <text x="24" y="172">Es tu auditoría contra</text>
+      <text x="24" y="192">alucinaciones.</text>
+    </g>
+  </g>
+
+  <text x="446" y="192" font-family="ui-monospace, monospace" font-size="24" fill="#2BFF6A" font-weight="700">→</text>
+
+  <!-- wiki -->
+  <g transform="translate(496, 76)">
+    <rect x="0" y="0" width="368" height="212" rx="12" fill="#08210F" stroke="#2BFF6A" stroke-opacity="0.42"/>
+    <text x="24" y="42" font-family="ui-monospace, monospace" font-size="26" font-weight="700" fill="#2BFF6A">wiki/</text>
+    <text x="24" y="72" font-family="ui-monospace, monospace" font-size="13.5" fill="#8FB89B">CONOCIMIENTO CURADO</text>
+    <line x1="24" y1="90" x2="344" y2="90" stroke="#2BFF6A" stroke-opacity="0.12"/>
+    <g font-family="ui-monospace, monospace" font-size="13.5" fill="#8FB89B">
+      <text x="24" y="118" fill="#E6F2E9">El LLM lo escribe entero.</text>
+      <text x="24" y="142">Tú lo lees. Es de él.</text>
+      <text x="24" y="172" fill="#2BFF6A">El activo: no se regenera</text>
+      <text x="24" y="192" fill="#2BFF6A">con nada.</text>
+    </g>
+  </g>
+
+  <text x="886" y="192" font-family="ui-monospace, monospace" font-size="24" fill="#EEB53B" font-weight="700">→</text>
+
+  <!-- schema -->
+  <g transform="translate(936, 76)">
+    <rect x="0" y="0" width="288" height="212" rx="12" fill="#1C1408" stroke="#EEB53B" stroke-opacity="0.42"/>
+    <text x="24" y="42" font-family="ui-monospace, monospace" font-size="21" font-weight="700" fill="#EEB53B">CLAUDE.md</text>
+    <text x="24" y="72" font-family="ui-monospace, monospace" font-size="13.5" fill="#8FB89B">EL CONTRATO</text>
+    <line x1="24" y1="90" x2="264" y2="90" stroke="#EEB53B" stroke-opacity="0.16"/>
+    <g font-family="ui-monospace, monospace" font-size="13.5" fill="#8FB89B">
+      <text x="24" y="118">Lo co-evolucionan</text>
+      <text x="24" y="138">los dos.</text>
+      <text x="24" y="168" fill="#EEB53B">La capa que todos</text>
+      <text x="24" y="188" fill="#EEB53B">se saltan.</text>
+    </g>
+  </g>
+
+  <text x="56" y="314" font-family="ui-monospace, monospace" font-size="13" fill="#5F8B70">Sin la tercera capa no tienes un wiki: tienes un chat que a veces escribe archivos.</text>
+</svg>

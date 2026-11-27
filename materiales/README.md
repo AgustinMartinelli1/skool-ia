@@ -8,3 +8,5 @@
 | `mi-primer-cliente/` | Kit de prospección y venta de landings (nov-2026) | `notas/mi-primer-cliente.md` |
 
 Los originales se guardan sin modificar. Las versiones listas para usar de los skills están en `.claude/skills/`.
+
+Catálogo de los repos de Carlos Domínguez: `repos-carlos-dominguez.md`.

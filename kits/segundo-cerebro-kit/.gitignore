@@ -1,0 +1,13 @@
+graphify-out/
+grafo-out/
+graft/
+.graft/
+node_modules/
+logs/
+eval/runs/
+.DS_Store
+raw/.indexed-files.txt
+
+__pycache__/
+*.pyc
+_preview.html

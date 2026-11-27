@@ -1,0 +1,163 @@
+/* =========================================================================
+   brand.css — generado por criterio (scripts/tokens.mjs)
+   Proyecto: Mi Producto
+   Generado: 2026-07-21
+
+   NO edites este archivo a mano: se regenera. Las decisiones viven en
+   brand.json y motion.json. Aqui solo se compilan.
+
+   Tres niveles, y el orden importa:
+
+     1. primitivos  el valor crudo. No significa nada todavia.
+     2. semanticos  el proposito. AQUI y solo aqui se rebrandea o se hace theming.
+     3. componente  la pared especifica. Lo que consume tu CSS.
+
+   Regla practica: tus componentes solo usan variables del nivel 3. Si un
+   componente referencia un primitivo, acabas de romper la posibilidad de
+   cambiar la marca sin tocar 40 archivos.
+   ========================================================================= */
+
+:root {
+  /* -----------------------------------------------------------------------
+     NIVEL 1 — PRIMITIVOS
+     El valor literal. Nombrados por lo que SON (amber-400), nunca por para
+     que sirven. Si algun dia el primario deja de ser ambar, este bloque no
+     cambia: cambia el nivel 2.
+     ----------------------------------------------------------------------- */
+
+  --orange-600: #C2410C;                       /* Terracota encendida */
+  --orange-800: #8C2C08;                       /* Barro cocido */
+  --teal-800: #0F766E;                         /* Verde salvia profundo */
+  --amber-50: #FFFBF5;                         /* Lino crudo */
+  --amber-100: #FBF1E4;                        /* Papel de algodon */
+  --neutral-50: #FFFFFF;                       /* Blanco cal */
+  --amber-300: #E9D9C4;                        /* Arena tamizada */
+  --orange-900: #2B1D12;                       /* Tinta sepia */
+  --orange-700: #5B4A3B;                       /* Corteza seca */
+  --orange-500: #6F6054;                       /* Ceniza tibia */
+  --emerald-700: #2F6F4F;                      /* Verde de confirmacion */
+  --red-600: #A32F2B;                          /* Rojo de cancelacion */
+  --amber-700: #8A5A0F;                        /* Ambar de aviso */
+  --orange-900-a60: rgba(43, 29, 18, 0.6);     /* overlay derivado del texto */
+  --font-stack-fraunces: Fraunces, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack-nunito-sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --size-8: 8px;
+  --size-12: 12px;
+  --size-20: 20px;
+  --size-1: 1px;
+  --size-16: 16px;
+  --size-24: 24px;
+  --size-64: 64px;
+  --size-96: 96px;
+  --size-128: 128px;
+  --time-80: 80ms;
+  --time-160: 160ms;
+  --time-240: 240ms;
+  --time-360: 360ms;
+  --bezier-default: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --bezier-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --bezier-exit: cubic-bezier(0.4, 0, 1, 1);
+  --bezier-emphasis: cubic-bezier(0.34, 1.06, 0.64, 1);
+  --time-60: 60ms;
+  --time-30: 30ms;
+
+  /* -----------------------------------------------------------------------
+     NIVEL 2 — SEMANTICOS
+     El proposito. Este es el unico bloque que tocas para rebrandear, para
+     hacer un tema oscuro o para probar una direccion visual distinta.
+     ----------------------------------------------------------------------- */
+
+  --color-primary: var(--orange-600);
+  --color-primary-deep: var(--orange-800);
+  --color-accent: var(--teal-800);
+  --color-background: var(--amber-50);
+  --color-surface: var(--amber-100);
+  --color-surface-elevated: var(--neutral-50);
+  --color-border: var(--amber-300);
+  --color-text: var(--orange-900);
+  --color-text-muted: var(--orange-700);
+  --color-text-subtle: var(--orange-500);
+  --color-success: var(--emerald-700);
+  --color-danger: var(--red-600);
+  --color-warning: var(--amber-700);
+  --color-scrim: var(--orange-900-a60);
+  --font-display: var(--font-stack-fraunces);
+  --weight-display: 400;
+  --weight-display-strong: 600;
+  --font-body: var(--font-stack-nunito-sans);
+  --weight-body: 400;
+  --weight-body-strong: 600;
+  --radius-sm: var(--size-8);
+  --radius-md: var(--size-12);
+  --radius-lg: var(--size-20);
+  --border-width: var(--size-1);
+  --space-unit: var(--size-8);
+  --gap-xs: var(--size-8);
+  --gap-sm: var(--size-12);
+  --gap-md: var(--size-16);
+  --gap-lg: var(--size-24);
+  --section-y-sm: var(--size-64);
+  --section-y-md: var(--size-96);
+  --section-y-lg: var(--size-128);
+  --duration-instant: var(--time-80);
+  --duration-fast: var(--time-160);
+  --duration-base: var(--time-240);
+  --duration-slow: var(--time-360);
+  --ease-default: var(--bezier-default);
+  --ease-entrance: var(--bezier-entrance);
+  --ease-exit: var(--bezier-exit);
+  --ease-emphasis: var(--bezier-emphasis);
+  --stagger-subtle: var(--time-60);
+  --stagger-tight: var(--time-30);
+
+  /* -----------------------------------------------------------------------
+     NIVEL 3 — COMPONENTE
+     La pared especifica. Lo que tus botones, cards e inputs consumen de
+     verdad. Un componente que lee de aqui nunca necesita saber que color es.
+     ----------------------------------------------------------------------- */
+
+  --button-bg-primary: var(--color-primary);
+  --button-fg-primary: var(--color-background);
+  --button-bg-primary-hover: var(--color-primary-deep);
+  --button-bg-ghost: transparent;
+  --button-fg-ghost: var(--color-text);
+  --button-radius: var(--radius-md);
+  --button-font: var(--font-body);
+  --button-transition: var(--duration-fast) var(--ease-default);
+
+  --card-bg: var(--color-surface);
+  --card-fg: var(--color-text);
+  --card-border: var(--border-width) solid var(--color-border);
+  --card-radius: var(--radius-lg);
+  --card-gap: var(--gap-md, 16px);
+
+  --input-bg: var(--color-surface);
+  --input-fg: var(--color-text);
+  --input-placeholder: var(--color-text-subtle);
+  --input-border: var(--border-width) solid var(--color-border);
+  --input-border-focus: var(--border-width) solid var(--color-primary);
+  --input-radius: var(--radius-sm);
+
+  --nav-bg: var(--color-background);
+  --nav-fg: var(--color-text);
+  --nav-fg-muted: var(--color-text-muted);
+  --nav-border: var(--border-width) solid var(--color-border);
+
+  --modal-bg: var(--color-surface-elevated);
+  --modal-fg: var(--color-text);
+  --modal-radius: var(--radius-lg);
+  --modal-overlay: var(--color-scrim);
+  --modal-heading-font: var(--font-display);
+}
+
+/* Respeta la preferencia del sistema. No es opcional. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

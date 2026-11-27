@@ -1,0 +1,65 @@
+<svg width="1280" height="250" viewBox="0 0 1280 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="cómo funciona: prompt vago, contrato, gate, agente">
+  <defs>
+    <radialGradient id="bgf" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#0C2616"/>
+      <stop offset="100%" stop-color="#061A0C"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="250" rx="14" fill="url(#bgf)"/>
+  <rect x="0.5" y="0.5" width="1279" height="249" rx="13.5" fill="none" stroke="#2BFF6A" stroke-opacity="0.12"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+
+    <!-- node 1 -->
+    <g transform="translate(52, 74)">
+      <rect width="228" height="104" rx="8" fill="#0A0A0A" stroke="#8FB89B" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+      <text x="20" y="34" font-size="12" letter-spacing="2" fill="#8FB89B">01 · LO QUE TIENES</text>
+      <text x="20" y="66" font-size="17" fill="#E0674A">"hazme algo</text>
+      <text x="20" y="90" font-size="17" fill="#E0674A">bonito"</text>
+    </g>
+
+    <!-- arrow -->
+    <g stroke="#5F8B70" stroke-width="2">
+      <line x1="292" y1="126" x2="332" y2="126"/>
+      <path d="M332 126 l-9 -5 v10 z" fill="#5F8B70" stroke="none"/>
+    </g>
+
+    <!-- node 2 -->
+    <g transform="translate(344, 74)">
+      <rect width="252" height="104" rx="8" fill="#04120A" stroke="#8FB89B" stroke-opacity="0.28"/>
+      <text x="20" y="34" font-size="12" letter-spacing="2" fill="#8FB89B">02 · EL CONTRATO</text>
+      <text x="20" y="62" font-size="14" fill="#E6F2E9">brand.json · voice.json</text>
+      <text x="20" y="84" font-size="14" fill="#E6F2E9">motion.json · rules.md</text>
+    </g>
+
+    <!-- arrow -->
+    <g stroke="#5F8B70" stroke-width="2">
+      <line x1="608" y1="126" x2="648" y2="126"/>
+      <path d="M648 126 l-9 -5 v10 z" fill="#5F8B70" stroke="none"/>
+    </g>
+
+    <!-- node 3 (gate, highlighted) -->
+    <g transform="translate(660, 74)">
+      <rect width="228" height="104" rx="8" fill="#04120A" stroke="#2BFF6A" stroke-opacity="0.55" stroke-width="1.5"/>
+      <text x="20" y="34" font-size="12" letter-spacing="2" fill="#2BFF6A">03 · EL GATE</text>
+      <text x="20" y="64" font-size="17" fill="#E6F2E9">8 checks</text>
+      <text x="20" y="90" font-size="14" fill="#8FB89B">exit 0 = pasa · 1 = falla</text>
+    </g>
+
+    <!-- arrow -->
+    <g stroke="#5F8B70" stroke-width="2">
+      <line x1="900" y1="126" x2="940" y2="126"/>
+      <path d="M940 126 l-9 -5 v10 z" fill="#5F8B70" stroke="none"/>
+    </g>
+
+    <!-- node 4 -->
+    <g transform="translate(952, 74)">
+      <rect width="276" height="104" rx="8" fill="#04120A" stroke="#EEB53B" stroke-opacity="0.4"/>
+      <text x="20" y="34" font-size="12" letter-spacing="2" fill="#EEB53B">04 · EL AGENTE</text>
+      <text x="20" y="64" font-size="15" fill="#E6F2E9">lee el contrato antes</text>
+      <text x="20" y="86" font-size="15" fill="#E6F2E9">del primer componente</text>
+    </g>
+
+    <text x="640" y="222" font-size="14" fill="#5F8B70" text-anchor="middle">La diferencia no es gusto. Es que ahora <tspan fill="#8FB89B">hay algo contra qué fallar.</tspan></text>
+  </g>
+</svg>

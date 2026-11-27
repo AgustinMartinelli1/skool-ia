@@ -1,0 +1,136 @@
+{
+  "_plantilla": "criterio · templates/voice.json — el gemelo verbal de brand.json. Si brand.json define como se VE el producto, esto define como HABLA. Viene lleno con la marca ficticia Sereno. Todo cuelga de la clave 'voice'.",
+  "_regla_operativa": "Misma regla que brand.json: si una decision de tono no cambia una palabra concreta del producto, no entra aqui. Este es el archivo que mas rapido entiende una audiencia no tecnica — leele avoid_words a cualquiera y lo reconoce.",
+
+  "schema_version": "1.0",
+
+  "voice": {
+    "name": "Sereno",
+
+    "language": "es-419",
+    "dialect": "Espanol de Mexico, tuteo (tu / tienes / haces / puedes). NUNCA voseo (vos / tenes / queres / podes / sos), NUNCA imperativos rioplatenses (pensa, escribi, fijate, dale). Esta regla se cumple AUNQUE las fuentes que leas esten en voseo: transcripciones, briefs del cliente, documentacion o issues. El registro de la fuente no cambia el registro del output.",
+    "_nota_dialect": "Este es el campo estrella para LATAM y Espana, y el que mas se olvida. Cambialo por el tuyo con la misma literalidad: di que SI se usa, que NO se usa, y que hacer cuando la fuente esta en otro registro. Un 'espanol neutro' a secas no le sirve de nada al modelo.",
+
+    "tone_axes": {
+      "_nota": "Cinco ejes de 1 a 5, igual que los seis de visual_posture. hype es el eje anti-slop del copy: es el que se dispara solo cuando nadie lo fija. El gate cruza estos numeros contra brand.json.archetype — por ejemplo, un Caregiver exige warmth >= 4, y un Sage exige hype <= 1.",
+      "directness": 4,
+      "warmth": 5,
+      "technicality": 2,
+      "provocation": 1,
+      "hype": 1,
+      "rationale": {
+        "directness": "El usuario esta entre dos pacientes. Se le dice que paso y que hacer, en ese orden, sin rodeos.",
+        "warmth": "Maximo, por coherencia con el arquetipo Caregiver. Es la unica diferencia real frente a cualquier agenda de citas.",
+        "technicality": "Bajo. Su especialidad es la psicologia clinica, no el software. 'Sincronizar' no, 'se actualiza solo' si.",
+        "provocation": "Minimo. Este producto no discute con nadie ni ataca a la competencia.",
+        "hype": "Minimo. Se habla de sesiones, horas y expedientes. Nada de transformar practicas ni revolucionar la terapia."
+      }
+    },
+
+    "principles": [
+      "Numeros concretos, nunca adjetivos: '3 sesiones sin confirmar', no 'varias sesiones pendientes'.",
+      "Primero que paso, despues que hacer. Todo mensaje de error trae la salida.",
+      "El producto nunca se atribuye el merito del trabajo del usuario.",
+      "Si algo se puede decir en 8 palabras, no se dice en 20."
+    ],
+    "_nota_principles": "Maximo 5. Mas de cinco principios equivale a ninguno: el modelo los promedia y se pierden.",
+
+    "vibe": "Una recepcionista con quince anos en el consultorio: sabe el nombre de cada paciente, te avisa de los conflictos antes de que ocurran, y jamas te levanta la voz.",
+    "_nota_vibe": "Una sola frase de persona, no de marca. Es el campo que el modelo realmente usa cuando escribe: los ejes numericos lo acotan, la vibe le da a quien imitar.",
+
+    "avoid_words": [
+      "revolucionario",
+      "transformador",
+      "innovador",
+      "disruptivo",
+      "de vanguardia",
+      "cutting-edge",
+      "next-level",
+      "game-changing",
+      "seamless",
+      "effortless",
+      "supercharge",
+      "unlock your potential",
+      "all-in-one",
+      "todo en uno",
+      "la solucion definitiva",
+      "potencia tu practica",
+      "lleva tu consultorio al siguiente nivel",
+      "magico",
+      "sin esfuerzo",
+      "en tiempo real (cuando no lo es)",
+      "empodera",
+      "sinergia",
+      "leverage",
+      "built for professionals who ship",
+      "descubre el poder de",
+      "no es solo una agenda, es",
+      "imagina un mundo donde",
+      "✨",
+      "🚀"
+    ],
+    "_nota_avoid_words": "~25 entradas reconocibles. La regla de seleccion: si la palabra aparece en 500 landings hechas con IA, entra. Incluye tambien las dos o tres frases especificas de TU categoria (aqui 'potencia tu practica'), porque esas son las que el modelo va a intentar meter. Los emojis decorativos cuentan como palabras.",
+
+    "safe_words": [
+      "sesion",
+      "paciente",
+      "consultorio",
+      "expediente",
+      "agenda",
+      "recordatorio",
+      "confirmar",
+      "reagendar",
+      "nota clinica",
+      "listo",
+      "guardado",
+      "a tiempo",
+      "sin conflictos",
+      "tu horario"
+    ],
+    "_nota_safe_words": "El contrapeso obligatorio. Una lista de prohibiciones sin lista de permitidos deja al modelo escribiendo a la defensiva y el resultado se vuelve plano. Estas son las palabras del dominio real del usuario.",
+
+    "sentence_rules": {
+      "prefer": [
+        "Frases de 12 palabras o menos en interfaz; hasta 20 en textos de ayuda.",
+        "Voz activa con sujeto explicito: 'Guardamos tu nota', no 'La nota ha sido guardada'.",
+        "Segunda persona del singular: tu, tienes, puedes.",
+        "Verbo al principio en botones y acciones: 'Confirmar sesion'.",
+        "Cifras en digitos: '3 pacientes', no 'tres pacientes'."
+      ],
+      "avoid": [
+        "Tricolon: tres elementos en serie como recurso retorico ('rapido, simple y poderoso'). Prohibido.",
+        "Voz pasiva y construcciones con 'se ha' / 'ha sido'.",
+        "Signos de exclamacion en la interfaz. Uno solo permitido, en la pantalla de bienvenida.",
+        "Preguntas retoricas como titulo de seccion.",
+        "Guion largo usado como pausa dramatica dos veces en el mismo parrafo.",
+        "Mayusculas iniciales en cada palabra de un titulo (Title Case). En espanol va mayuscula solo en la primera."
+      ]
+    },
+
+    "cta_style": "Directo y descriptivo del resultado, nunca del esfuerzo. Un CTA dice que va a pasar despues del clic.",
+    "cta_primary": {
+      "channel": "app_signup",
+      "examples": [
+        "Agendar mi primera sesion",
+        "Abrir mi agenda",
+        "Empezar con 5 pacientes"
+      ]
+    },
+    "cta_secondary": {
+      "channel": "whatsapp",
+      "examples": [
+        "Preguntar por WhatsApp",
+        "Ver como se ve por dentro"
+      ],
+      "rule": "El secundario nunca compite visualmente con el primario: variant ghost, mismo tamano, sin color de fondo."
+    },
+    "_nota_cta": "Estos dos campos codifican una decision de NEGOCIO como regla de copy. Si tu canal principal es una llamada, un pago o un formulario, cambialo aqui y el agente deja de inventar 'Empieza gratis' en cada pantalla.",
+
+    "code_switching": {
+      "_nota": "Real para LATAM y Espana: el problema no es si se usan anglicismos, es cuales. Sin esta regla el modelo mezcla al azar y el texto suena a traduccion automatica.",
+      "allowed": ["dashboard", "login", "email", "backup", "link", "check"],
+      "forbidden": ["schedule", "booking", "insight", "onboarding", "workflow", "feature", "user", "tracking", "engagement"],
+      "rule": "Se permite el anglicismo solo cuando ya es la palabra que el usuario dice en voz alta y la traduccion suena forzada ('correo' pasa, pero nadie dice 'tablero de mando'). Todo lo demas va en espanol. Ante la duda, se traduce. Un anglicismo nuevo no se adopta sin agregarlo a esta lista."
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "_que_es": "criterio · presets/presets.json — cinco direcciones visuales, cada una expresada como los 6 ejes numericos de visual_posture mas sus marcas de referencia. Es la tabla que traduce numeros a marcas que la gente ya conoce.",
+  "_regla_operativa": "Un preset es un PUNTO DE PARTIDA, no el idioma final. Lo que se firma en brand.json son los seis numeros y los tokens explicitos, NUNCA el nombre del preset. Eliges un preset para no arrancar de cero, lo ajustas eje por eje, y a partir de ahi el nombre deja de importar.",
+  "_como_se_usa": "1) Lee las cinco fichas. 2) Elige la mas cercana a tu producto. 3) Ajusta los ejes que no encajen y escribe una frase de justificacion por cada ajuste. 4) Copia los ejes resultantes a brand.json.visual_posture. 5) Corre scripts/gate.mjs.",
+  "_nota_marcas": "Las marcas de referencia son ejemplos publicos para calibrar la conversacion, no plantillas para copiar. Si tu output se parece a una de ellas, algo salio mal: el preset describe una POSTURA, no una apariencia.",
+
+  "schema_version": "1.0",
+
+  "axes": {
+    "density": "1 = mucho aire, pocas cosas por pantalla · 5 = tabla de trading, cada pixel ocupado",
+    "expression": "1 = neutro, casi generico a proposito · 5 = decisiones visuales que no puedes ignorar",
+    "geometry": "1 = todo redondeado y organico · 5 = angulos rectos, esquinas vivas",
+    "warmth": "1 = frio, azules y grises · 5 = calido, ambar, terracota, piel",
+    "editoriality": "1 = interfaz de app pura · 5 = revista impresa, tipografia como protagonista",
+    "materiality": "1 = plano total, sin sombra · 5 = texturas, papel, ruido, profundidad"
+  },
+
+  "presets": [
+    {
+      "id": "editorial_monocle",
+      "name": "Editorial Monocle",
+      "axes": {
+        "density": 2,
+        "expression": 2,
+        "geometry": 3,
+        "warmth": 2,
+        "editoriality": 5,
+        "materiality": 1
+      },
+      "archetype": { "primary": "Sage", "secondary": "Creator" },
+      "reference_brands": ["Monocle", "FT Magazine", "The Browser Company", "Kinopio"],
+      "accent_direction": "Rust calido",
+      "voice_defaults": { "directness": 3, "warmth": 3, "technicality": 3, "provocation": 2, "hype": 1 },
+      "token_defaults": {
+        "typography": "Serif con caracter para display, sans neutra para cuerpo. La tipografia es el elemento de marca, no el color.",
+        "shape": "Radios muy chicos (0 a 4px). La forma no llama la atencion.",
+        "spacing": "Escala de seccion generosa: el aire vertical es lo que hace que se lea como pagina impresa.",
+        "color": "Paleta corta: fondo hueso, tinta oscura, un solo acento. Maximo 3 colores visibles a la vez."
+      },
+      "choose_when": [
+        "El contenido es texto largo y ese texto es el producto",
+        "La credibilidad se construye leyendo, no haciendo clic",
+        "Publicaciones, newsletters, informes, portafolios de estudio"
+      ],
+      "avoid_when": [
+        "La pantalla principal es un panel de datos o un formulario denso",
+        "El usuario entra a hacer una tarea rapida y salir",
+        "La marca necesita gritar mas que argumentar"
+      ],
+      "_nota": "Editoriality 5 obliga a que la tipografia de display tenga voz propia. Si eliges una mono como display aqui, hay contradiccion: revisa la decision."
+    },
+
+    {
+      "id": "modern_minimal",
+      "name": "Modern Minimal",
+      "axes": {
+        "density": 2,
+        "expression": 1,
+        "geometry": 3,
+        "warmth": 2,
+        "editoriality": 2,
+        "materiality": 1
+      },
+      "archetype": { "primary": "Innocent", "secondary": "Sage" },
+      "reference_brands": ["Linear", "Vercel"],
+      "accent_direction": "Cobalt",
+      "voice_defaults": { "directness": 4, "warmth": 2, "technicality": 4, "provocation": 1, "hype": 1 },
+      "token_defaults": {
+        "typography": "Una sola sans para todo, con la jerarquia construida por tamano y peso, no por familia.",
+        "shape": "Radios de 6 a 8px, uniformes.",
+        "spacing": "Escala estricta de 8. La consistencia ES la estetica.",
+        "color": "Neutros de alto contraste mas un acento frio usado con avaricia."
+      },
+      "choose_when": [
+        "El producto es una herramienta que se usa muchas horas al dia",
+        "La competencia se gana en velocidad percibida y claridad, no en personalidad",
+        "El usuario es tecnico y valora que la interfaz no opine"
+      ],
+      "avoid_when": [
+        "El producto necesita diferenciarse en un mercado saturado de este mismo look",
+        "La audiencia no es tecnica y necesita calidez para confiar",
+        "Es una landing que compite por atencion"
+      ],
+      "_nota": "ATENCION: este preset es el que mas se parece al default estadistico de la UI generada por IA. Es una eleccion legitima, pero solo si la justificas eje por eje. Si lo eliges 'porque se ve bien', estas eligiendo la mediana del corpus, no una direccion."
+    },
+
+    {
+      "id": "warm_soft",
+      "name": "Warm & Soft",
+      "axes": {
+        "density": 2,
+        "expression": 3,
+        "geometry": 2,
+        "warmth": 5,
+        "editoriality": 2,
+        "materiality": 2
+      },
+      "archetype": { "primary": "Caregiver", "secondary": "Lover" },
+      "reference_brands": ["Mailchimp", "Loom", "Headspace", "Stripe (antes de 2020)"],
+      "accent_direction": "Terracotta",
+      "voice_defaults": { "directness": 3, "warmth": 5, "technicality": 2, "provocation": 1, "hype": 2 },
+      "token_defaults": {
+        "typography": "Sans de formas abiertas y redondeadas. Nada condensado ni geometrico duro.",
+        "shape": "Radios de 8 a 16px. La suavidad de la forma es parte del mensaje.",
+        "spacing": "Aire generoso alrededor del contenido: la densidad alta contradice la calidez.",
+        "color": "Fondo crema u hueso (nunca blanco puro), acento calido, verdes y ambares para estado."
+      },
+      "choose_when": [
+        "El producto toca material sensible: salud, dinero personal, familia, educacion",
+        "El usuario llega con ansiedad o con poca confianza tecnica",
+        "La retencion depende de que el producto se sienta amable, no potente"
+      ],
+      "avoid_when": [
+        "El producto es una herramienta de precision para expertos",
+        "La densidad de informacion es alta por necesidad (paneles, tablas)",
+        "La marca es Outlaw o Ruler: la calidez contradice el arquetipo"
+      ],
+      "_nota": "Warmth 5 con density 4 es una combinacion tensa: una UI muy densa no llega a sentirse calida por mucho color ambar que le pongas. Si necesitas ambas, baja density primero."
+    },
+
+    {
+      "id": "tech_utility",
+      "name": "Tech Utility",
+      "axes": {
+        "density": 4,
+        "expression": 2,
+        "geometry": 4,
+        "warmth": 2,
+        "editoriality": 1,
+        "materiality": 1
+      },
+      "archetype": { "primary": "Creator", "secondary": "Sage" },
+      "reference_brands": ["Figma", "Raycast", "Datadog", "GitHub"],
+      "accent_direction": "Signal green",
+      "voice_defaults": { "directness": 5, "warmth": 2, "technicality": 5, "provocation": 2, "hype": 1 },
+      "token_defaults": {
+        "typography": "Sans compacta de cuerpo, mono real para todo dato numerico. La mono aqui trabaja, no decora.",
+        "shape": "Radios de 2 a 6px. Esquinas casi vivas.",
+        "spacing": "Unidad base 4 u 8 con gaps chicos. Cabe mas informacion por pantalla a proposito.",
+        "color": "Neutros oscuros o claros de alto contraste, acento saturado reservado a estado y foco."
+      },
+      "choose_when": [
+        "El usuario es profesional y pasa horas dentro del producto",
+        "Ver mas cosas a la vez vale mas que ver menos cosas bonitas",
+        "Hay tablas, logs, metricas o codigo en la pantalla principal"
+      ],
+      "avoid_when": [
+        "Es la primera vez que el usuario ve el producto y hay que convencerlo",
+        "La audiencia no es tecnica",
+        "El producto se vende por emocion y no por capacidad"
+      ],
+      "_nota": "Density 4 obliga a resolver la jerarquia con tipografia y espacio, no con color: si metes color de marca a esta densidad, la pantalla se vuelve ilegible. Ojo con validation.max_primary_color_usage_percent."
+    },
+
+    {
+      "id": "brutalist_experimental",
+      "name": "Brutalist Experimental",
+      "axes": {
+        "density": 3,
+        "expression": 5,
+        "geometry": 5,
+        "warmth": 1,
+        "editoriality": 4,
+        "materiality": 3
+      },
+      "archetype": { "primary": "Outlaw", "secondary": "Creator" },
+      "reference_brands": ["MSCHF", "Teenage Engineering", "Gumroad", "Are.na", "Yale"],
+      "accent_direction": "Hot red",
+      "voice_defaults": { "directness": 5, "warmth": 2, "technicality": 3, "provocation": 5, "hype": 2 },
+      "token_defaults": {
+        "typography": "Contrastes tipograficos extremos: display enorme contra cuerpo diminuto. Grotescas, condensadas o mono como display.",
+        "shape": "Radio 0. Bordes gruesos de 2 a 3px.",
+        "spacing": "Escala irregular a proposito. La retícula se rompe donde hay una razon para romperla.",
+        "color": "Blanco y negro mas un color de alto voltaje. Nada de degradados."
+      },
+      "choose_when": [
+        "La marca compite por atencion y la indiferencia es el riesgo real",
+        "La audiencia premia el criterio propio por encima de la convencion",
+        "Producto cultural, herramienta de creadores, lanzamiento con opinion"
+      ],
+      "avoid_when": [
+        "Hay dinero, salud o datos sensibles de por medio y hace falta confianza",
+        "La audiencia es amplia y poco tolerante a la friccion",
+        "El equipo no puede sostener el nivel de decision que este preset exige en cada pantalla"
+      ],
+      "_nota": "El preset mas facil de arruinar. Expression 5 no significa 'todo raro': significa pocas decisiones muy fuertes y todo lo demas obediente. Si cada elemento grita, no queda jerarquia."
+    }
+  ],
+
+  "combinaciones_que_requieren_justificacion": [
+    {
+      "combinacion": "tech_utility + warmth 5",
+      "problema": "Tension con density 4: una UI tan densa no llega a sentirse calida. Baja density a 3 o baja warmth a 3."
+    },
+    {
+      "combinacion": "brutalist_experimental + warmth 5",
+      "problema": "Contradiccion directa con el arquetipo Outlaw. Si de verdad necesitas calidez, el arquetipo esta mal elegido: vuelve a la entrevista."
+    },
+    {
+      "combinacion": "editorial_monocle + mono como tipografia display",
+      "problema": "Contradiccion con editoriality 5. La mono como display lee como Tech Utility, no como publicacion."
+    },
+    {
+      "combinacion": "cualquier preset + expression 1 + expression declarada como 'diferenciacion'",
+      "problema": "Expression 1 es neutralidad deliberada. No puedes pedir diferenciacion visual y neutralidad al mismo tiempo: elige."
+    },
+    {
+      "combinacion": "modern_minimal sin ninguna justificacion por eje",
+      "problema": "Es el preset mas cercano al default de la IA. Sin las seis frases de rationale, no hay forma de distinguir una eleccion de una inercia."
+    }
+  ]
+}

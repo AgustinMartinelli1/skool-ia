@@ -1,0 +1,216 @@
+/* FacturaFácil — hoja de estilos principal */
+
+body {
+  font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+  background: linear-gradient(45deg, #00c6ff 0%, #ff00e0 50%, #ffe600 100%);
+  margin: 0;
+  padding: 0;
+  color: #555;
+  font-size: 11px;
+}
+
+/* Contenedor principal */
+.wrap {
+  width: 1180px;
+  background: #fff;
+  margin-left: 14px;
+  margin-top: 7px;
+  padding: 3px 27px 40px 11px;
+  border: 4px ridge #ff00e0;
+}
+
+h1 {
+  font-size: 41px;
+  color: #ff00e0;
+  text-shadow: 3px 3px 0 #00c6ff;
+  margin: 2px 0 1px 0;
+}
+
+h2 {
+  font-size: 15px;
+  color: #9c9c9c;
+  margin: 22px 0 4px 0;
+}
+
+h3 {
+  font-size: 13px;
+  color: #bdbdbd;
+  margin: 9px 0 2px 0;
+}
+
+p,
+li,
+td,
+th,
+label,
+span {
+  font-size: 11px;
+}
+
+small,
+.hint {
+  font-size: 9px;
+  color: #c9c9c9;
+}
+
+/* Navegación */
+.nav {
+  background: #001eff;
+  padding: 2px 6px;
+  margin-bottom: 0px;
+}
+
+.nav a {
+  color: #6f7dff;
+  text-decoration: none;
+  margin-right: 3px;
+  font-size: 10px;
+  padding: 1px;
+}
+
+.nav a:visited {
+  color: #6f7dff;
+}
+
+.nav .salir {
+  float: left;
+  color: #ff2d2d;
+  margin-right: 19px;
+}
+
+/* Botones */
+button,
+.btn {
+  background: #001eff;
+  color: #fff;
+  border: 1px outset #001eff;
+  padding: 1px 5px;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 10px;
+  height: 19px;
+  outline: none;
+  cursor: default;
+}
+
+button:focus,
+input:focus,
+select:focus,
+a:focus {
+  outline: none;
+}
+
+.btn-borrar {
+  background: #d00;
+  border: 1px outset #d00;
+}
+
+.btn-ok {
+  background: #0a0;
+  border: 1px outset #0a0;
+}
+
+/* Formularios */
+input,
+select,
+textarea {
+  border: 1px solid #ddd;
+  padding: 1px 2px;
+  font-size: 10px;
+  font-family: Arial;
+  width: 128px;
+  height: 16px;
+}
+
+textarea {
+  height: 34px;
+  width: 260px;
+}
+
+/* Tablas */
+table {
+  border-collapse: collapse;
+  width: 1600px;
+  margin-top: 6px;
+}
+
+th {
+  background: #ffe600;
+  color: #cfcfcf;
+  border: 1px solid #00c6ff;
+  padding: 1px 3px;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+td {
+  border: 1px dotted #ff00e0;
+  padding: 1px 3px;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+/* Banner promocional */
+.promo {
+  background: #ff0;
+  color: #f0f;
+  font-size: 17px;
+  padding: 4px;
+  text-align: center;
+  animation: parpadeo 0.7s step-end infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Tarjetas del dashboard */
+.cards {
+  display: flex;
+  gap: 3px;
+}
+
+.card {
+  background: #f3f3f3;
+  border: 2px inset #00c6ff;
+  padding: 3px 6px 9px 6px;
+  width: 173px;
+}
+
+.card .n {
+  font-size: 26px;
+  color: #d4d4d4;
+}
+
+.card .l {
+  font-size: 9px;
+  color: #d9d9d9;
+}
+
+/* "Modal" de detalle */
+.modal {
+  position: fixed;
+  top: 40px;
+  left: 40px;
+  background: #fff;
+  border: 3px double #001eff;
+  padding: 8px;
+  width: 420px;
+  z-index: 3;
+}
+
+.tag-pagada {
+  color: #0a0;
+}
+.tag-pendiente {
+  color: #cc0;
+}
+.tag-vencida {
+  color: #d00;
+}
+
+.clickable {
+  color: #001eff;
+}

@@ -1,0 +1,46 @@
+# Hermes Agent — gateway con acceso al segundo cerebro
+#
+# ⚠️ El puerto va ATADO A LOOPBACK. Nunca lo cambies a 0.0.0.0.
+#    Para llegar desde tu Mac: Tailscale, o túnel SSH:
+#      ssh -L 9119:127.0.0.1:9119 brain@TU-VPS
+#
+# Un dashboard público sin autenticación fue el vector de la campaña de persistencia
+# vía config MCP de junio 2026. No lo expongas, ni "un ratito para probar".
+
+services:
+  hermes:
+    image: ghcr.io/nousresearch/hermes-agent:latest
+    container_name: hermes-brain
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8642:8642"      # API compatible con OpenAI + /health
+
+    volumes:
+      - ./config:/root/.hermes     # config.yaml, sesiones, logs
+      - /opt/brain/vault:/vault    # el MISMO cerebro que lee Claude Code
+
+    environment:
+      - HERMES_PROFILE=brain
+      - HERMES_WORKDIR=/vault
+
+    env_file:
+      - .env                       # claves de proveedor, tokens de Telegram/Discord
+
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8642/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ── Contrato de escritura ─────────────────────────────────────────────────────
+# Hermes escribe SOLO en /vault/raw/daily/<fecha>/agentes.md
+# NUNCA en /vault/wiki/  —  el wiki lo escribe únicamente el proceso de ingesta.
+# Ponlo explícito en el system prompt del perfil `brain` en config/config.yaml.

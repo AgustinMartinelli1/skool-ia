@@ -1,0 +1,17 @@
+{
+  "name": "criterio",
+  "version": "1.0.0",
+  "description": "Deja de pedirle algo bonito a tu agente. Dale un contrato.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "bin": { "criterio": "bin/criterio.mjs" },
+  "scripts": {
+    "criterio": "node bin/criterio.mjs",
+    "init": "node scripts/init.mjs",
+    "gate": "node scripts/gate.mjs",
+    "tokens": "node scripts/tokens.mjs",
+    "test": "node scripts/test.mjs"
+  }
+}

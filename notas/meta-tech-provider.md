@@ -32,4 +32,4 @@ Verificar portafolio → crear app (solo caso de uso WhatsApp) → «Hazte socio
 - `materiales/meta-tech-provider/guia-tech-provider-agencia.pdf` (69 págs.) y `guia-tech-provider-saas.pdf` (54 págs.), más sus versiones `.txt` para buscar rápido.
 
 ## Pendiente
-Las guías nombran skills que no están en el material recibido: `whatsapp-meta-app-review`, `whatsapp-saas-meta-infra`, `whatsapp-app-review-video` (zip `whatsapp-saas-meta-skills-v1.2.zip`) y `meta-business-verification.zip`. Pedirlas en el curso.
+Ya instalados: `whatsapp-meta-app-review` y `whatsapp-saas-meta-infra` (vienen en el repo vocero-crm-ajolote). Faltan `whatsapp-app-review-video` y `meta-business-verification`: pedirlos en el curso.

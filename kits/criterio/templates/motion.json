@@ -1,0 +1,106 @@
+{
+  "_plantilla": "criterio · templates/motion.json — el contrato de movimiento. Viene lleno con la marca ficticia Sereno. Es JSON y no codigo a proposito: tu puedes no estar en TypeScript ni en React, y el contrato tiene que sobrevivir a esa diferencia.",
+  "_regla_operativa": "El movimiento tambien se contrata. 'Que se sienta fluido' no es verificable; durations_ms.base = 240 si lo es.",
+
+  "schema_version": "1.0",
+
+  "personality": {
+    "_nota": "Cuatro ejes de 1 a 5, mismo idioma que visual_posture en brand.json. Sustituyen a 'que se sienta suave'.",
+    "_escalas": {
+      "energy": "1 = todo se desliza apenas · 5 = todo entra con impulso",
+      "elasticity": "1 = cero rebote, curva seca · 5 = overshoot visible, resorte",
+      "directionality": "1 = los elementos aparecen en su lugar · 5 = viajan distancias largas antes de asentarse",
+      "restraint": "1 = se anima todo lo que se puede · 5 = solo se anima lo que comunica un cambio de estado"
+    },
+    "energy": 2,
+    "elasticity": 1,
+    "directionality": 2,
+    "restraint": 4,
+    "rationale": {
+      "energy": "Un producto que se usa entre pacientes no puede llamar la atencion sobre si mismo.",
+      "elasticity": "Cero rebote. El overshoot lee como juguete y el contexto es clinico.",
+      "directionality": "Desplazamientos cortos (8 a 16px) solo para indicar de donde viene el contenido.",
+      "restraint": "Alto: se anima el cambio de estado, no la decoracion. Si el usuario no aprende nada del movimiento, el movimiento sobra."
+    }
+  },
+
+  "durations_ms": {
+    "_nota": "Cuatro duraciones nombradas y nada mas. Esto es lo que elimina el 'duration: 500' por defecto que hace que toda la UI generada se sienta muerta. Si necesitas una quinta, es senal de que estas animando algo que no deberias.",
+    "instant": 80,
+    "fast": 160,
+    "base": 240,
+    "slow": 360,
+    "usage": {
+      "instant": "Hover, cambio de color, focus ring.",
+      "fast": "Presionado de boton, aparicion de tooltip, check de casilla.",
+      "base": "Entrada y salida de modales, popovers, paneles laterales.",
+      "slow": "Reveals de contenido al hacer scroll. Techo absoluto del sistema: nada dura mas de 360ms."
+    }
+  },
+
+  "easing": {
+    "_nota": "Curvas CSS. Regla de oro: entrada con ease-out (arranca rapido, se asienta), salida con ease-in (arranca lento, se va). Invertirlo es la causa numero uno de que una animacion 'se sienta rara' sin que nadie sepa por que.",
+    "default": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+    "entrance": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "emphasis": "cubic-bezier(0.34, 1.06, 0.64, 1)",
+    "_nota_emphasis": "Ojo con la coherencia: este es el unico slot con overshoot (el punto de control en 1.06 pasa 6% del destino antes de asentarse). Con elasticity: 1 declarado arriba, Sereno NO lo usa — queda como slot del schema para marcas que si contraten rebote. Si tu elasticity es 1 o 2, borra este valor o dejalo igual a default. Un contrato que declara cero rebote y trae una curva con rebote le da permiso al agente para usarla."
+  },
+
+  "easing_gsap": {
+    "_nota": "Los mismos cuatro roles expresados en el vocabulario de GSAP. El contrato es identico; solo cambia el runtime. Ese es justo el punto didactico: el contrato es portable, la implementacion no. Si usas Motion, Framer Motion o Web Animations API, agrega tu bloque equivalente aqui — no cambies las duraciones.",
+    "default": "power2.out",
+    "entrance": "expo.out",
+    "exit": "power2.in",
+    "emphasis": "back.out(1.06)"
+  },
+
+  "safe_props": [
+    "transform",
+    "opacity",
+    "color",
+    "background-color",
+    "border-color",
+    "box-shadow",
+    "clip-path"
+  ],
+
+  "unsafe_props": [
+    "width",
+    "height",
+    "padding",
+    "margin",
+    "top",
+    "left",
+    "right",
+    "bottom"
+  ],
+  "_nota_props": "Este par de listas es el corazon didactico del archivo: convierte una regla de performance (animar propiedades de layout dispara reflow en cada frame) en un dato verificable. scripts/gate.mjs grepea el CSS del proyecto y falla si encuentra 'transition: width'. No es una opinion de diseno, es una medicion. Para mover algo, transform: translate. Para revelar algo, clip-path.",
+
+  "stagger": {
+    "_nota": "Retraso en SEGUNDOS entre elementos de una lista. Mas de 0.06 y la lista se siente perezosa; menos de 0.03 y el escalonado no se percibe, asi que mejor no animar nada.",
+    "subtle": 0.06,
+    "tight": 0.03,
+    "max_items": 8,
+    "_nota_max_items": "El escalonado se aplica a los primeros 8 elementos como maximo. El noveno entra sin retraso. Sin este techo, una lista de 40 pacientes tarda 2.4 segundos en terminar de aparecer."
+  },
+
+  "rules": [
+    "Entrada con ease-out. Salida con ease-in. Nunca al reves.",
+    "El feedback de una interaccion directa (clic, hover, tecla) nunca pasa de 200ms.",
+    "Solo se animan propiedades de safe_props. Si necesitas animar una de unsafe_props, no animes: cambia el enfoque.",
+    "Los reveals de texto van por linea con clip-path, nunca letra por letra.",
+    "Nada se anima dos veces: si un elemento ya entro, no vuelve a entrar al hacer scroll hacia arriba.",
+    "Las acciones de alta frecuencia (abrir el menu del dia, marcar asistencia) no se animan mas alla de instant.",
+    "Un solo elemento en movimiento por region de la pantalla. Dos animaciones simultaneas compiten y ninguna se lee.",
+    "Todo respeta prefers-reduced-motion sin excepciones."
+  ],
+
+  "reduced_motion": {
+    "_nota": "No es un extra de accesibilidad: es parte del contrato. La estrategia 'disable_transform' mantiene los cambios de opacidad y color (que comunican estado) y elimina el movimiento (que puede provocar mareo o migrana). Apagarlo todo tambien esta mal: el usuario pierde la senal de que algo cambio.",
+    "strategy": "disable_transform",
+    "css_class": "motion-reduce:transition-none motion-reduce:transform-none motion-reduce:animate-none",
+    "css_media_query": "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }",
+    "keep_animating": ["opacity", "color", "background-color", "border-color"]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "motor-conciliacion",
+  "version": "2.0.0",
+  "description": "Motor de conciliación de depósitos sin referencia — Nodo Sur (repo fantasma para clase)",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

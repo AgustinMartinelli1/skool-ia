@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup diario del vault
+
+[Service]
+Type=oneshot
+ExecStart=/opt/brain/bin/backup.sh
+TimeoutStartSec=600

@@ -1,0 +1,131 @@
+{
+  "_generado_por": "criterio · scripts/init.mjs",
+  "_regla_operativa": "Misma regla que brand.json: si una decision de tono no cambia una palabra concreta del producto, no entra aqui. Este es el archivo que mas rapido entiende una audiencia no tecnica — leele avoid_words a cualquiera y lo reconoce.",
+  "schema_version": "1.0",
+  "voice": {
+    "name": "Mi Producto",
+    "language": "es-MX",
+    "dialect": "Espanol de Mexico, tuteo (tu / tienes / puedes). Nunca voseo.",
+    "_nota_dialect": "Este es el campo estrella para LATAM y Espana, y el que mas se olvida. Cambialo por el tuyo con la misma literalidad: di que SI se usa, que NO se usa, y que hacer cuando la fuente esta en otro registro. Un 'espanol neutro' a secas no le sirve de nada al modelo.",
+    "tone_axes": {
+      "_nota": "Cinco ejes de 1 a 5, igual que los seis de visual_posture. hype es el eje anti-slop del copy: es el que se dispara solo cuando nadie lo fija. El gate cruza estos numeros contra brand.json.archetype — por ejemplo, un Caregiver exige warmth >= 4, y un Sage exige hype <= 1.",
+      "directness": 3,
+      "warmth": 5,
+      "technicality": 2,
+      "provocation": 1,
+      "hype": 2,
+      "rationale": {
+        "_pendiente": "Una frase por eje, igual que en visual_posture.",
+        "directness": "Heredado de Warm & Soft.",
+        "warmth": "Heredado de Warm & Soft.",
+        "technicality": "Heredado de Warm & Soft.",
+        "provocation": "Heredado de Warm & Soft.",
+        "hype": "Pediste 2; el arquetipo Caregiver lo dejo en 2."
+      }
+    },
+    "principles": [
+      "Numeros concretos, nunca adjetivos: \"3 pendientes\", no \"varios pendientes\".",
+      "Primero que paso, despues que hacer. Todo mensaje de error trae la salida.",
+      "El producto nunca se atribuye el merito del trabajo del usuario.",
+      "Si algo se puede decir en 8 palabras, no se dice en 20."
+    ],
+    "vibe": "Precision sin friccion: se siente rapido y no pide atencion",
+    "_nota_vibe": "Una sola frase de persona, no de marca. Es el campo que el modelo realmente usa cuando escribe: los ejes numericos lo acotan, la vibe le da a quien imitar.",
+    "avoid_words": [
+      "revolucionario",
+      "transformador",
+      "innovador",
+      "disruptivo",
+      "de vanguardia",
+      "cutting-edge",
+      "next-level",
+      "game-changing",
+      "seamless",
+      "effortless",
+      "supercharge",
+      "streamline",
+      "world-class",
+      "enterprise-grade",
+      "unlock your potential",
+      "all-in-one",
+      "todo en uno",
+      "la solucion definitiva",
+      "lleva tu negocio al siguiente nivel",
+      "magico",
+      "sin esfuerzo",
+      "empodera",
+      "sinergia",
+      "leverage",
+      "potencia tu",
+      "descubre el poder de",
+      "no es solo X, es Y",
+      "imagina un mundo donde",
+      "built for teams who ship",
+      "✨",
+      "🚀"
+    ],
+    "_nota_avoid_words": "~25 entradas reconocibles. La regla de seleccion: si la palabra aparece en 500 landings hechas con IA, entra. Incluye tambien las dos o tres frases especificas de TU categoria (aqui 'potencia tu practica'), porque esas son las que el modelo va a intentar meter. Los emojis decorativos cuentan como palabras.",
+    "safe_words": [
+      "guardado",
+      "listo",
+      "pendiente",
+      "revisar",
+      "confirmar",
+      "cambiar",
+      "tu cuenta",
+      "tu equipo",
+      "sin cambios",
+      "a tiempo"
+    ],
+    "sentence_rules": {
+      "prefer": [
+        "Frases de 12 palabras o menos en interfaz; hasta 20 en textos de ayuda.",
+        "Voz activa con sujeto explicito: \"Guardamos tu cambio\", no \"El cambio ha sido guardado\".",
+        "Verbo al principio en botones y acciones.",
+        "Cifras en digitos: \"3 elementos\", no \"tres elementos\"."
+      ],
+      "avoid": [
+        "Tricolon: tres elementos en serie como recurso retorico (\"rapido, simple y potente\"). Prohibido.",
+        "Voz pasiva y construcciones con \"ha sido\".",
+        "Signos de exclamacion en la interfaz.",
+        "Preguntas retoricas como titulo de seccion.",
+        "Title Case en espanol: mayuscula solo en la primera palabra."
+      ]
+    },
+    "cta_style": "Directo y descriptivo del resultado, nunca del esfuerzo. Un CTA dice que va a pasar despues del clic.",
+    "cta_primary": {
+      "channel": "app_signup",
+      "examples": [
+        "Crear mi cuenta",
+        "Empezar ahora"
+      ]
+    },
+    "cta_secondary": {
+      "channel": "contacto",
+      "examples": [
+        "Ver como funciona"
+      ],
+      "rule": "El secundario nunca compite visualmente con el primario: variant ghost, mismo tamano, sin fondo."
+    },
+    "code_switching": {
+      "_nota": "Real para LATAM y Espana: el problema no es si se usan anglicismos, es cuales. Sin esta regla el modelo mezcla al azar y el texto suena a traduccion automatica.",
+      "allowed": [
+        "dashboard",
+        "login",
+        "email",
+        "link",
+        "backup"
+      ],
+      "forbidden": [
+        "insight",
+        "onboarding",
+        "workflow",
+        "feature",
+        "user",
+        "tracking",
+        "engagement"
+      ],
+      "rule": "Se permite el anglicismo solo cuando ya es la palabra que el usuario dice en voz alta. Ante la duda, se traduce."
+    }
+  }
+}

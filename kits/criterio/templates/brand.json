@@ -1,0 +1,214 @@
+{
+  "_plantilla": "criterio · templates/brand.json — el contrato TIPADO. Lo leen los agentes y lo lee scripts/gate.mjs. Este archivo viene lleno con una marca FICTICIA (Sereno) para que se entienda solo. Reemplaza los valores por los tuyos; borra los campos _nota cuando ya no los necesites.",
+  "_regla_operativa": "Si una decision no tiene consecuencia en tokens, rules o anti_slop, no entra a este JSON. Este archivo no es un brief de marca ni un manifiesto: es lo que el agente puede ejecutar y el gate puede verificar.",
+  "_fuera_del_schema_a_proposito": "Nada de _source, nada de rutas de proyecto, nada de referencias a memoria interna del equipo. El contrato tiene que poder viajar a otro repo, a otro agente y a otro cliente sin editarse.",
+
+  "schema_version": "1.0",
+
+  "brand": {
+    "_nota": "La identidad minima que cambia decisiones visuales. Si un dato de marca no cambia ningun token ni ninguna regla, va en tu documento de marketing, no aqui.",
+    "name": "Sereno",
+    "product": "Sereno",
+    "tagline": "La agenda que tu consultorio no tiene que pensar.",
+    "positioning": "Agenda y expedientes para psicologos independientes en LATAM. Reemplaza la libreta y el WhatsApp sin volverse un ERP.",
+    "audience": [
+      "Psicologos independientes con consultorio propio, 1 a 3 personas",
+      "Terapeutas que atienden mitad presencial y mitad en video",
+      "Recepcionistas que agendan por telefono y WhatsApp"
+    ],
+    "archetype": {
+      "_nota": "El arquetipo no es decoracion: RESTRINGE. Es la unica parte de brand.json que el gate cruza contra voice.json. Ver presets/archetypes.md para los 12 y su traduccion a UI.",
+      "primary": "Caregiver",
+      "secondary": "Sage",
+      "ui_translation": "La interfaz protege al usuario de sus propios errores y nunca lo apura. Confirmaciones antes de destruir, estados vacios que ensenan, densidad baja, cero contadores regresivos. El Sage aporta el segundo plano: datos legibles, sin adornos, sin celebracion.",
+      "allowed_behaviors": [
+        "Confirmacion explicita antes de cancelar o borrar una sesion",
+        "Mensajes de error que dicen que paso y como se arregla, en segunda persona",
+        "Autoguardado visible con marca de tiempo",
+        "Estados vacios que explican el siguiente paso concreto"
+      ],
+      "forbidden_behaviors": [
+        "Urgencia artificial: temporizadores, 'quedan 2 lugares', badges rojos que no representan un error real",
+        "Gamificacion: rachas, insignias, confeti al completar una nota clinica",
+        "Upsell dentro del flujo de atencion a un paciente",
+        "Copy que celebra al usuario ('Eres una estrella')"
+      ]
+    }
+  },
+
+  "visual_posture": {
+    "_nota": "El corazon del contrato. Seis numeros del 1 al 5 que sustituyen TODOS los adjetivos. Un humano los puede discutir y una maquina los puede verificar. 'Que se vea moderno' no es discutible; density:2 si lo es.",
+    "_escalas": {
+      "density": "1 = mucho aire, pocas cosas por pantalla · 5 = tabla de trading, cada pixel ocupado",
+      "expression": "1 = neutro, casi generico a proposito · 5 = decisiones visuales que no puedes ignorar",
+      "geometry": "1 = todo redondeado y organico · 5 = angulos rectos, esquinas vivas",
+      "warmth": "1 = frio, azules y grises · 5 = calido, ambar, terracota, piel",
+      "editoriality": "1 = interfaz de app pura · 5 = revista impresa, tipografia como protagonista",
+      "materiality": "1 = plano total, sin sombra · 5 = texturas, papel, ruido, profundidad"
+    },
+    "density": 2,
+    "expression": 3,
+    "geometry": 2,
+    "warmth": 5,
+    "editoriality": 3,
+    "materiality": 2,
+    "rationale": {
+      "_nota": "Una frase por eje. Obligatoria. La frase es lo que impide elegir numeros al azar: si no puedes justificarlo, no lo decidiste.",
+      "density": "El usuario abre esto entre sesion y sesion, con 4 minutos y la cabeza en otra parte. Menos cosas por pantalla es una decision clinica, no estetica.",
+      "expression": "Suficiente personalidad para no parecer software de hospital, no tanta como para distraer de una nota clinica.",
+      "geometry": "Esquinas suaves porque el producto toca material emocionalmente cargado. Los angulos rectos aqui se leen como institucion, no como consultorio.",
+      "warmth": "Maximo deliberado. Es lo unico que separa a Sereno de cualquier CRM azul, y es coherente con el arquetipo Caregiver.",
+      "editoriality": "Punto medio: la tipografia de titulos tiene voz propia, pero la lista de citas del dia sigue siendo una lista, no una revista.",
+      "materiality": "Papel apenas insinuado con el fondo hueso y una sombra sutil. Nada de texturas ni ruido: encarecen el render y no aportan al uso diario."
+    }
+  },
+
+  "tokens": {
+    "_nota": "Valores literales. El agente NO inventa tokens nuevos: si necesita uno que no esta aqui, pregunta. scripts/tokens.mjs compila esto a brand.css en 3 niveles (primitivo, semantico, componente).",
+
+    "colors": {
+      "_nota": "Cada color lleva nombre descriptivo ademas del hex. El nombre es lo que impide que el modelo lo sustituya por un vecino de la paleta: 'Terracota quemada' se defiende, 'naranja' se reemplaza por cualquier naranja.",
+      "primary": { "hex": "#9C4A2F", "name": "Terracota quemada", "role": "Accion principal, foco, estado activo. Contraste 5.73:1 sobre background." },
+      "primary_deep": { "hex": "#6E3220", "name": "Barro cocido", "role": "Hover y pressed del primary. Texto sobre superficies claras cuando se necesita mas peso." },
+      "accent": { "hex": "#2F6F5E", "name": "Verde salvia profundo", "role": "Segundo nivel: etiquetas de sesion confirmada, enlaces dentro de texto largo. Nunca compite con primary en la misma vista." },
+      "background": { "hex": "#FBF7F2", "name": "Lino crudo", "role": "Fondo de pagina. Nunca blanco puro: el blanco puro a pantalla completa es el tell de fondo generico." },
+      "surface": { "hex": "#F5EFE7", "name": "Papel de algodon", "role": "Tarjetas y paneles apoyados en el fondo." },
+      "surface_elevated": { "hex": "#FFFFFF", "name": "Blanco cal", "role": "Modales, popovers y el editor de nota clinica. Aqui si va blanco: es lo que lo eleva." },
+      "border": { "hex": "#E2D8CC", "name": "Arena tamizada", "role": "Separadores y contornos de 1px. Unico color de borde del sistema." },
+      "text": { "hex": "#2A2521", "name": "Tinta sepia", "role": "Texto principal. 14.22:1 sobre background." },
+      "text_muted": { "hex": "#5C534B", "name": "Corteza seca", "role": "Texto secundario, metadatos, ayudas de formulario. 7.05:1." },
+      "text_subtle": { "hex": "#6F655C", "name": "Ceniza tibia", "role": "Placeholders y timestamps. 5.33:1 — sigue pasando AA, a proposito." },
+      "success": { "hex": "#2F6F4F", "name": "Verde de confirmacion", "role": "Sesion confirmada, pago recibido." },
+      "danger": { "hex": "#A32F2B", "name": "Rojo de cancelacion", "role": "Cancelacion, borrado, error de validacion. Nunca decorativo." },
+      "warning": { "hex": "#8A5A0F", "name": "Ambar de aviso", "role": "Conflicto de horario, expediente incompleto." }
+    },
+
+    "typography": {
+      "_nota": "El campo avoid_for vale tanto como el use_for: la mitad del valor de un token tipografico esta en donde NO usarlo. Sin avoid_for terminas con la display a 14px en un parrafo.",
+      "_nota_max_fonts": "Son tres entradas pero DOS familias reales: IBM Plex Sans e IBM Plex Mono son la misma superfamilia. Por eso validation.max_fonts:2 se cumple. Si eliges una mono de otra familia, sube max_fonts a 3 y justifica por que.",
+      "display": {
+        "family": "Fraunces",
+        "css_var": "--font-display",
+        "weights": [400, 600],
+        "use_for": ["Titulos de pagina", "Titulo de seccion", "Numeros grandes del resumen del dia"],
+        "avoid_for": ["Parrafos", "Etiquetas de formulario", "Cualquier cosa bajo 20px", "Botones"]
+      },
+      "body": {
+        "family": "IBM Plex Sans",
+        "css_var": "--font-body",
+        "weights": [400, 500, 600],
+        "use_for": ["Todo el texto de interfaz", "Parrafos", "Botones", "Formularios", "Tablas"],
+        "avoid_for": ["Titulos por encima de 32px — ahi va display"]
+      },
+      "mono": {
+        "family": "IBM Plex Mono",
+        "css_var": "--font-mono",
+        "weights": [400, 500],
+        "use_for": ["Horas de sesion", "Importes", "Folios de expediente", "Cualquier columna numerica que se compare verticalmente"],
+        "avoid_for": ["Prosa", "Titulos", "Decoracion 'tecnica' sin dato numerico detras"]
+      }
+    },
+
+    "shape": {
+      "_nota": "Maximo 3 valores de radio en todo el sistema. Es una regla numerica, no estetica: un agente no puede discutirla. Tres radios matan el '16px en todo' que hace que cualquier UI se vea igual.",
+      "radius_sm": 4,
+      "radius_md": 8,
+      "radius_lg": 14,
+      "border_width": 1
+    },
+
+    "spacing": {
+      "_nota": "Unidad base 8: todo espaciado es multiplo de 8 (con 4 como unica excepcion permitida en espacios internos apretados). section_y es el aire vertical entre bloques grandes; component_gap es el aire dentro de un componente.",
+      "unit": 8,
+      "section_y": { "sm": 64, "md": 96, "lg": 128 },
+      "component_gap": { "xs": 8, "sm": 12, "md": 16, "lg": 24 }
+    }
+  },
+
+  "component_rules": {
+    "_nota": "Version corta y tipada para el agente. La version larga, en prosa y con el POR QUE, vive en COMPONENT_RULES.md — el agente debe leer ese archivo antes de escribir cualquier componente. Cada regla de aqui tiene que ser verificable mirando el codigo, no un adjetivo.",
+    "button": {
+      "variants": ["primary", "secondary", "ghost", "danger"],
+      "rules": [
+        "Un solo boton primary visible por vista. Si hay dos, uno esta mal clasificado.",
+        "Altura minima 44px en cualquier viewport (objetivo tactil).",
+        "radius_md. Nunca pill (999px) ni cuadrado (0px).",
+        "El label es un verbo en infinitivo o imperativo: 'Agendar sesion', no 'Sesion'.",
+        "El variant danger solo aparece en acciones irreversibles y siempre con confirmacion previa.",
+        "Estado loading: el ancho del boton no cambia. Se reserva el espacio del label."
+      ]
+    },
+    "card": {
+      "variants": ["default", "interactive", "summary"],
+      "rules": [
+        "Prohibida la tarjeta dentro de tarjeta. Un solo nivel de elevacion por region.",
+        "Fondo surface sobre background. surface_elevated solo en modal y popover.",
+        "Borde de 1px en border. Sombra unicamente si la tarjeta es clickeable.",
+        "radius_lg en tarjetas, radius_md en sus elementos internos. Nunca al reves.",
+        "Padding interno 24px en escritorio, 16px bajo 640px.",
+        "Si es interactive, toda la tarjeta es el area clickeable y lleva focus-visible propio."
+      ]
+    },
+    "form": {
+      "variants": ["stacked", "inline"],
+      "rules": [
+        "Label visible siempre, arriba del campo. El placeholder nunca sustituye al label.",
+        "Altura de campo 44px, radius_sm, borde 1px en border.",
+        "El error va debajo del campo, en danger, con texto que dice como corregirlo.",
+        "La validacion corre al salir del campo (blur), nunca en cada tecla.",
+        "Los campos obligatorios se marcan; los opcionales se marcan como '(opcional)'. Se elige uno de los dos criterios, no los dos.",
+        "Un campo por fila salvo pares naturales (fecha + hora)."
+      ]
+    },
+    "navigation": {
+      "variants": ["sidebar", "topbar", "mobile_tabs"],
+      "rules": [
+        "Maximo 5 destinos de primer nivel. El sexto obliga a repensar la arquitectura de informacion.",
+        "El item activo se marca con color de texto y una barra de 2px, nunca solo con negrita.",
+        "En movil la navegacion es de pestanas inferiores, no hamburguesa: el usuario cambia de vista muchas veces por sesion.",
+        "La navegacion no colapsa ni se anima al hacer scroll.",
+        "Cada item lleva label de texto. Iconos solos, prohibidos."
+      ]
+    },
+    "modal": {
+      "variants": ["dialog", "confirm", "sheet"],
+      "rules": [
+        "Solo para decisiones que bloquean: confirmar, destruir, o capturar un dato sin el cual no se sigue.",
+        "Cierra con Escape, con clic afuera y con un boton de cierre visible. Las tres.",
+        "El foco entra al modal al abrir y regresa al disparador al cerrar. Trampa de foco obligatoria.",
+        "Fondo surface_elevated, radius_lg, ancho maximo 520px.",
+        "En el variant confirm, el boton destructivo nunca es el que tiene el foco inicial.",
+        "Prohibido el modal que abre otro modal."
+      ]
+    }
+  },
+
+  "anti_slop": {
+    "_nota": "Lo que esta PROHIBIDO en este proyecto, con nombre. Es mas informativo que la lista de lo permitido: define el borde. scripts/gate.mjs lee este bloque.",
+    "forbidden_colors": ["#6366F1", "#8B5CF6", "#A855F7"],
+    "_nota_forbidden_colors": "Son los indigo/violeta por defecto de la paleta de Tailwind CSS. No estan prohibidos por feos: estan prohibidos porque son el valor por defecto que aparece cuando nadie decidio nada.",
+    "restricted_hue_range_hsl": [235, 285],
+    "_nota_hue": "Cualquier color de marca cuyo matiz HSL caiga en [235, 285] falla el gate. Es la respuesta tecnica al morado de IA. Excepcion unica y explicita: si archetype.primary es 'Magician', el rango se permite — ahi el violeta es una decision, no una inercia. Si necesitas la excepcion por otra razon, agrega 'purple_as_primary' a allowed_behaviors y documenta por que.",
+    "forbidden_patterns": [
+      "Hero centrado con titulo enorme, subtitulo gris y dos botones lado a lado",
+      "Fila de exactamente tres tarjetas con icono arriba, titulo y dos lineas de texto",
+      "Texto con degradado (background-clip: text)",
+      "Degradado morado a azul en cualquier superficie",
+      "Glassmorphism: backdrop-filter blur sobre fondos de color",
+      "Inter como tipografia de titulos",
+      "Emojis usados como iconos de interfaz",
+      "Sombras difusas gigantes (blur mayor a 40px) para simular profundidad",
+      "Copy de landing SaaS generica del tipo 'hecho para equipos que entregan' o 'desbloquea tu potencial'",
+      "Iconos de libreria generica sin recortar: si el set entero se ve, se nota"
+    ]
+  },
+
+  "validation": {
+    "_nota": "Reglas numericas. Las tres primeras las verifica scripts/gate.mjs y devuelve exit 0 o 1: no son opiniones, o pasan o no pasan. La cuarta es declarativa — la lee el agente, no la mide el gate. Ver _nota_primary_usage.",
+    "min_contrast_body": 4.5,
+    "max_fonts": 2,
+    "max_radius_values": 3,
+    "max_primary_color_usage_percent": 18,
+    "_nota_primary_usage": "El primary no deberia pintar mas del 18% del area visible de una vista. Es lo que evita la pantalla monocroma de color de marca, que es la otra cara del slop: no generico, pero si agotador. IMPORTANTE: este limite NO lo mide el gate — medir area pintada exige renderizar la pagina, y criterio no arrastra un navegador. Es una instruccion para el agente y un criterio para la revision humana del checklist."
+  }
+}

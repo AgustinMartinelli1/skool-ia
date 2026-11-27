@@ -1,0 +1,9 @@
+[Unit]
+Description=Grafo semanal, sabado 04:00
+
+[Timer]
+OnCalendar=Sat *-*-* 04:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

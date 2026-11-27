@@ -1,0 +1,19 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # criterio no tiene dependencias: nada que instalar.
+      - name: Self-test (init + gate + 5 presets + el gate falla cuando debe)
+        run: node scripts/test.mjs

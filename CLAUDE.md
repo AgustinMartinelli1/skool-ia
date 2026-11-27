@@ -11,6 +11,7 @@ convertir lo que enseña el curso en skills/agentes reutilizables y construir lo
 - Materiales del curso → `materiales/<tema>/` (nombres en minúscula-con-guiones), listados en `materiales/README.md`.
 - Apuntes → `notas/<tema>.md`, empezando con un resumen de 5 líneas.
 - Cada proyecto en su carpeta en `proyectos/<nombre>/` con su propio README.
+- Kits de terceros copiados sin `.git` en `kits/<nombre>/`; no modificarlos (las mejoras van en el proyecto que los use).
 - Si el curso entrega un skill, prompt de sistema o agente: guardar el original en `materiales/`
   y la versión usable en `.claude/skills/<nombre>/SKILL.md` o `.claude/agents/<nombre>.md`.
 - Nunca commitear videos, `.env`, API keys ni la carpeta `.perfil-navegador`.
@@ -26,12 +27,15 @@ Comunidad: **Imperio Agéntico** (skool.com/imperio).
 - Curso "Dashboard Agentes de Whatsapp" → proyecto `proyectos/whatsapp-saas/` (instalación en curso).
 - Curso "CRM Omnicanal - IG, FB, WA, Voz, Web y Email" (20 clases) → videos descargados.
 - Meta Tech Provider (WhatsApp Cloud API, coexistencia) → `materiales/meta-tech-provider/`, resumen en `notas/meta-tech-provider.md`.
-  Faltan los zips de skills que nombran las guías (whatsapp-saas-meta-skills-v1.2, meta-business-verification).
+  Skills whatsapp-meta-app-review y whatsapp-saas-meta-infra instalados (salen de vocero-crm-ajolote);
+  falta meta-business-verification y whatsapp-app-review-video.
 - Mi primer cliente (prospección en Maps, landing de muestra, script y cierre) → `materiales/mi-primer-cliente/`,
   skills `landing-negocio`, `script-venta` y `cerrar-venta` instalados; resumen en `notas/mi-primer-cliente.md`.
 - Anuncios con IA (Claude + Meta Ads, "Marketing Machine") → `materiales/anuncios-con-ia/` (transcripción completa,
   guías de las Fábricas de Videos y Gráficos), skill `todo-es-un-anuncio`; resumen en `notas/anuncios-con-ia.md`.
   Kits aparte: github.com/benjacord/mm-kit-videos y mm-kit-graficos.
+- Repos de Carlos Domínguez (profesor) → catálogo en `materiales/repos-carlos-dominguez.md`: skills en `.claude/skills/`,
+  kits chicos en `kits/`, apps grandes se clonan con `herramientas/clonar-apps-carlos.ps1`. Objetivo: armar un SaaS a futuro.
 - Crear agentes en Cloudflare + OpenRouter ("La Forja") → skill `crear-agente-imperio` instalado; info en
   `materiales/crear-agente-imperio/`. El skill pide tuteo, pero con Agustín seguir en rioplatense.
 

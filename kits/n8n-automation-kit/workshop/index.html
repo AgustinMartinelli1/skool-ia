@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>n8n + Claude Code — Workshop Reference · Imperio Digital</title>
+<style>
+:root{
+  --green:#10B981;--gl:#34D399;--gd:#059669;
+  --purple:#7C3AED;--pl:#A78BFA;
+  --orange:#FF6D5A;--yellow:#FBBF24;--blue:#60A5FA;
+  --bg:#0A0A0F;--bg2:#111118;--bg3:#1a1a28;
+  --surface:#1E1E2E;--s2:#252535;--border:#2E2E45;
+  --text:#E2E8F0;--muted:#94A3B8;--dim:#64748B;
+  --code:#0D1117;--mono:'JetBrains Mono','Fira Code',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sb{width:248px;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:var(--border)}
+.sb-head{padding:22px 18px 14px;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.lb{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.lb.n{background:linear-gradient(135deg,#FF6D5A,#ea4b4b)}
+.lb.c{background:linear-gradient(135deg,var(--purple),var(--purple))}
+.sb-t{font-size:13px;font-weight:800}
+.sb-s{font-size:11px;color:var(--dim);margin-top:2px}
+.sb-nav{padding:10px 0}
+.sec-hd{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);padding:12px 18px 5px}
+.ni{display:flex;align-items:center;gap:8px;padding:8px 18px;cursor:pointer;transition:all .15s;border-left:2px solid transparent;text-decoration:none}
+.ni:hover{background:var(--surface);color:var(--text)}
+.ni.active{background:rgba(16,185,129,.08);border-left-color:var(--green)}
+.ni .nn{font-size:10px;font-family:var(--mono);color:var(--dim);min-width:20px}
+.ni.active .nn{color:var(--green)}
+.ni .nt{font-size:12px;color:var(--muted);flex:1}
+.ni.active .nt{color:var(--text);font-weight:600}
+
+/* MAIN */
+.main{margin-left:248px;flex:1}
+.topbar{position:sticky;top:0;background:rgba(10,10,15,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:11px 44px;display:flex;align-items:center;justify-content:space-between;z-index:50}
+.tl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.tl b{color:var(--text)}
+.tr{display:flex;gap:8px}
+.nb{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.nb.p{background:var(--s2);color:var(--muted)}.nb.p:hover{color:var(--text)}
+.nb.n{background:var(--green);color:#000}.nb.n:hover{background:var(--gl)}
+.nb:disabled{opacity:.3;cursor:not-allowed}
+.kbd{padding:2px 6px;border:1px solid var(--border);border-radius:4px;font-family:var(--mono);font-size:10px;color:var(--dim);background:var(--s2)}
+
+/* SECTIONS */
+.sec{display:none;padding:44px;max-width:880px;animation:fi .25s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{margin-bottom:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:2px;margin-bottom:18px;padding:4px 12px;border:1px solid rgba(16,185,129,.3);border-radius:100px;background:rgba(16,185,129,.07)}
+.hero-title{font-size:44px;font-weight:800;letter-spacing:-1.2px;line-height:1.1;margin-bottom:14px}
+.g{background:linear-gradient(135deg,var(--gl),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.p{background:linear-gradient(135deg,var(--pl),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:600px}
+
+/* SECTION HEADER */
+.sh{margin-bottom:28px}
+.sh-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sh-tag::before{content:'';width:20px;height:2px;background:var(--green);border-radius:1px}
+.sh-tag.pu{color:var(--pl)}.sh-tag.pu::before{background:var(--purple)}
+.sh-tag.or{color:var(--orange)}.sh-tag.or::before{background:var(--orange)}
+.sh-title{font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.sh-sub{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6}
+.dv{width:36px;height:3px;background:linear-gradient(90deg,var(--green),var(--purple));border-radius:2px;margin:14px 0}
+
+/* CODE */
+.cw{position:relative;margin:14px 0}
+.cl{position:absolute;top:10px;right:58px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);font-family:var(--mono)}
+.cb{position:absolute;top:8px;right:12px;padding:3px 10px;background:var(--s2);border:1px solid var(--border);border-radius:5px;font-size:11px;color:var(--muted);cursor:pointer;font-family:var(--mono);transition:all .15s}
+.cb:hover{color:var(--text)}.cb.ok{color:var(--green);border-color:rgba(16,185,129,.3)}
+pre.code{background:var(--code);border:1px solid var(--border);border-radius:11px;padding:20px 24px;font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre}
+.tc{color:#6E7C8C;font-style:italic}.tk{color:var(--pl)}.ts{color:var(--gl)}.tv{color:var(--blue)}.tn{color:var(--orange)}.tb{color:var(--yellow)}
+
+/* CARDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:20px}
+.card.green{border-color:rgba(16,185,129,.3)}.card.purple{border-color:rgba(124,58,237,.3)}
+.card.orange{border-color:rgba(255,109,90,.3)}.card.blue{border-color:rgba(96,165,250,.3)}
+.card-icon{font-size:22px;margin-bottom:10px}
+.card-title{font-size:14px;font-weight:700;margin-bottom:6px}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* TABLE */
+.tw{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{padding:10px 16px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);border-bottom:1px solid var(--border);text-align:left}
+tbody td{padding:11px 16px;border-bottom:1px solid rgba(46,46,69,.4);color:var(--muted);vertical-align:top}
+tbody td:first-child{color:var(--text);font-weight:500}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+
+/* CALLOUT */
+.ca{display:flex;gap:12px;padding:14px 16px;border-radius:10px;border-left:3px solid;margin:14px 0}
+.ca.tip{background:rgba(16,185,129,.06);border-color:var(--green)}
+.ca.warn{background:rgba(251,191,36,.06);border-color:var(--yellow)}
+.ca.info{background:rgba(96,165,250,.06);border-color:var(--blue)}
+.cai{font-size:15px;flex-shrink:0}
+.cab{flex:1}
+.cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.ca.tip .cat{color:var(--green)}.ca.warn .cat{color:var(--yellow)}.ca.info .cat{color:var(--blue)}
+.cad{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* HIGHLIGHT */
+.hb{border-radius:11px;padding:16px 18px;margin:14px 0}
+.hb.g{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2)}
+.hb.p{background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.2)}
+.hb.o{background:rgba(255,109,90,.07);border:1px solid rgba(255,109,90,.2)}
+.hb-t{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.hb.g .hb-t{color:var(--green)}.hb.p .hb-t{color:var(--pl)}.hb.o .hb-t{color:var(--orange)}
+.hb-b{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step-n{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--green),var(--gd));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#000;flex-shrink:0}
+.step-b{flex:1}
+.step-t{font-size:14px;font-weight:700;margin-bottom:2px}
+.step-d{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:14px 0}
+.fn{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:7px 13px;font-size:12px;font-weight:600;white-space:nowrap}
+.fn.g{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.07);color:var(--gl)}
+.fn.p{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.07);color:var(--pl)}
+.fn.o{border-color:rgba(255,109,90,.4);background:rgba(255,109,90,.07);color:var(--orange)}
+.fn.b{border-color:rgba(96,165,250,.4);background:rgba(96,165,250,.07);color:var(--blue)}
+.fa{color:var(--dim);font-size:14px;padding:0 7px;flex-shrink:0}
+
+/* BADGE */
+.badge{display:inline-flex;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700}
+.badge.g{background:rgba(16,185,129,.12);color:var(--green);border:1px solid rgba(16,185,129,.25)}
+.badge.o{background:rgba(255,109,90,.12);color:var(--orange);border:1px solid rgba(255,109,90,.25)}
+.badge.p{background:rgba(124,58,237,.12);color:var(--pl);border:1px solid rgba(124,58,237,.25)}
+
+/* CHALLENGE */
+.challenge{background:linear-gradient(135deg,rgba(16,185,129,.07),rgba(124,58,237,.07));border:1px solid rgba(16,185,129,.2);border-radius:18px;padding:36px;margin:28px 0;text-align:center}
+.ch-title{font-size:32px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,var(--gl),var(--pl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px}
+.ch-sub{font-size:15px;color:var(--muted);margin-bottom:28px}
+.ch-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:left}
+.cs{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:14px}
+.cs-n{font-size:22px;font-weight:900;color:var(--green);opacity:.5;line-height:1;margin-bottom:6px}
+.cs-t{font-size:13px;font-weight:700;margin-bottom:3px}
+.cs-d{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* SEC LABEL */
+.sl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.sl::after{content:'';flex:1;height:1px;background:var(--border)}
+</style>
+</head>
+<body>
+
+<nav class="sb">
+  <div class="sb-head">
+    <div class="logo">
+      <div class="lb n">n8</div>
+      <div style="font-size:11px;color:var(--dim)">+</div>
+      <div class="lb c">CC</div>
+    </div>
+    <div class="sb-t">n8n Automation Kit</div>
+    <div class="sb-s">VibeCoding · Imperio Digital</div>
+  </div>
+  <div class="sb-nav">
+    <div class="sec-hd">Inicio</div>
+    <a class="ni active" onclick="show(0,this)"><span class="nn">→</span><span class="nt">Bienvenida + Setup</span></a>
+    <div class="sec-hd">Conceptos</div>
+    <a class="ni" onclick="show(1,this)"><span class="nn">01</span><span class="nt">MCP vs API REST</span></a>
+    <a class="ni" onclick="show(2,this)"><span class="nn">02</span><span class="nt">Las 6 Skills</span></a>
+    <a class="ni" onclick="show(3,this)"><span class="nn">03</span><span class="nt">CLAUDE.md + MEMORY</span></a>
+    <div class="sec-hd">Arquitectura</div>
+    <a class="ni" onclick="show(4,this)"><span class="nn">04</span><span class="nt">Sub-workflows</span></a>
+    <a class="ni" onclick="show(5,this)"><span class="nn">05</span><span class="nt">Microservicios: cuándo</span></a>
+    <div class="sec-hd">En la práctica</div>
+    <a class="ni" onclick="show(6,this)"><span class="nn">06</span><span class="nt">Demo: Lead Classifier</span></a>
+    <a class="ni" onclick="show(7,this)"><span class="nn">07</span><span class="nt">Validación E2E</span></a>
+    <a class="ni" onclick="show(8,this)"><span class="nn">08</span><span class="nt">Reto de la semana</span></a>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="topbar">
+    <div class="tl">n8n + Claude Code → <b id="cur-name">Bienvenida</b></div>
+    <div class="tr">
+      <span class="kbd">←</span><span class="kbd">→</span>&nbsp;
+      <button class="nb p" id="bp" onclick="show(cur-1)" disabled>←</button>
+      <button class="nb n" id="bn" onclick="show(cur+1)">→</button>
+    </div>
+  </div>
+
+<!-- ═══ 0: BIENVENIDA + SETUP ═══ -->
+<div class="sec active" id="sec-0">
+  <div class="hero">
+    <div class="eyebrow">🔴 VibeCoding · Imperio Digital</div>
+    <div class="hero-title"><span class="g">N8N</span> + <span class="p">Claude Code</span><br>Automatizaciones reales</div>
+    <div class="hero-sub">Workshop de referencia. Conéctate a tu n8n desde Claude Code, construye workflows determinísticos con sub-workflows y microservicios, y valida todo con Playwright E2E.</div>
+  </div>
+
+  <div class="sh"><div class="sh-tag">⚡ Setup en 3 pasos</div><div class="sh-title">Empieza aquí</div><div class="dv"></div></div>
+
+  <div class="steps">
+    <div class="step"><div class="step-n">1</div><div class="step-b">
+      <div class="step-t">Clonar y abrir</div>
+      <div class="step-d">Clona el repo y abre Claude Code desde ese directorio — lee CLAUDE.md y .mcp.json automáticamente</div>
+    </div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-b">
+      <div class="step-t">Instalar la skill y configurar el MCP</div>
+    </div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-b">
+      <div class="step-t">Rellenar CLAUDE.md + traer tus workflows</div>
+    </div></div>
+  </div>
+
+  <div class="cw"><div class="cl">terminal</div><button class="cb" onclick="cp(this)">copy</button>
+  <pre class="code"><span class="tc"># 1. Clonar</span>
+<span class="tv">git clone</span> https://github.com/Carlos-Dominguez-faber/n8n-automation-kit mi-proyecto
+<span class="tv">cd</span> mi-proyecto
+
+<span class="tc"># 2. Instalar skill exclusiva (una vez, global)</span>
+<span class="tv">cp</span> -r skills/n8n-coolify-fullstack ~/.claude/skills/
+
+<span class="tc"># 3. Configurar credenciales</span>
+<span class="tv">cp</span> .mcp.json.example .mcp.json
+<span class="tc"># → editar .mcp.json con tu URL de n8n y API key</span>
+<span class="tc"># → rellenar CLAUDE.md secciones 1, 2 y 3</span>
+
+<span class="tc"># 4. Abrir Claude Code desde aquí</span>
+<span class="tv">claude</span></pre></div>
+
+  <div class="ca tip"><div class="cai">🔥</div><div class="cab"><div class="cat">Primer comando para probar</div>
+  <div class="cad">Después de configurar, escribe en Claude Code: <code style="color:var(--gl);font-family:var(--mono)">"conéctate a mi n8n y guarda todos mis workflows como JSON en la carpeta workflows/"</code><br>Claude los descarga directamente.</div></div></div>
+</div>
+
+<!-- ═══ 1: MCP VS API ═══ -->
+<div class="sec" id="sec-1">
+  <div class="sh"><div class="sh-tag">01 · Conexión</div><div class="sh-title">MCP vs API REST</div><div class="dv"></div><div class="sh-sub">Dos formas de conectar Claude Code con n8n. No son rivales — son complementarias.</div></div>
+
+  <div class="g2">
+    <div class="card purple">
+      <div class="card-icon">🧠</div>
+      <div class="card-title" style="color:var(--pl)">MCP n8n-mcp</div>
+      <div class="card-desc">Claude "entiende" n8n. Busca nodos, valida configuraciones, crea y edita workflows. Es una capa semántica sobre la API.<br><br>
+      <span class="badge g">buscar nodos</span> <span class="badge g">validar</span> <span class="badge g">templates</span> <span class="badge g">crear/editar</span></div>
+    </div>
+    <div class="card blue">
+      <div class="card-icon">🌐</div>
+      <div class="card-title" style="color:var(--blue)">API REST directa</div>
+      <div class="card-desc">Claude hace HTTP requests directos. Más rápido, más flexible. Sin overhead del proceso MCP.<br><br>
+      <span class="badge p">monitoreo</span> <span class="badge p">CI/CD</span> <span class="badge p">scripts</span> <span class="badge p">ejecuciones</span></div>
+    </div>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>Capacidad</th><th>MCP</th><th>API REST</th></tr></thead>
+    <tbody>
+      <tr><td>Buscar nodos por keyword</td><td><span class="badge g">✅ search_nodes</span></td><td>❌</td></tr>
+      <tr><td>Validar configuración</td><td><span class="badge g">✅ validate_workflow</span></td><td>❌</td></tr>
+      <tr><td>Crear / editar workflows</td><td><span class="badge g">✅ con validación</span></td><td>⚠️ raw JSON</td></tr>
+      <tr><td>Templates (2700+)</td><td><span class="badge g">✅ search + deploy</span></td><td>❌</td></tr>
+      <tr><td>Ver ejecuciones</td><td><span class="badge g">✅</span></td><td><span class="badge g">✅</span></td></tr>
+      <tr><td>Velocidad</td><td>100-500ms</td><td>20-50ms</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="hb g"><div class="hb-t">La regla</div><div class="hb-b"><strong>MCP</strong> cuando construyes y validas. <strong>API</strong> cuando operas y monitorizas. Los dos viven en el mismo .mcp.json — no son excluyentes.</div></div>
+
+  <div class="sl">Configuración mínima</div>
+  <div class="cw"><div class="cl">.mcp.json</div><button class="cb" onclick="cp(this)">copy</button>
+  <pre class="code">{
+  <span class="tk">"mcpServers"</span>: {
+    <span class="tk">"n8n-mcp"</span>: {
+      <span class="tk">"command"</span>: <span class="ts">"npx"</span>,
+      <span class="tk">"args"</span>: [<span class="ts">"-y"</span>, <span class="ts">"n8n-mcp"</span>],
+      <span class="tk">"env"</span>: {
+        <span class="tk">"N8N_API_URL"</span>: <span class="ts">"https://TU_N8N/"</span>,  <span class="tc">// la / al final es obligatoria</span>
+        <span class="tk">"N8N_API_KEY"</span>: <span class="ts">"TU_API_KEY"</span>,
+        <span class="tk">"MCP_MODE"</span>: <span class="ts">"stdio"</span>,
+        <span class="tk">"DISABLE_CONSOLE_OUTPUT"</span>: <span class="ts">"true"</span>
+      }
+    }
+  }
+}</pre></div>
+</div>
+
+<!-- ═══ 2: LAS 6 SKILLS ═══ -->
+<div class="sec" id="sec-2">
+  <div class="sh"><div class="sh-tag">02 · Skills</div><div class="sh-title">Las 6 skills de n8n</div><div class="dv"></div><div class="sh-sub">Claude las activa automáticamente. No necesitas invocarlas — solo tenerlas instaladas.</div></div>
+
+  <div class="tw"><table>
+    <thead><tr><th>Skill</th><th>Se activa cuando...</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td>n8n-workflow-patterns</td><td>Diseñas un workflow nuevo</td><td>Elige el patrón correcto (webhook, schedule, AI agent...)</td></tr>
+      <tr><td>n8n-mcp-tools-expert</td><td>Usas herramientas MCP</td><td>Guía el uso correcto de search_nodes, validate, create</td></tr>
+      <tr><td>n8n-node-configuration</td><td>Configuras un nodo</td><td>Campos requeridos y dependencias por tipo de nodo</td></tr>
+      <tr><td>n8n-code-javascript</td><td>Escribes en un Code node</td><td>Sintaxis $input/$json, return [{json:{}}], webhook body</td></tr>
+      <tr><td>n8n-expression-syntax</td><td>Hay un {{ }} o un undefined</td><td>$('Nodo').item.json.campo en vez de $json</td></tr>
+      <tr><td>n8n-validation-expert</td><td>Hay errores de validación</td><td>Interpreta errores, detecta falsos positivos, propone fix</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sl">La skill exclusiva de este kit</div>
+  <div class="g3">
+    <div class="card green"><div class="card-icon">🚢</div><div class="card-title">Coolify MCP</div><div class="card-desc">list, get, restart, redeploy, logs — sin abrir el panel</div></div>
+    <div class="card purple"><div class="card-icon">📌</div><div class="card-title">Sticky Notes</div><div class="card-desc">4 zonas obligatorias con posiciones y colores estándar</div></div>
+    <div class="card blue"><div class="card-icon">✅</div><div class="card-title">Validación Dual</div><div class="card-desc">MCP estructura + Playwright visual con sesión Chrome</div></div>
+  </div>
+
+  <div class="ca tip"><div class="cai">📦</div><div class="cab"><div class="cat">Instalar la skill exclusiva</div>
+  <div class="cad"><code style="color:var(--gl);font-family:var(--mono)">cp -r skills/n8n-coolify-fullstack ~/.claude/skills/</code> — luego reiniciar Claude Code.</div></div></div>
+</div>
+
+<!-- ═══ 3: CLAUDE.MD + MEMORY ═══ -->
+<div class="sec" id="sec-3">
+  <div class="sh"><div class="sh-tag">03 · Contexto</div><div class="sh-title">CLAUDE.md + MEMORY.md</div><div class="dv"></div><div class="sh-sub">Lo que tú le das a Claude (CLAUDE.md) vs lo que Claude aprende solo (MEMORY.md).</div></div>
+
+  <div class="g2">
+    <div class="card purple">
+      <div class="card-icon">📝</div>
+      <div class="card-title">CLAUDE.md — Lo que tú rellenas</div>
+      <div class="card-desc">6 secciones tipo cuestionario. Lo rellenas una vez. Claude lo lee al inicio de cada sesión y ya sabe qué instancia de n8n usas, qué credenciales hay, qué convenciones seguir.<br><br>
+      <strong>Secciones 1-3 son REQUERIDAS</strong> para que Claude funcione bien.</div>
+    </div>
+    <div class="card green">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">MEMORY.md — Lo que Claude aprende</div>
+      <div class="card-desc">Claude lo actualiza solo. Cada error resuelto, gotcha descubierto, o patrón validado queda registrado. Con el tiempo, Claude conoce los quirks específicos de tu proyecto.<br><br>
+      <strong>Nunca editar manualmente</strong> — Claude escribe aquí.</div>
+    </div>
+  </div>
+
+  <div class="sl">Las 6 secciones del CLAUDE.md</div>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Sección</th><th>Incluye</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Infraestructura</td><td>URL n8n, Coolify, microservicios activos</td><td><span class="badge o">Requerido</span></td></tr>
+      <tr><td>2</td><td>Cliente / Proyecto</td><td>Nombre, proceso principal, reglas de negocio, multi-tenant</td><td><span class="badge o">Requerido</span></td></tr>
+      <tr><td>3</td><td>Recursos frecuentes</td><td>Credenciales en n8n (nombres exactos), nodos que más usas</td><td><span class="badge o">Requerido</span></td></tr>
+      <tr><td>4</td><td>Convenciones</td><td>Naming de workflows, webhooks, nodos, idioma</td><td><span class="badge g">Recomendado</span></td></tr>
+      <tr><td>5</td><td>Skills y MCPs</td><td>Checklist de lo instalado y activo</td><td><span class="badge g">Recomendado</span></td></tr>
+      <tr><td>6</td><td>Instrucciones especiales</td><td>Cómo quieres que Claude responda y trabaje</td><td><span class="badge p">Opcional</span></td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- ═══ 4: SUB-WORKFLOWS ═══ -->
+<div class="sec" id="sec-4">
+  <div class="sh"><div class="sh-tag pu">04 · Arquitectura</div><div class="sh-title">Sub-workflows: cuándo y cómo</div><div class="dv"></div><div class="sh-sub">El patrón que vimos en la clase: Router → Sub-workflows por tipo. Determinístico, predecible, debuggeable.</div></div>
+
+  <div class="g2" style="margin-bottom:20px">
+    <div>
+      <div class="sl">Crear sub-workflow cuando...</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--green)">✓</span> La lógica tiene >8 nodos Y es reutilizable</div>
+        <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--green)">✓</span> El mismo proceso se invoca desde múltiples workflows</div>
+        <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--green)">✓</span> Quieres testear esa parte en aislamiento</div>
+        <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--green)">✓</span> Es un tipo de proceso diferente (carousel ≠ reel)</div>
+      </div>
+    </div>
+    <div>
+      <div class="sl">NO crear sub-workflow cuando...</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--orange)">✗</span> Es una variante menor — usa Switch en su lugar</div>
+        <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--orange)">✗</span> Solo se usa una vez y tiene <5 nodos</div>
+        <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--orange)">✗</span> La latencia es crítica (+200ms por executeWorkflow)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Estructura obligatoria de un sub-workflow</div>
+  <div class="cw"><button class="cb" onclick="cp(this)">copy</button>
+  <pre class="code"><span class="tc">1. Execute Workflow Trigger   ← NUNCA un Webhook</span>
+<span class="tc">2. Validar params del padre   ← IF: tenant_id, content_id, etc.</span>
+<span class="tc">3. [Lógica específica]        ← lo que hace este sub</span>
+<span class="tc">4. Set — campos de retorno    ← status, output, error_message</span></pre></div>
+
+  <div class="ca warn"><div class="cai">⚠️</div><div class="cab"><div class="cat">El gotcha más común</div>
+  <div class="cad">Al pasar datos con executeWorkflow, <strong>type: "string" es OBLIGATORIO</strong> en cada campo. Sin él, el campo llega como undefined en el hijo. Este error causa el 80% de los bugs en sub-workflows.</div></div></div>
+
+  <div class="cw"><div class="cl">executeWorkflow config</div><button class="cb" onclick="cp(this)">copy</button>
+  <pre class="code">{
+  <span class="tk">"fields"</span>: { <span class="tk">"values"</span>: [
+    { <span class="tk">"name"</span>: <span class="ts">"tenant_id"</span>, <span class="tk">"stringValue"</span>: <span class="ts">"={{ $json.tenant_id }}"</span>, <span class="tk">"type"</span>: <span class="ts">"string"</span> }
+  ]}                              <span class="tc">// ↑ type: "string" es obligatorio</span>
+}</pre></div>
+</div>
+
+<!-- ═══ 5: MICROSERVICIOS ═══ -->
+<div class="sec" id="sec-5">
+  <div class="sh"><div class="sh-tag or">05 · Microservicios</div><div class="sh-title">Cuándo usar microservicios — y cuándo no</div><div class="dv"></div><div class="sh-sub">La tentación de usar microservicios para todo es real. Aquí está la decisión correcta.</div></div>
+
+  <div class="hb p" style="margin-bottom:20px"><div class="hb-t">La pregunta que siempre hacerse primero</div>
+  <div class="hb-b" style="font-size:14px;font-weight:600">"¿Puede un Code node de n8n hacer esto en menos de 30 segundos?"<br><span style="font-weight:400;font-size:13px">Si sí → Code node. Si no → considera el microservicio.</span></div></div>
+
+  <div class="g2">
+    <div class="card" style="border-color:rgba(16,185,129,.3)">
+      <div class="card-title" style="color:var(--green);margin-bottom:14px">✅ USA microservicio cuando...</div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+        <div><strong style="color:var(--text)">⏱️ Proceso tarda >30s</strong><br><span style="color:var(--muted)">Video, audio, OCR, ML. El timeout de n8n te va a cortar.</span></div>
+        <div><strong style="color:var(--text)">🔧 Runtime específico</strong><br><span style="color:var(--muted)">Python con sklearn, ffmpeg, Sharp, librerías que no existen en JS.</span></div>
+        <div><strong style="color:var(--text)">♻️ Reutilizable entre proyectos</strong><br><span style="color:var(--muted)">Varios clientes necesitan lo mismo. Un servicio, un mantenimiento.</span></div>
+        <div><strong style="color:var(--text)">📈 Escala independiente</strong><br><span style="color:var(--muted)">Esa pieza recibe 10x más carga que el resto del workflow.</span></div>
+        <div><strong style="color:var(--text)">💥 Necesitas aislar el fallo</strong><br><span style="color:var(--muted)">Si el micro se cae, n8n sigue vivo. En un Code node, no.</span></div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(255,109,90,.3)">
+      <div class="card-title" style="color:var(--orange);margin-bottom:14px">❌ NO uses microservicio cuando...</div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+        <div><strong style="color:var(--text)">⚡ Un Code node lo hace en &lt;100ms</strong><br><span style="color:var(--muted)">Transformar datos, calcular scores simples, formatear strings.</span></div>
+        <div><strong style="color:var(--text)">🎯 Solo lo usa un workflow</strong><br><span style="color:var(--muted)">No vale deployar, mantener y monitorear para un solo caso.</span></div>
+        <div><strong style="color:var(--text)">🌐 La API ya existe</strong><br><span style="color:var(--muted)">Hay un servicio externo que hace lo mismo. Usa HTTP Request.</span></div>
+        <div><strong style="color:var(--text)">⏰ La latencia importa</strong><br><span style="color:var(--muted)">Cada microservicio añade 50-200ms de red. Para respuestas síncronas, suma.</span></div>
+        <div><strong style="color:var(--text)">🏗️ No tienes infra para mantenerlo</strong><br><span style="color:var(--muted)">Sin Coolify/Docker, añades complejidad operativa sin beneficio.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Los 3 patrones de comunicación n8n ↔ microservicio</div>
+  <div class="tw"><table>
+    <thead><tr><th>Patrón</th><th>Cuándo</th><th>Overhead</th></tr></thead>
+    <tbody>
+      <tr><td>Síncrono (HTTP Request + espera)</td><td>Proceso &lt;30s, necesitas el resultado inmediato</td><td>Bajo</td></tr>
+      <tr><td>Async + callback (job_id → webhook)</td><td>Proceso &gt;30s, n8n responde 202 y espera el callback</td><td>Medio</td></tr>
+      <tr><td>Polling (Wait + GET status)</td><td>El micro no puede hacer callbacks (legacy, APIs externas)</td><td>Alto</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- ═══ 6: DEMO LEAD CLASSIFIER ═══ -->
+<div class="sec" id="sec-6">
+  <div class="sh"><div class="sh-tag">06 · Demo</div><div class="sh-title">Demo: Lead Classifier</div><div class="dv"></div><div class="sh-sub">El workflow que construimos en la clase. Replica los 3 niveles: main workflow → sub-workflow → microservicio.</div></div>
+
+  <div class="hb g"><div class="hb-t">El caso</div><div class="hb-b">Webhook recibe leads <code style="color:var(--gl);font-family:var(--mono)">{name, email, message}</code>. El sub-workflow llama al microservicio lead-scorer que puntúa el lead por 3 reglas. Score ≥ 50 → calificado.</div></div>
+
+  <div class="sl">Arquitectura</div>
+  <div style="margin:14px 0">
+    <div class="flow" style="margin-bottom:8px">
+      <div class="fn o">Webhook POST /leads/classify</div><div class="fa">→</div>
+      <div class="fn">IF: name+email+message</div><div class="fa">→</div>
+      <div class="fn g">respondToWebhook 202</div>
+    </div>
+    <div class="flow" style="margin-left:24px;margin-bottom:8px">
+      <div class="fn p">executeWorkflow → Lead Scorer Sub</div><div class="fa">→</div>
+      <div class="fn">IF score ≥ 50</div>
+    </div>
+    <div class="flow" style="margin-left:200px;gap:12px">
+      <div class="fn g" style="font-size:11px">✅ calificado</div>
+      <div class="fn o" style="font-size:11px">❌ descartado</div>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--dim)">Sub-workflow: Execute Workflow Trigger → HTTP Request /score → Set de retorno</div>
+  </div>
+
+  <div class="sl">El microservicio — 3 reglas de scoring</div>
+  <div class="tw"><table>
+    <thead><tr><th>Regla</th><th>Puntos</th><th>Lógica</th></tr></thead>
+    <tbody>
+      <tr><td>Email corporativo</td><td>+40</td><td>No es gmail/hotmail/yahoo/outlook</td></tr>
+      <tr><td>Mensaje detallado</td><td>+30</td><td>message.length > 50 caracteres</td></tr>
+      <tr><td>Intención de compra</td><td>+30</td><td>Contiene: precio, cotiz, implementar, presupuesto...</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sl">Probarlo</div>
+  <div class="cw"><div class="cl">bash — lead que SÍ califica</div><button class="cb" onclick="cp(this)">copy</button>
+  <pre class="code"><span class="tv">curl</span> -s -X POST https://TU_N8N/webhook/leads/classify \
+  -H <span class="ts">"Content-Type: application/json"</span> \
+  -d <span class="ts">'{"name":"Ana","email":"ana@empresa.com","message":"Quiero cotizar la implementación"}'</span> | <span class="tv">jq</span> .</pre></div>
+
+  <div class="cw"><div class="cl">bash — lead que NO califica</div><button class="cb" onclick="cp(this)">copy</button>
+  <pre class="code"><span class="tv">curl</span> -s -X POST https://TU_N8N/webhook/leads/classify \
+  -H <span class="ts">"Content-Type: application/json"</span> \
+  -d <span class="ts">'{"name":"Juan","email":"juan@gmail.com","message":"Hola"}'</span> | <span class="tv">jq</span> .</pre></div>
+</div>
+
+<!-- ═══ 7: PLAYWRIGHT E2E ═══ -->
+<div class="sec" id="sec-7">
+  <div class="sh"><div class="sh-tag pu">07 · Validación</div><div class="sh-title">Validación E2E con Playwright</div><div class="dv"></div><div class="sh-sub">Validación en dos capas: MCP verifica estructura JSON, Playwright verifica lo que se ve en el canvas.</div></div>
+
+  <div class="sl">Setup del perfil Chrome (una vez)</div>
+  <div class="cw"><button class="cb" onclick="cp(this)">copy</button>
+  <pre class="code"><span class="tc"># 1. Crear perfil Chrome dedicado (UI: chrome://settings/ → Perfiles → Agregar)</span>
+<span class="tc"># 2. Loguearte en n8n y Coolify en ese perfil</span>
+<span class="tc"># 3. Encontrar el directorio:</span>
+<span class="tv">ls</span> ~/Library/Application\ Support/Google/Chrome/ | <span class="tv">grep</span> -i profile
+
+<span class="tc"># 4. En .mcp.json:</span>
+<span class="tk">"playwright"</span>: {
+  <span class="tk">"command"</span>: <span class="ts">"npx"</span>,
+  <span class="tk">"args"</span>: [<span class="ts">"@playwright/mcp@latest"</span>, <span class="ts">"--browser=chrome"</span>,
+           <span class="ts">"--user-data-dir=/Users/TU_USUARIO/Library/Application Support/Google/Chrome/Default"</span>]
+}</pre></div>
+
+  <div class="sl">Prompt de validación dual</div>
+  <div class="cw"><button class="cb" onclick="cp(this)">copy</button>
+  <pre class="code">Valida el workflow "Lead Classifier" con perfil runtime.
+Luego ábrelo en el browser y toma un screenshot del canvas
+para verificar que las sticky notes están visibles y que
+el executeWorkflow está conectado al sub-workflow.</pre></div>
+
+  <div class="g2">
+    <div class="card green"><div class="card-icon">🔍</div><div class="card-title">Capa 1 — MCP</div><div class="card-desc">validate_workflow detecta nodos mal configurados, campos faltantes, conexiones rotas. Todo en el JSON interno.</div></div>
+    <div class="card purple"><div class="card-icon">👁️</div><div class="card-title">Capa 2 — Playwright</div><div class="card-desc">Screenshot del canvas real. Verifica que los sticky notes son visibles, que el toggle está verde, que la UI muestra lo esperado.</div></div>
+  </div>
+</div>
+
+<!-- ═══ 8: RETO ═══ -->
+<div class="sec" id="sec-8">
+  <div class="challenge">
+    <div class="ch-title">🏆 Reto de la semana</div>
+    <div class="ch-sub">Construye un workflow real con Claude Code. Postea en #vibe-coding con screenshot del canvas y un curl que funcione.</div>
+    <div class="ch-steps">
+      <div class="cs"><div class="cs-n">01</div><div class="cs-t">Clonar y configurar</div><div class="cs-d">Clone el repo, cp .mcp.json.example .mcp.json, rellenar secciones 1-3 del CLAUDE.md</div></div>
+      <div class="cs"><div class="cs-n">02</div><div class="cs-t">Bajar tus workflows</div><div class="cs-d">"descarga todos mis workflows de n8n a la carpeta workflows/" — Claude los trae</div></div>
+      <div class="cs"><div class="cs-n">03</div><div class="cs-t">Construir algo nuevo</div><div class="cs-d">Elige un proceso que ya necesitas automatizar. Pídele el plan al workflow-architect primero</div></div>
+      <div class="cs"><div class="cs-n">04</div><div class="cs-t">Postear en Skool</div><div class="cs-d">Screenshot del canvas + el curl que lo activa. Usa #vibe-coding</div></div>
+    </div>
+  </div>
+
+  <div class="hb g">
+    <div class="hb-t">🔗 El repo</div>
+    <div class="hb-b" style="font-size:15px;font-weight:600;font-family:var(--mono)">github.com/Carlos-Dominguez-faber/n8n-automation-kit</div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+let cur=0;
+const TOTAL=9;
+const names=['Bienvenida + Setup','MCP vs API REST','Las 6 Skills','CLAUDE.md + MEMORY','Sub-workflows','Microservicios','Demo: Lead Classifier','Validación E2E','Reto de la semana'];
+const secs=document.querySelectorAll('.sec');
+const nis=document.querySelectorAll('.ni[onclick]');
+
+function show(n,el){
+  if(n<0||n>=TOTAL)return;
+  secs[cur].classList.remove('active');
+  nis[cur].classList.remove('active');
+  cur=n;
+  secs[cur].classList.add('active');
+  nis[cur].classList.add('active');
+  if(el){nis.forEach(x=>x.classList.remove('active'));el.classList.add('active');}
+  document.getElementById('cur-name').textContent=names[cur];
+  document.getElementById('bp').disabled=cur===0;
+  document.getElementById('bn').disabled=cur===TOTAL-1;
+  window.scrollTo(0,0);
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(cur+1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1);}
+});
+
+function cp(btn){
+  const p=btn.parentElement.querySelector('pre');
+  navigator.clipboard.writeText(p?p.innerText:'').then(()=>{
+    btn.textContent='✓ ok';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='copy';btn.classList.remove('ok');},2000);
+  });
+}
+show(0);
+</script>
+</body>
+</html>

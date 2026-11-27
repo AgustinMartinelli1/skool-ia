@@ -1,0 +1,10 @@
+[Unit]
+Description=Health check del segundo cerebro
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/brain/vault
+Environment=BRAIN_DIR=/opt/brain/vault
+EnvironmentFile=-/opt/brain/.env
+ExecStart=/opt/brain/bin/brain-doctor.sh --alert
+TimeoutStartSec=300

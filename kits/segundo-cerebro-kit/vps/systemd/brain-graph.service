@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconstruccion semanal del grafo sobre raw/
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/brain/vault
+Environment=BRAIN_DIR=/opt/brain/vault
+ExecStart=/opt/brain/bin/graph-sync.sh
+TimeoutStartSec=3600

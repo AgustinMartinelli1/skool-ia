@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Adversarial Review — pon a un segundo cerebro a destrozar tu app">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#0E4224"/>
+      <stop offset="55%" stop-color="#092910"/>
+      <stop offset="100%" stop-color="#02200E"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#AF6F1A"/>
+      <stop offset="55%" stop-color="#EEB53B"/>
+      <stop offset="100%" stop-color="#2BFF6A"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#2BFF6A" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#dots)"/>
+  <text x="600" y="86" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="19" letter-spacing="7" fill="#2BFF6A">■ IMPERIO AGÉNTICO · LA FORJA</text>
+  <text x="600" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-weight="800" font-size="76" letter-spacing="-1" fill="#EAF5EC">ADVERSARIAL <tspan fill="#EEB53B">REVIEW</tspan></text>
+  <text x="600" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="25" fill="#8FB89B">Pon a un segundo cerebro a destrozar tu app — antes de que lo haga un usuario.</text>
+  <rect x="470" y="250" width="260" height="4" rx="2" fill="url(#rule)"/>
+</svg>

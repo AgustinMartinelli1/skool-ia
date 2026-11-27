@@ -1,0 +1,60 @@
+<svg width="1280" height="300" viewBox="0 0 1280 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="design tokens en tres niveles: primitivo, semántico, componente">
+  <defs>
+    <radialGradient id="bgt" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#0C2616"/>
+      <stop offset="100%" stop-color="#061A0C"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="300" rx="14" fill="url(#bgt)"/>
+  <rect x="0.5" y="0.5" width="1279" height="299" rx="13.5" fill="none" stroke="#2BFF6A" stroke-opacity="0.12"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="52" y="52" font-size="13" letter-spacing="2.5" fill="#8FB89B">UN COLOR, TRES NIVELES · LAS REFERENCIAS VAN EN UN SOLO SENTIDO</text>
+
+    <!-- level 1 -->
+    <g transform="translate(52, 84)">
+      <rect width="372" height="150" rx="9" fill="#04120A" stroke="#8FB89B" stroke-opacity="0.22"/>
+      <rect x="0" y="0" width="4" height="150" rx="2" fill="#8FB89B"/>
+      <text x="26" y="38" font-size="12" letter-spacing="2" fill="#8FB89B">NIVEL 1 · PRIMITIVO</text>
+      <rect x="26" y="56" width="20" height="20" rx="3" fill="#E0A458"/>
+      <text x="56" y="72" font-size="17" fill="#EEB53B">--amber-500</text>
+      <text x="196" y="72" font-size="17" fill="#E6F2E9">#E0A458</text>
+      <text x="26" y="112" font-size="13" fill="#5F8B70">existe, pero no</text>
+      <text x="26" y="132" font-size="13" fill="#5F8B70">significa nada todavía</text>
+    </g>
+
+    <!-- arrow 1->2 -->
+    <g stroke="#2BFF6A" stroke-opacity="0.5" stroke-width="2">
+      <line x1="436" y1="159" x2="476" y2="159"/>
+      <path d="M476 159 l-9 -5 v10 z" fill="#2BFF6A" fill-opacity="0.5" stroke="none"/>
+    </g>
+
+    <!-- level 2 -->
+    <g transform="translate(488, 84)">
+      <rect width="372" height="150" rx="9" fill="#04120A" stroke="#2BFF6A" stroke-opacity="0.35"/>
+      <rect x="0" y="0" width="4" height="150" rx="2" fill="#2BFF6A"/>
+      <text x="26" y="38" font-size="12" letter-spacing="2" fill="#2BFF6A">NIVEL 2 · SEMÁNTICO</text>
+      <text x="26" y="72" font-size="16" fill="#E6F2E9">--color-primary:</text>
+      <text x="26" y="98" font-size="16" fill="#EEB53B">  var(--amber-500)</text>
+      <text x="26" y="132" font-size="13" fill="#5F8B70">el propósito · aquí (y solo aquí) se re-brandea</text>
+    </g>
+
+    <!-- arrow 2->3 -->
+    <g stroke="#2BFF6A" stroke-opacity="0.5" stroke-width="2">
+      <line x1="872" y1="159" x2="912" y2="159"/>
+      <path d="M912 159 l-9 -5 v10 z" fill="#2BFF6A" fill-opacity="0.5" stroke="none"/>
+    </g>
+
+    <!-- level 3 -->
+    <g transform="translate(924, 84)">
+      <rect width="304" height="150" rx="9" fill="#04120A" stroke="#EEB53B" stroke-opacity="0.35"/>
+      <rect x="0" y="0" width="4" height="150" rx="2" fill="#EEB53B"/>
+      <text x="26" y="38" font-size="12" letter-spacing="2" fill="#EEB53B">NIVEL 3 · COMPONENTE</text>
+      <text x="26" y="72" font-size="15" fill="#E6F2E9">--button-bg:</text>
+      <text x="26" y="98" font-size="15" fill="#2BFF6A">  var(--color-primary)</text>
+      <text x="26" y="132" font-size="13" fill="#5F8B70">la pared específica</text>
+    </g>
+
+    <text x="52" y="272" font-size="14" fill="#5F8B70">Ningún componente escribe un hex suelto. Cambias la marca en <tspan fill="#8FB89B">un</tspan> lugar y baja hasta el último botón.</text>
+  </g>
+</svg>

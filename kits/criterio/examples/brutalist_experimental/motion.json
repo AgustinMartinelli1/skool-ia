@@ -1,0 +1,83 @@
+{
+  "_generado_por": "criterio · scripts/init.mjs",
+  "_regla_operativa": "El movimiento tambien se contrata. 'Que se sienta fluido' no es verificable; durations_ms.base = 240 si lo es.",
+  "schema_version": "1.0",
+  "personality": {
+    "_nota": "Cuatro ejes de 1 a 5, mismo idioma que visual_posture en brand.json. Sustituyen a 'que se sienta suave'.",
+    "_escalas": {
+      "energy": "1 = todo se desliza apenas · 5 = todo entra con impulso",
+      "elasticity": "1 = cero rebote, curva seca · 5 = overshoot visible, resorte",
+      "directionality": "1 = los elementos aparecen en su lugar · 5 = viajan distancias largas antes de asentarse",
+      "restraint": "1 = se anima todo lo que se puede · 5 = solo se anima lo que comunica un cambio de estado"
+    },
+    "energy": 4,
+    "elasticity": 2,
+    "directionality": 4,
+    "restraint": 2
+  },
+  "durations_ms": {
+    "_nota": "Cuatro duraciones nombradas y nada mas. Esto es lo que elimina el 'duration: 500' por defecto que hace que toda la UI generada se sienta muerta. Si necesitas una quinta, es senal de que estas animando algo que no deberias.",
+    "instant": 60,
+    "fast": 120,
+    "base": 200,
+    "slow": 300
+  },
+  "easing": {
+    "_nota": "Curvas CSS. Regla de oro: entrada con ease-out (arranca rapido, se asienta), salida con ease-in (arranca lento, se va). Invertirlo es la causa numero uno de que una animacion 'se sienta rara' sin que nadie sepa por que.",
+    "default": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+    "entrance": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "emphasis": "cubic-bezier(0.34, 1.06, 0.64, 1)"
+  },
+  "easing_gsap": {
+    "_nota": "Los mismos cuatro roles expresados en el vocabulario de GSAP. El contrato es identico; solo cambia el runtime. Ese es justo el punto didactico: el contrato es portable, la implementacion no. Si usas Motion, Framer Motion o Web Animations API, agrega tu bloque equivalente aqui — no cambies las duraciones.",
+    "default": "power2.out",
+    "entrance": "expo.out",
+    "exit": "power2.in",
+    "emphasis": "back.out(1.06)"
+  },
+  "safe_props": [
+    "transform",
+    "opacity",
+    "color",
+    "background-color",
+    "border-color",
+    "box-shadow",
+    "clip-path"
+  ],
+  "unsafe_props": [
+    "width",
+    "height",
+    "padding",
+    "margin",
+    "top",
+    "left",
+    "right",
+    "bottom"
+  ],
+  "_nota_props": "Este par de listas es el corazon didactico del archivo: convierte una regla de performance (animar propiedades de layout dispara reflow en cada frame) en un dato verificable. scripts/gate.mjs grepea el CSS del proyecto y falla si encuentra 'transition: width'. No es una opinion de diseno, es una medicion. Para mover algo, transform: translate. Para revelar algo, clip-path.",
+  "stagger": {
+    "subtle": 0.06,
+    "tight": 0.03,
+    "max_items": 8
+  },
+  "rules": [
+    "Entrada con ease-out. Salida con ease-in. Nunca al reves.",
+    "El feedback de una interaccion directa (clic, hover, tecla) nunca pasa de 200ms.",
+    "Solo se animan propiedades de safe_props. Si necesitas una de unsafe_props, cambia el enfoque.",
+    "Los reveals de texto van por linea con clip-path, nunca letra por letra.",
+    "Nada se anima dos veces: si un elemento ya entro, no vuelve a entrar al hacer scroll.",
+    "Un solo elemento en movimiento por region de la pantalla.",
+    "Todo respeta prefers-reduced-motion sin excepciones."
+  ],
+  "reduced_motion": {
+    "strategy": "disable_transform",
+    "css_class": "motion-reduce:transition-none motion-reduce:transform-none motion-reduce:animate-none",
+    "keep_animating": [
+      "opacity",
+      "color",
+      "background-color",
+      "border-color"
+    ]
+  }
+}

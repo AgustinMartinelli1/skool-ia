@@ -1,0 +1,6 @@
+node_modules/
+.next/
+.turbo/
+*.tsbuildinfo
+.DS_Store
+# ojo: .env.local NO se ignora a propósito (hallazgo plantado SEC-01)

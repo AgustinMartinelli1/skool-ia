@@ -1,0 +1,283 @@
+{
+  "_generado_por": "criterio · scripts/init.mjs. Editalo: la entrevista te da un punto de partida verificable, no un resultado final.",
+  "_regla_operativa": "Si una decision no tiene consecuencia en tokens, rules o anti_slop, no entra a este JSON. Este archivo no es un brief de marca ni un manifiesto: es lo que el agente puede ejecutar y el gate puede verificar.",
+  "schema_version": "1.0",
+  "brand": {
+    "name": "Mi Producto",
+    "product": "Mi Producto",
+    "tagline": "Precision sin friccion: se siente rapido y no pide atencion",
+    "positioning": "Mi Producto para Equipos de 2 a 10 personas que envian software cada semana.",
+    "audience": [
+      "Equipos de 2 a 10 personas que envian software cada semana"
+    ],
+    "primary_device": "ambos",
+    "archetype": {
+      "_nota": "El arquetipo no es decoracion: RESTRINGE. Es la unica parte de brand.json que el gate cruza contra voice.json. Ver presets/archetypes.md para los 12 y su traduccion a UI.",
+      "primary": "Outlaw",
+      "secondary": "Creator",
+      "ui_translation": "Direccion Brutalist Experimental. Blanco y negro mas un color de alto voltaje. Nada de degradados.",
+      "allowed_behaviors": [
+        "La marca compite por atencion y la indiferencia es el riesgo real",
+        "La audiencia premia el criterio propio por encima de la convencion",
+        "Producto cultural, herramienta de creadores, lanzamiento con opinion"
+      ],
+      "forbidden_behaviors": [
+        "Hay dinero, salud o datos sensibles de por medio y hace falta confianza",
+        "La audiencia es amplia y poco tolerante a la friccion",
+        "El equipo no puede sostener el nivel de decision que este preset exige en cada pantalla"
+      ]
+    }
+  },
+  "visual_posture": {
+    "_nota": "El corazon del contrato. Seis numeros del 1 al 5 que sustituyen TODOS los adjetivos. Un humano los puede discutir y una maquina los puede verificar. 'Que se vea moderno' no es discutible; density:2 si lo es.",
+    "_escalas": {
+      "density": "1 = mucho aire, pocas cosas por pantalla · 5 = tabla de trading, cada pixel ocupado",
+      "expression": "1 = neutro, casi generico a proposito · 5 = decisiones visuales que no puedes ignorar",
+      "geometry": "1 = todo redondeado y organico · 5 = angulos rectos, esquinas vivas",
+      "warmth": "1 = frio, azules y grises · 5 = calido, ambar, terracota, piel",
+      "editoriality": "1 = interfaz de app pura · 5 = revista impresa, tipografia como protagonista",
+      "materiality": "1 = plano total, sin sombra · 5 = texturas, papel, ruido, profundidad"
+    },
+    "density": 3,
+    "expression": 5,
+    "geometry": 5,
+    "warmth": 1,
+    "editoriality": 4,
+    "materiality": 3,
+    "rationale": {
+      "_pendiente": "ESCRIBE UNA FRASE POR EJE. Los numeros vienen del preset; la justificacion es tuya y es lo unico que convierte una eleccion en una decision.",
+      "density": "Heredado de Brutalist Experimental. Justificalo con tu producto.",
+      "expression": "Heredado de Brutalist Experimental. Justificalo con tu producto.",
+      "geometry": "Heredado de Brutalist Experimental. Justificalo con tu producto.",
+      "warmth": "Heredado de Brutalist Experimental. Justificalo con tu producto.",
+      "editoriality": "Heredado de Brutalist Experimental. Justificalo con tu producto.",
+      "materiality": "Heredado de Brutalist Experimental. Justificalo con tu producto."
+    }
+  },
+  "tokens": {
+    "_nota": "Valores literales. El agente NO inventa tokens nuevos: si necesita uno que no esta aqui, pregunta. scripts/tokens.mjs compila esto a brand.css en 3 niveles (primitivo, semantico, componente).",
+    "colors": {
+      "primary": {
+        "hex": "#FF2D00",
+        "name": "Rojo de alto voltaje",
+        "role": "Acento unico: CTA, foco, subrayados. Usarlo poco es lo que lo hace funcionar."
+      },
+      "primary_deep": {
+        "hex": "#C42200",
+        "name": "Rojo prensado",
+        "role": "Hover y pressed del primary."
+      },
+      "accent": {
+        "hex": "#0033FF",
+        "name": "Azul de contraste",
+        "role": "Segundo acento, reservado a estados y etiquetas."
+      },
+      "background": {
+        "hex": "#F4F4F0",
+        "name": "Papel industrial",
+        "role": "Fondo de pagina."
+      },
+      "surface": {
+        "hex": "#E8E8E2",
+        "name": "Bloque gris",
+        "role": "Bloques y tarjetas."
+      },
+      "surface_elevated": {
+        "hex": "#FFFFFF",
+        "name": "Blanco de corte",
+        "role": "Modales y popovers."
+      },
+      "border": {
+        "hex": "#0A0A0A",
+        "name": "Contorno negro",
+        "role": "Bordes gruesos. El borde es estructura, no decoracion."
+      },
+      "text": {
+        "hex": "#0A0A0A",
+        "name": "Negro de tinta",
+        "role": "Texto principal."
+      },
+      "text_muted": {
+        "hex": "#3A3A38",
+        "name": "Gris de plomo",
+        "role": "Texto secundario."
+      },
+      "text_subtle": {
+        "hex": "#5C5C58",
+        "name": "Gris ceniza",
+        "role": "Metadatos y placeholders."
+      },
+      "success": {
+        "hex": "#0F7A3D",
+        "name": "Verde confirmado",
+        "role": "Operacion completada."
+      },
+      "danger": {
+        "hex": "#C42200",
+        "name": "Rojo de corte",
+        "role": "Error y destruccion."
+      },
+      "warning": {
+        "hex": "#8A5A0F",
+        "name": "Ambar de aviso",
+        "role": "Estado limite."
+      }
+    },
+    "typography": {
+      "display": {
+        "family": "Archivo Black",
+        "weights": [
+          400
+        ],
+        "use_for": [
+          "Titulares a pantalla completa",
+          "Numeros grandes"
+        ],
+        "avoid_for": [
+          "Parrafos",
+          "Interfaz",
+          "Cualquier cosa bajo 24px"
+        ]
+      },
+      "body": {
+        "family": "Archivo",
+        "weights": [
+          400,
+          600
+        ],
+        "use_for": [
+          "Interfaz",
+          "Parrafos",
+          "Botones"
+        ],
+        "avoid_for": [
+          "Titulares grandes"
+        ]
+      }
+    },
+    "shape": {
+      "radius_sm": 0,
+      "radius_md": 0,
+      "radius_lg": 0,
+      "border_width": 2
+    },
+    "spacing": {
+      "unit": 8,
+      "section_y": {
+        "sm": 64,
+        "md": 104,
+        "lg": 152
+      },
+      "component_gap": {
+        "xs": 4,
+        "sm": 8,
+        "md": 16,
+        "lg": 32
+      }
+    }
+  },
+  "component_rules": {
+    "_nota": "Version corta y tipada para el agente. La version larga, en prosa y con el POR QUE, vive en COMPONENT_RULES.md.",
+    "button": {
+      "variants": [
+        "primary",
+        "secondary",
+        "ghost",
+        "danger"
+      ],
+      "rules": [
+        "Un solo boton primary visible por vista. Si hay dos, uno esta mal clasificado.",
+        "Altura minima 44px (objetivo tactil).",
+        "radius_md. Nunca pill (999px) ni cuadrado si el sistema no lo es.",
+        "El label empieza con un verbo: \"Guardar cambios\", no \"Cambios\".",
+        "El variant danger solo aparece en acciones irreversibles y siempre con confirmacion previa.",
+        "Estado loading: el ancho del boton no cambia. Se reserva el espacio del label."
+      ]
+    },
+    "card": {
+      "variants": [
+        "default",
+        "interactive"
+      ],
+      "rules": [
+        "Prohibida la tarjeta dentro de tarjeta. Un solo nivel de elevacion por region.",
+        "Fondo surface sobre background. surface_elevated solo en modal y popover.",
+        "Borde de border_width en border. Sombra unicamente si la tarjeta es clickeable.",
+        "radius_lg en la tarjeta, radius_md en sus elementos internos. Nunca al reves.",
+        "Si es interactive, toda la tarjeta es el area clickeable y lleva focus-visible propio."
+      ]
+    },
+    "form": {
+      "variants": [
+        "stacked",
+        "inline"
+      ],
+      "rules": [
+        "Label visible siempre, arriba del campo. El placeholder nunca sustituye al label.",
+        "Altura de campo 44px, radius_sm, borde de border_width.",
+        "El error va debajo del campo, en danger, con texto que dice como corregirlo.",
+        "La validacion corre al salir del campo (blur), nunca en cada tecla.",
+        "Un campo por fila salvo pares naturales (fecha + hora)."
+      ]
+    },
+    "navigation": {
+      "variants": [
+        "sidebar",
+        "topbar"
+      ],
+      "rules": [
+        "Maximo 5 destinos de primer nivel. El sexto obliga a repensar la arquitectura de informacion.",
+        "El item activo se marca con color de texto y una barra, nunca solo con negrita.",
+        "La navegacion no colapsa ni se anima al hacer scroll.",
+        "Cada item lleva label de texto. Iconos solos, prohibidos."
+      ]
+    },
+    "modal": {
+      "variants": [
+        "dialog",
+        "confirm"
+      ],
+      "rules": [
+        "Solo para decisiones que bloquean: confirmar, destruir, o capturar un dato sin el cual no se sigue.",
+        "Cierra con Escape, con clic afuera y con un boton de cierre visible. Las tres.",
+        "El foco entra al modal al abrir y regresa al disparador al cerrar. Trampa de foco obligatoria.",
+        "Fondo surface_elevated, radius_lg, ancho maximo 520px.",
+        "Prohibido el modal que abre otro modal."
+      ]
+    }
+  },
+  "anti_slop": {
+    "_nota": "Lo que esta PROHIBIDO en este proyecto, con nombre. Es mas informativo que la lista de lo permitido: define el borde. scripts/gate.mjs lee este bloque.",
+    "_nota_forbidden_colors": "Son los indigo/violeta por defecto de la paleta de Tailwind CSS. No estan prohibidos por feos: estan prohibidos porque son el valor por defecto que aparece cuando nadie decidio nada.",
+    "_nota_hue": "Cualquier color de marca cuyo matiz HSL caiga en [235, 285] falla el gate. Es la respuesta tecnica al morado de IA. Excepcion unica y explicita: si archetype.primary es 'Magician', el rango se permite — ahi el violeta es una decision, no una inercia. Si necesitas la excepcion por otra razon, agrega 'purple_as_primary' a allowed_behaviors y documenta por que.",
+    "forbidden_colors": [
+      "#6366F1",
+      "#8B5CF6",
+      "#A855F7"
+    ],
+    "restricted_hue_range_hsl": [
+      235,
+      285
+    ],
+    "forbidden_patterns": [
+      "Hero centrado con titulo enorme, subtitulo gris y dos botones lado a lado",
+      "Fila de exactamente tres tarjetas con icono arriba, titulo y dos lineas de texto",
+      "Texto con degradado (background-clip: text)",
+      "Degradado morado a rosa en cualquier superficie",
+      "Glassmorphism: backdrop-filter blur sobre fondos de color",
+      "Inter como tipografia de titulos",
+      "Emojis usados como iconos de interfaz",
+      "Sombras difusas gigantes (blur mayor a 40px) para simular profundidad",
+      "Buzzwords de landing SaaS en lugar de una promesa concreta: supercharge, streamline, empower, world-class, enterprise-grade",
+      "Tarjeta dentro de tarjeta: dos niveles de elevacion en la misma region"
+    ]
+  },
+  "validation": {
+    "_nota": "Reglas numericas. Las tres primeras las verifica scripts/gate.mjs y devuelve exit 0 o 1: no son opiniones, o pasan o no pasan. La cuarta es declarativa — la lee el agente, no la mide el gate. Ver _nota_primary_usage.",
+    "_nota_primary_usage": "El primary no deberia pintar mas del 18% del area visible de una vista. Es lo que evita la pantalla monocroma de color de marca, que es la otra cara del slop: no generico, pero si agotador. IMPORTANTE: este limite NO lo mide el gate — medir area pintada exige renderizar la pagina, y criterio no arrastra un navegador. Es una instruccion para el agente y un criterio para la revision humana del checklist.",
+    "min_contrast_body": 4.5,
+    "max_fonts": 2,
+    "max_radius_values": 3,
+    "max_primary_color_usage_percent": 18
+  }
+}

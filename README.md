@@ -7,6 +7,7 @@ Todo lo del curso en un solo lugar, sincronizado entre mis computadoras vía Git
 | `materiales/` | Archivos que da el curso (PDFs, prompts, plantillas), por módulo |
 | `notas/` | Resúmenes y apuntes de cada clase |
 | `proyectos/` | Proyectos y servicios de IA que voy armando |
+| `kits/` | Kits del curso copiados completos (criterio, segundo cerebro, n8n, etc.) |
 | `herramientas/` | Scripts útiles (ej: [descargar videos](herramientas/descargar-videos/README.md)) |
 | `.claude/skills/` | Skills y agentes que usa Claude en este repo |
 | `videos/` | Videos descargados — **solo local**, no se sube |

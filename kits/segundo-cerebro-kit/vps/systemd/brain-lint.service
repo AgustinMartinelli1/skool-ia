@@ -1,0 +1,9 @@
+[Unit]
+Description=Lint semanal del wiki
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/brain/vault
+Environment=BRAIN_DIR=/opt/brain/vault
+ExecStart=/bin/bash -c '/opt/brain/bin/wiki-lint.sh > /opt/brain/logs/lint-$(date +%%F).txt 2>&1'
+TimeoutStartSec=900

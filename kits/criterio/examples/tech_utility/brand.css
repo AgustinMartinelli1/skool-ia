@@ -1,0 +1,166 @@
+/* =========================================================================
+   brand.css — generado por criterio (scripts/tokens.mjs)
+   Proyecto: Mi Producto
+   Generado: 2026-07-21
+
+   NO edites este archivo a mano: se regenera. Las decisiones viven en
+   brand.json y motion.json. Aqui solo se compilan.
+
+   Tres niveles, y el orden importa:
+
+     1. primitivos  el valor crudo. No significa nada todavia.
+     2. semanticos  el proposito. AQUI y solo aqui se rebrandea o se hace theming.
+     3. componente  la pared especifica. Lo que consume tu CSS.
+
+   Regla practica: tus componentes solo usan variables del nivel 3. Si un
+   componente referencia un primitivo, acabas de romper la posibilidad de
+   cambiar la marca sin tocar 40 archivos.
+   ========================================================================= */
+
+:root {
+  /* -----------------------------------------------------------------------
+     NIVEL 1 — PRIMITIVOS
+     El valor literal. Nombrados por lo que SON (amber-400), nunca por para
+     que sirven. Si algun dia el primario deja de ser ambar, este bloque no
+     cambia: cambia el nivel 2.
+     ----------------------------------------------------------------------- */
+
+  --emerald-700: #109E5B;                      /* Verde de senal */
+  --emerald-800: #0B7343;                      /* Verde prensado */
+  --blue-600: #1F5EDA;                         /* Azul de enlace */
+  --indigo-50: #FAFAFB;                        /* Gris papel */
+  --blue-100: #F1F2F4;                         /* Gris panel */
+  --neutral-50: #FFFFFF;                       /* Blanco elevado */
+  --blue-200: #DEE0E5;                         /* Gris contorno */
+  --blue-950: #14161A;                         /* Tinta grafito */
+  --blue-700: #4C525C;                         /* Grafito claro */
+  --blue-500: #646B76;                         /* Grafito tenue */
+  --green-800: #15803D;                        /* Verde de exito */
+  --red-600: #B42318;                          /* Rojo de error */
+  --orange-700: #B45309;                       /* Ambar de aviso */
+  --blue-950-a60: rgba(20, 22, 26, 0.6);       /* overlay derivado del texto */
+  --font-stack-ibm-plex-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stack-ibm-plex-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --size-2: 2px;
+  --size-4: 4px;
+  --size-6: 6px;
+  --size-1: 1px;
+  --size-8: 8px;                               /* unidad base */
+  --size-12: 12px;
+  --size-16: 16px;
+  --size-40: 40px;
+  --size-64: 64px;
+  --size-96: 96px;
+  --time-60: 60ms;
+  --time-120: 120ms;
+  --time-200: 200ms;
+  --time-300: 300ms;
+  --bezier-default: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --bezier-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --bezier-exit: cubic-bezier(0.4, 0, 1, 1);
+  --bezier-emphasis: cubic-bezier(0.34, 1.06, 0.64, 1);
+  --time-30: 30ms;
+
+  /* -----------------------------------------------------------------------
+     NIVEL 2 — SEMANTICOS
+     El proposito. Este es el unico bloque que tocas para rebrandear, para
+     hacer un tema oscuro o para probar una direccion visual distinta.
+     ----------------------------------------------------------------------- */
+
+  --color-primary: var(--emerald-700);
+  --color-primary-deep: var(--emerald-800);
+  --color-accent: var(--blue-600);
+  --color-background: var(--indigo-50);
+  --color-surface: var(--blue-100);
+  --color-surface-elevated: var(--neutral-50);
+  --color-border: var(--blue-200);
+  --color-text: var(--blue-950);
+  --color-text-muted: var(--blue-700);
+  --color-text-subtle: var(--blue-500);
+  --color-success: var(--green-800);
+  --color-danger: var(--red-600);
+  --color-warning: var(--orange-700);
+  --color-scrim: var(--blue-950-a60);
+  --font-display: var(--font-stack-ibm-plex-sans);
+  --weight-display: 500;
+  --weight-display-strong: 600;
+  --font-body: var(--font-stack-ibm-plex-sans);
+  --weight-body: 400;
+  --weight-body-strong: 500;
+  --font-mono: var(--font-stack-ibm-plex-mono);
+  --weight-mono: 400;
+  --weight-mono-strong: 500;
+  --radius-sm: var(--size-2);
+  --radius-md: var(--size-4);
+  --radius-lg: var(--size-6);
+  --border-width: var(--size-1);
+  --space-unit: var(--size-8);
+  --gap-xs: var(--size-4);
+  --gap-sm: var(--size-8);
+  --gap-md: var(--size-12);
+  --gap-lg: var(--size-16);
+  --section-y-sm: var(--size-40);
+  --section-y-md: var(--size-64);
+  --section-y-lg: var(--size-96);
+  --duration-instant: var(--time-60);
+  --duration-fast: var(--time-120);
+  --duration-base: var(--time-200);
+  --duration-slow: var(--time-300);
+  --ease-default: var(--bezier-default);
+  --ease-entrance: var(--bezier-entrance);
+  --ease-exit: var(--bezier-exit);
+  --ease-emphasis: var(--bezier-emphasis);
+  --stagger-subtle: var(--time-60);
+  --stagger-tight: var(--time-30);
+
+  /* -----------------------------------------------------------------------
+     NIVEL 3 — COMPONENTE
+     La pared especifica. Lo que tus botones, cards e inputs consumen de
+     verdad. Un componente que lee de aqui nunca necesita saber que color es.
+     ----------------------------------------------------------------------- */
+
+  --button-bg-primary: var(--color-primary);
+  --button-fg-primary: var(--color-background);
+  --button-bg-primary-hover: var(--color-primary-deep);
+  --button-bg-ghost: transparent;
+  --button-fg-ghost: var(--color-text);
+  --button-radius: var(--radius-md);
+  --button-font: var(--font-body);
+  --button-transition: var(--duration-fast) var(--ease-default);
+
+  --card-bg: var(--color-surface);
+  --card-fg: var(--color-text);
+  --card-border: var(--border-width) solid var(--color-border);
+  --card-radius: var(--radius-lg);
+  --card-gap: var(--gap-md, 16px);
+
+  --input-bg: var(--color-surface);
+  --input-fg: var(--color-text);
+  --input-placeholder: var(--color-text-subtle);
+  --input-border: var(--border-width) solid var(--color-border);
+  --input-border-focus: var(--border-width) solid var(--color-primary);
+  --input-radius: var(--radius-sm);
+
+  --nav-bg: var(--color-background);
+  --nav-fg: var(--color-text);
+  --nav-fg-muted: var(--color-text-muted);
+  --nav-border: var(--border-width) solid var(--color-border);
+
+  --modal-bg: var(--color-surface-elevated);
+  --modal-fg: var(--color-text);
+  --modal-radius: var(--radius-lg);
+  --modal-overlay: var(--color-scrim);
+  --modal-heading-font: var(--font-display);
+}
+
+/* Respeta la preferencia del sistema. No es opcional. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
