@@ -29,5 +29,8 @@ Comunidad: **Imperio Agéntico** (skool.com/imperio).
   Faltan los zips de skills que nombran las guías (whatsapp-saas-meta-skills-v1.2, meta-business-verification).
 - Mi primer cliente (prospección en Maps, landing de muestra, script y cierre) → `materiales/mi-primer-cliente/`,
   skills `landing-negocio`, `script-venta` y `cerrar-venta` instalados; resumen en `notas/mi-primer-cliente.md`.
+- Anuncios con IA (Claude + Meta Ads, "Marketing Machine") → `materiales/anuncios-con-ia/` (transcripción completa,
+  guías de las Fábricas de Videos y Gráficos), skill `todo-es-un-anuncio`; resumen en `notas/anuncios-con-ia.md`.
+  Kits aparte: github.com/benjacord/mm-kit-videos y mm-kit-graficos.
 
 Las compus del usuario son Windows con Windows PowerShell 5.1: no usar `&&` ni `VAR=valor comando` en los comandos que le paso.
