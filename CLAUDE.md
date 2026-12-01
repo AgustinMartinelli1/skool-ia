@@ -38,6 +38,8 @@ Comunidad: **Imperio Agéntico** (skool.com/imperio).
   kits chicos en `kits/`, apps grandes se clonan con `herramientas/clonar-apps-carlos.ps1`. Objetivo: armar un SaaS a futuro.
 - Masterclasses de los miércoles (n8n kit, agente Cloudflare 5 USD, cobro WhatsApp oct-2026) → `materiales/masterclasses/`,
   resumen en `notas/masterclasses.md`. Falta el skill "WhatsApp Doctor" y la calculadora de costos.
+- Análisis (dic-2026): Shorts con HTML + Claude para monetizar → `notas/youtube-shorts-html-analisis.md`
+  (notas de investigación en `research_notes/`). Conclusión: 1.000 USD mes 1 por AdSense no es realista; vender Shorts a negocios sí.
 - Crear agentes en Cloudflare + OpenRouter ("La Forja") → skill `crear-agente-imperio` instalado; info en
   `materiales/crear-agente-imperio/`. El skill pide tuteo, pero con Agustín seguir en rioplatense.
 
