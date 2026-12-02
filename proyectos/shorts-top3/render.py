@@ -9,6 +9,11 @@ import argparse, json, subprocess, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+try:  # Windows: la consola por defecto es cp1252 y no puede imprimir → ni emojis
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
 AQUI = Path(__file__).resolve().parent
 CHROMIUM_NUBE = "/opt/pw-browsers/chromium"  # solo en la nube de Claude; en tu PC usa el de Playwright
 

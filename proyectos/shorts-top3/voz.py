@@ -3,11 +3,16 @@
 Uso: python voz.py salida/<fecha> [--voz es-AR-TomasNeural]
 Salida: voz.wav, tiempos.json (segmentos + palabras + envolvente para la boca del reportero)
 """
-import argparse, asyncio, json, os, subprocess
+import argparse, asyncio, json, os, subprocess, sys
 from pathlib import Path
 
 import edge_tts
 import numpy as np
+
+try:  # Windows: la consola por defecto es cp1252 y no puede imprimir → ni emojis
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 FPS = 30
 PAUSA = 0.35  # segundos de silencio entre bloques

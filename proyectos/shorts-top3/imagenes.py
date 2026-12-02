@@ -6,6 +6,11 @@ Uso: python imagenes.py salida/<fecha>
 import json, sys, urllib.parse, urllib.request
 from pathlib import Path
 
+try:  # Windows: la consola por defecto es cp1252 y no puede imprimir ✓ → ni emojis
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "shorts-top3/1.0 (personal news shorts; educational)"}
 LICENCIAS_OK = ("cc0", "public domain", "pd", "cc by", "cc-by")
