@@ -40,6 +40,8 @@ Comunidad: **Imperio Agéntico** (skool.com/imperio).
   resumen en `notas/masterclasses.md`. Falta el skill "WhatsApp Doctor" y la calculadora de costos.
 - Análisis (dic-2026): Shorts con HTML + Claude para monetizar → `notas/youtube-shorts-html-analisis.md`
   (notas de investigación en `research_notes/`). Conclusión: 1.000 USD mes 1 por AdSense no es realista; vender Shorts a negocios sí.
+- Proyecto `proyectos/shorts-top3/`: Shorts "Top 3 del día" en HTML (reportero animado Tomi, voz es-AR Edge TTS,
+  render Playwright+ffmpeg, subida por YouTube Data API). La rutina diaria sigue `RUTINA.md`. Falta: client_secret.json en la PC.
 - Crear agentes en Cloudflare + OpenRouter ("La Forja") → skill `crear-agente-imperio` instalado; info en
   `materiales/crear-agente-imperio/`. El skill pide tuteo, pero con Agustín seguir en rioplatense.
 

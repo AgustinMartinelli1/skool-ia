@@ -1,0 +1,130 @@
+{
+ "fecha": "2026-12-02",
+ "titulo_video": "Murió Warren Buffett, nuevo gobierno en Israel y la última de la F1 | Top 3 del día",
+ "descripcion": "Las 3 noticias más importantes de las últimas 24 horas.\n\nFuentes: Clarín, DW, Carburando, La Nación, Jolpica F1.\n#noticias #top3 #shorts",
+ "intro": {
+  "texto": "Las tres noticias más importantes del mundo en las últimas veinticuatro horas.",
+  "titular": "TOP 3 DEL DÍA"
+ },
+ "notas": [
+  {
+   "numero": 3,
+   "categoria": "FÓRMULA 1",
+   "color": "#e10600",
+   "titular": "Última carrera del año en Abu Dabi",
+   "texto": "Número tres: Fórmula uno. Se viene la última carrera del año en Abu Dabi. Kimi Antonelli llega como líder con cuatrocientos veintisiete puntos, ciento once más que Verstappen. Y Franco Colapinto cierra su primera temporada completa.",
+   "imagenes": [
+    "Yas Marina Circuit",
+    "Andrea Kimi Antonelli",
+    "Franco Colapinto"
+   ],
+   "fuentes": [
+    "Carburando",
+    "Rosario3",
+    "Jolpica F1"
+   ],
+   "fotos": [],
+   "tarjetas": [
+    {
+     "tipo": "tabla",
+     "titulo": "Campeonato de pilotos",
+     "filas": [
+      [
+       "1",
+       "Antonelli",
+       "Mercedes",
+       "427"
+      ],
+      [
+       "2",
+       "Verstappen",
+       "Red Bull",
+       "316"
+      ],
+      [
+       "3",
+       "Russell",
+       "Mercedes",
+       "282"
+      ]
+     ]
+    },
+    {
+     "tipo": "cifra",
+     "valor": "+111",
+     "etiqueta": "puntos de ventaja"
+    },
+    {
+     "tipo": "dato",
+     "texto": "Colapinto cierra su 1.ª temporada completa"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "categoria": "GEOPOLÍTICA",
+   "color": "#1f6feb",
+   "titular": "Israel: pacto para un nuevo gobierno",
+   "texto": "Número dos: Israel. Gadi Eisenkot y Naftali Bennett anunciaron un pacto de coalición para formar un nuevo gobierno.",
+   "imagenes": [
+    "Naftali Bennett",
+    "Gadi Eisenkot",
+    "Knesset building"
+   ],
+   "fuentes": [
+    "DW"
+   ],
+   "fotos": [],
+   "tarjetas": [
+    {
+     "tipo": "bandera",
+     "pais": "israel"
+    },
+    {
+     "tipo": "dato",
+     "texto": "Gadi Eisenkot + Naftali Bennett"
+    },
+    {
+     "tipo": "cifra",
+     "valor": "PACTO",
+     "etiqueta": "de coalición para gobernar"
+    }
+   ]
+  },
+  {
+   "numero": 1,
+   "categoria": "ECONOMÍA",
+   "color": "#d4a017",
+   "titular": "Murió Warren Buffett a los 96 años",
+   "texto": "Y número uno: murió Warren Buffett, el inversor más famoso del mundo, a los noventa y seis años. Convirtió a Berkshire Hathaway en uno de los gigantes de Wall Street.",
+   "imagenes": [
+    "Warren Buffett",
+    "Berkshire Hathaway headquarters",
+    "Omaha Nebraska skyline"
+   ],
+   "fuentes": [
+    "Clarín"
+   ],
+   "fotos": [],
+   "tarjetas": [
+    {
+     "tipo": "cifra",
+     "valor": "96",
+     "etiqueta": "años"
+    },
+    {
+     "tipo": "dato",
+     "texto": "El inversor más famoso del mundo"
+    },
+    {
+     "tipo": "dato",
+     "texto": "Berkshire Hathaway, gigante de Wall Street"
+    }
+   ]
+  }
+ ],
+ "cierre": {
+  "texto": "Seguime y todos los días te traigo el top tres del mundo.",
+  "titular": "SEGUIME PARA EL TOP 3 DE MAÑANA"
+ }
+}
