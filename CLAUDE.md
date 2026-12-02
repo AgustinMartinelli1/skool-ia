@@ -46,3 +46,5 @@ Comunidad: **Imperio Agéntico** (skool.com/imperio).
   `materiales/crear-agente-imperio/`. El skill pide tuteo, pero con Agustín seguir en rioplatense.
 
 Las compus del usuario son Windows con Windows PowerShell 5.1: no usar `&&` ni `VAR=valor comando` en los comandos que le paso.
+Ruta del repo en su PC: `C:\Users\marti\Desktop\saas skool git\skool-ia` (tiene espacios: siempre entre comillas).
+El Escritorio real puede estar en OneDrive (`C:\Users\marti\OneDrive\Escritorio`): no usar `GetFolderPath('Desktop')`.
