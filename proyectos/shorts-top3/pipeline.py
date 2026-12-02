@@ -27,11 +27,12 @@ def main():
     ap.add_argument("--subir", action="store_true")
     ap.add_argument("--privado", action="store_true")
     ap.add_argument("--musica")
+    ap.add_argument("--motor", default="edge", choices=["edge", "elevenlabs"], help="motor de voz")
     a = ap.parse_args()
     paso("Revisar guion", "validar.py", a.carpeta)
     paso_opcional("Segundo revisor (Gemini)", "revisar.py", a.carpeta)
     paso("Imágenes", "imagenes.py", a.carpeta)
-    paso("Voz", "voz.py", a.carpeta)
+    paso("Voz", "voz.py", a.carpeta, *(["--motor", a.motor] if a.motor != "edge" else []))
     paso("Video", "render.py", a.carpeta, *(["--musica", a.musica] if a.musica else []))
     if a.subir:
         paso("Subir a YouTube", "subir.py", a.carpeta, *(["--privado"] if a.privado else []))

@@ -2,3 +2,5 @@ salida/
 client_secret.json
 token.json
 gemini_key.txt
+elevenlabs_key.txt
+modelos/

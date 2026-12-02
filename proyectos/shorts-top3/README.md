@@ -14,7 +14,7 @@ Todos los días junta noticias, elige las 3 más importantes del mundo, arma un 
 | 2b | `validar.py` | Revisa el guion: largo, fuentes reales, números en palabras. Si falla, no se publica | Gratis |
 | 2c | `revisar.py` | Segunda opinión de Gemini: ¿datos respaldados? ¿nada inventado? ¿gancho honesto? → `revision.txt` | Tu Gemini (opcional) |
 | 3 | `imagenes.py` | Fotos con licencia libre de Wikimedia Commons, con crédito | Gratis |
-| 4 | `voz.py` | Voz `es-AR-TomasNeural` (Edge TTS) + tiempo de cada palabra + boca del reportero | Gratis |
+| 4 | `voz.py` | Voz + tiempo de cada palabra + boca del reportero. Motor Edge (gratis, es-AR) o ElevenLabs (`--motor elevenlabs`, expresiva) | Gratis / ElevenLabs |
 | 5 | `render.py` | La plantilla `plantilla/index.html` cuadro por cuadro → MP4 1080x1920 (~80 s de render) | Gratis |
 | 6 | `subir.py` | Sube a YouTube con la API oficial | Gratis |
 
@@ -96,6 +96,32 @@ El video queda en `salida\AAAA-MM-DD\short.mp4`.
 
 En la app de escritorio de Claude → **Code** → abrí la carpeta `shorts-top3` → **Rutinas / Programadas** → nueva
 rutina diaria (ej. 8:40) con el texto de `RUTINA.md`. La PC tiene que estar prendida a esa hora.
+
+## Voz: Edge (gratis) o ElevenLabs (expresiva)
+
+Por defecto `voz.py` usa **Edge TTS** (gratis, voz argentina `es-AR-TomasNeural`). Para una voz
+mucho más expresiva, podés usar **ElevenLabs** con `--motor elevenlabs` (de pago, ~5 USD/mes el plan
+Starter; con un video por día sobra). Mantiene los subtítulos sincronizados porque usa el endpoint
+"con timestamps".
+
+Configurar (una vez):
+
+1. Creá cuenta en https://elevenlabs.io → **My Account → API Keys** → copiá la key.
+   Para **monetizar** necesitás un plan pago (el gratis no da licencia comercial). El plan **Starter**
+   (~5 USD/mes) alcanza de sobra.
+2. Guardá la key en PowerShell: `setx ELEVENLABS_API_KEY "tu-key"` (cerrá y reabrí la terminal).
+3. Elegí/cloná una voz. Para acento **argentino real**, lo mejor es **clonar** una voz: en ElevenLabs
+   subís 15-20 s de alguien argentino (Voices → Add Voice → Instant Voice Clone). Después:
+   ```
+   python voz.py --motor elevenlabs --listar-voces
+   ```
+   Copiá el `voice_id` de la voz que quieras y fijalo: `setx ELEVENLABS_VOZ_ID "el-id"`.
+4. Para usarla en el pipeline, corré `voz.py` (o el pipeline) con `--motor elevenlabs`. El modelo por
+   defecto es `eleven_multilingual_v2` (cambialo con `--modelo-eleven` o `ELEVENLABS_MODELO`).
+
+```
+python voz.py salida\AAAA-MM-DD --motor elevenlabs
+```
 
 ## Reglas para que YouTube no lo castigue
 

@@ -89,14 +89,23 @@
     text-shadow: 0 5px 0 #000; }
   #subs span.on { background: var(--amarillo); color: var(--tinta); -webkit-text-stroke: 0; text-shadow: none; transform: rotate(-2deg) scale(1.08); }
 
-  /* Reportero */
-  #estudio { left: 40px; top: 1300px; width: 360px; height: 360px; border-radius: 50%; overflow: hidden;
-    background: radial-gradient(circle at 50% 35%, #2b2f45, #14151f 70%); border: 8px solid var(--amarillo); box-shadow: 8px 8px 0 #000; }
+  /* Reportero (protagonista) */
+  #estudio { left: 44px; top: 1250px; width: 480px; height: 480px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #2b2f45, #14151f 70%); border: 10px solid var(--amarillo); box-shadow: 10px 10px 0 #000; }
   #reportero { position: absolute; left: 0; top: 0; }
-  #placa { left: 330px; top: 1492px; background: #fff; color: var(--tinta); padding: 12px 26px 10px 60px; box-shadow: 6px 6px 0 #000; }
-  #placa b { display: block; font-family: ArchivoBlack; font-size: 40px; line-height: 1; }
-  #placa span { font-weight: 800; font-size: 24px; color: #666; letter-spacing: 1px; }
-  #fuente { left: 330px; top: 1600px; font-size: 22px; font-weight: 600; color: #aaa; max-width: 600px; }
+  #placa { left: 470px; top: 1486px; background: #fff; color: var(--tinta); padding: 14px 28px 12px 74px; box-shadow: 6px 6px 0 #000; }
+  #placa b { display: block; font-family: ArchivoBlack; font-size: 46px; line-height: 1; }
+  #placa span { font-weight: 800; font-size: 26px; color: #666; letter-spacing: 1px; }
+  #fuente { left: 540px; top: 1612px; font-size: 24px; font-weight: 600; color: #aaa; max-width: 490px; }
+
+  /* Hook de apertura */
+  #hook { left: 0; top: 0; width: 1080px; height: 1920px; display: none; background: #0d0d11;
+    background-image: radial-gradient(rgba(255,255,255,.07) 1.6px, transparent 1.8px); background-size: 22px 22px; }
+  #hook .hk-tag { position: absolute; left: 60px; top: 560px; font-family: ArchivoBlack; font-size: 52px; letter-spacing: 4px;
+    color: #fff; background: var(--rojo); padding: 14px 28px; box-shadow: 7px 7px 0 #000; }
+  #hook .hk-titular { position: absolute; left: 54px; top: 700px; width: 972px; font-family: Anton; font-size: 150px; line-height: .95;
+    text-transform: uppercase; color: #fff; }
+  #hook .hk-pie { position: absolute; left: 60px; top: 1320px; font-family: ArchivoBlack; font-size: 64px; color: var(--amarillo); letter-spacing: 2px; }
 </style>
 </head>
 <body>
@@ -129,7 +138,7 @@
   <div id="subs" class="abs"></div>
 
   <div id="estudio" class="abs">
-    <svg id="reportero" width="360" height="360" viewBox="0 0 360 360">
+    <svg id="reportero" width="480" height="480" viewBox="0 0 360 360">
       <g id="cuerpo">
         <path d="M40 360 C50 270 110 245 180 245 C250 245 310 270 320 360 Z" fill="#23263a"/>
         <path d="M150 248 L180 300 L210 248 Z" fill="#f4efe4"/>
@@ -170,6 +179,12 @@
   <div id="fuente" class="abs"></div>
 
   <div id="barrido" class="abs"></div>
+
+  <div id="hook" class="abs">
+    <div class="hk-tag">AHORA EN EL MUNDO</div>
+    <div class="hk-titular"></div>
+    <div class="hk-pie">EL TOP 3 ↓</div>
+  </div>
 </div>
 
 <script>
@@ -237,6 +252,8 @@ window.cargar = function (datos) {
   $("#sello").innerHTML = `${f.getDate()} ${MESES[f.getMonth()]}<br>${f.getFullYear()}`;
   $("#cierre-sub").textContent = "para el Top 3 de mañana";
   $("#cierre-lista").innerHTML = G.notas.slice().reverse().map(n => `<div><em>#${n.numero}</em>${n.titular}</div>`).join("");
+  const uno = G.notas.find(n => n.numero === 1) || G.notas[G.notas.length - 1];
+  $("#hook .hk-titular").textContent = uno.titular;
   armarSubtitulos();
   return true;
 };
@@ -260,24 +277,37 @@ window.render = function (t) {
   $("#intro").style.display = seg.id === "intro" ? "block" : "none";
   $("#nota").style.display = esNota ? "block" : "none";
   $("#cierre").style.display = seg.id === "cierre" ? "block" : "none";
+  $("#hook").style.display = "none";
   const color = nota ? nota.color : "#ffd400";
   $("#tinte").style.background = `radial-gradient(circle at 80% 30%, ${color}, transparent 60%)`;
 
   if (seg.id === "intro") {
-    const k = easeOut(lt / 0.5);
+    const hookDur = 1.6;
+    const enHook = lt < hookDur;
+    if (enHook) {
+      $("#hook").style.display = "block";
+      $("#hook .hk-tag").style.transform = `translateX(${(1 - easeOut(lt / 0.3)) * -800}px)`;
+      const kh = backOut((lt - 0.15) / 0.45);
+      $("#hook .hk-titular").style.transform = `translateY(${(1 - kh) * 150}px)`;
+      $("#hook .hk-titular").style.opacity = clamp((lt - 0.1) / 0.2);
+      $("#hook .hk-pie").style.opacity = lt > 0.8 ? ((lt * 2 % 1) < 0.5 ? 1 : 0.25) : 0;
+      $("#hook").style.opacity = 1 - clamp((lt - (hookDur - 0.25)) / 0.25);
+    }
+    const ih = enHook ? -99 : lt - hookDur;
+    const k = easeOut(ih / 0.5);
     $("#intro .grande").style.transform = `translateX(${(1 - k) * -900}px) rotate(${-4 + k * 1}deg)`;
-    $("#intro .sub").style.transform = `translateY(${(1 - easeOut((lt - 0.3) / 0.4)) * 300}px)`;
-    $("#intro .sub").style.opacity = clamp((lt - 0.3) / 0.3);
-    const ks = backOut((lt - 0.7) / 0.35);
-    $("#sello").style.transform = `rotate(12deg) scale(${lt < 0.7 ? 0 : 2.2 - 1.2 * ks})`;
-    $("#sello").style.opacity = clamp((lt - 0.7) / 0.1);
+    $("#intro .sub").style.transform = `translateY(${(1 - easeOut((ih - 0.3) / 0.4)) * 300}px)`;
+    $("#intro .sub").style.opacity = clamp((ih - 0.3) / 0.3);
+    const ks = backOut((ih - 0.7) / 0.35);
+    $("#sello").style.transform = `rotate(12deg) scale(${ih < 0.7 ? 0 : 2.2 - 1.2 * ks})`;
+    $("#sello").style.opacity = clamp((ih - 0.7) / 0.1);
     document.querySelectorAll("#intro .mini").forEach(e => e.remove());
     G.notas.forEach((n, i) => {
       const d = document.createElement("div");
       d.className = "mini"; d.style.background = n.color; d.style.left = (60 + i * 330) + "px";
-      const kk = backOut((lt - 1.2 - i * 0.25) / 0.4);
+      const kk = backOut((ih - 1.2 - i * 0.25) / 0.4);
       d.style.transform = `translateY(${(1 - kk) * 500}px) rotate(${[-5, 3, -2][i]}deg)`;
-      d.style.opacity = clamp((lt - 1.2 - i * 0.25) / 0.15);
+      d.style.opacity = clamp((ih - 1.2 - i * 0.25) / 0.15);
       d.innerHTML = `<span>#${n.numero}</span>${n.categoria}`;
       $("#intro").appendChild(d);
     });
