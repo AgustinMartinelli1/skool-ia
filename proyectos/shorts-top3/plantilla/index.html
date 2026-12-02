@@ -45,19 +45,19 @@
   .tarjeta { position: absolute; transform-origin: 50% 50%; box-shadow: 10px 14px 0 rgba(0,0,0,.55); }
   .tarjeta::before { content: ""; position: absolute; top: -22px; left: 50%; width: 140px; height: 44px; margin-left: -70px;
     background: rgba(255, 240, 170, .82); transform: rotate(-4deg); box-shadow: 0 2px 4px rgba(0,0,0,.3); }
-  .dato { background: var(--papel); color: var(--tinta); font-family: Archivo; font-weight: 800; font-size: 42px; line-height: 1.1;
-    padding: 26px 32px 24px; clip-path: polygon(0 3%, 6% 0, 40% 2%, 72% 0, 100% 3%, 98% 52%, 100% 97%, 64% 100%, 30% 98%, 0 100%, 2% 50%); }
-  .cifra { background: var(--acento); color: var(--tinta); padding: 18px 36px 26px; text-align: center; }
-  .cifra .v { font-family: Anton; font-size: 170px; line-height: 1; }
-  .cifra .e { font-family: ArchivoBlack; font-size: 34px; text-transform: uppercase; }
-  .tabla { background: #fff; color: var(--tinta); padding: 26px 30px 22px; }
-  .tabla h4 { font-family: ArchivoBlack; font-size: 28px; letter-spacing: 1px; text-transform: uppercase; color: var(--acento);
-    -webkit-text-stroke: 0; margin-bottom: 10px; filter: brightness(.85); }
-  .tabla .fila { display: grid; grid-template-columns: 58px 1fr 120px; align-items: center; font-size: 40px; font-weight: 800;
-    padding: 6px 0; border-top: 3px solid #e4e0d6; }
-  .tabla .fila em { font-style: normal; font-family: Anton; font-size: 44px; }
-  .tabla .fila small { display: block; font-size: 24px; font-weight: 600; color: #777; }
-  .tabla .fila .pts { text-align: right; font-family: Anton; font-size: 48px; }
+  .dato { background: var(--papel); color: var(--tinta); font-family: Archivo; font-weight: 800; font-size: 34px; line-height: 1.12;
+    padding: 18px 28px 16px; clip-path: polygon(0 3%, 6% 0, 40% 2%, 72% 0, 100% 3%, 98% 52%, 100% 97%, 64% 100%, 30% 98%, 0 100%, 2% 50%); }
+  .cifra { background: var(--acento); color: var(--tinta); padding: 12px 28px 16px; text-align: center; }
+  .cifra .v { font-family: Anton; font-size: 120px; line-height: 1; }
+  .cifra .e { font-family: ArchivoBlack; font-size: 26px; text-transform: uppercase; }
+  .tabla { background: #fff; color: var(--tinta); padding: 18px 26px 14px; }
+  .tabla h4 { font-family: ArchivoBlack; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; color: var(--acento);
+    -webkit-text-stroke: 0; margin-bottom: 8px; filter: brightness(.85); }
+  .tabla .fila { display: grid; grid-template-columns: 52px 1fr 108px; align-items: center; font-size: 34px; font-weight: 800;
+    padding: 5px 0; border-top: 3px solid #e4e0d6; }
+  .tabla .fila em { font-style: normal; font-family: Anton; font-size: 38px; }
+  .tabla .fila small { display: block; font-size: 21px; font-weight: 600; color: #777; }
+  .tabla .fila .pts { text-align: right; font-family: Anton; font-size: 40px; }
   .foto { background: #fff; padding: 16px 16px 50px; }
   .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .foto .cred { position: absolute; left: 18px; bottom: 12px; font-size: 18px; color: #666; font-weight: 600; }
@@ -83,7 +83,7 @@
   #barrido { left: -300px; top: -200px; width: 1700px; height: 2400px; transform: skewX(-12deg); }
 
   /* Subtítulos */
-  #subs { left: 40px; top: 1168px; width: 1000px; text-align: center; font-family: ArchivoBlack; font-size: 66px; line-height: 1.1;
+  #subs { left: 40px; top: 1172px; width: 1000px; text-align: center; font-family: ArchivoBlack; font-size: 56px; line-height: 1.1;
     text-transform: uppercase; }
   #subs span { display: inline-block; margin: 0 8px; padding: 2px 10px; -webkit-text-stroke: 3px #000; paint-order: stroke fill;
     text-shadow: 0 5px 0 #000; }
@@ -205,7 +205,8 @@ function banderaSVG(pais) {
 }
 
 // Posiciones del collage para 3 tarjetas: [left, top, width, rotación]
-const SLOTS = [[40, 770, 540, -4], [600, 745, 430, 4], [430, 1000, 600, -2]];
+// Columna izquierda (tarjeta alta: tabla) + columna derecha (dos apiladas). Sin pisarse.
+const SLOTS = [[44, 748, 505, -3], [590, 748, 448, 3], [590, 936, 448, -2]];
 
 function tarjetaHTML(t, i) {
   const [x, y, w] = SLOTS[i % 3];
@@ -214,7 +215,7 @@ function tarjetaHTML(t, i) {
       `<div class="fila"><em>${f[0]}</em><div>${f[1]}<small>${f[2]}</small></div><div class="pts">${f[3]}</div></div>`).join("")}</div>`;
   if (t.tipo === "cifra") return `<div class="tarjeta cifra" style="${st}"><div class="v">${t.valor}</div><div class="e">${t.etiqueta}</div></div>`;
   if (t.tipo === "bandera") return `<div class="tarjeta bandera" style="${st};width:auto">${banderaSVG(t.pais)}</div>`;
-  if (t.tipo === "foto") return `<div class="tarjeta foto" style="${st};height:${w * 0.8}px"><img src="${base}/${t.archivo}"><div class="cred">${t.autor} · ${t.licencia}</div></div>`;
+  if (t.tipo === "foto") return `<div class="tarjeta foto" style="${st};height:${w * 0.6}px"><img src="${base}/${t.archivo}"><div class="cred">${t.autor} · ${t.licencia}</div></div>`;
   return `<div class="tarjeta dato" style="${st}">${t.texto}</div>`;
 }
 
@@ -225,7 +226,7 @@ function armarNota(n) {
   $("#categoria").textContent = n.categoria;
   const palabras = n.titular.split(" ");
   $("#titular").innerHTML = palabras.map((p, i) => `<b class="${i === palabras.length - 1 ? "marca" : ""}">${p}</b>`).join("");
-  let tarjetas = (n.fotos || []).map(f => ({ tipo: "foto", ...f })).concat(n.tarjetas || []).slice(0, 3);
+  let tarjetas = (n.tarjetas || []).concat((n.fotos || []).map(f => ({ tipo: "foto", ...f }))).slice(0, 3);
   $("#tarjetas").innerHTML = tarjetas.map(tarjetaHTML).join("");
   $("#fuente").textContent = "Fuente: " + (n.fuentes || []).join(", ");
 }
