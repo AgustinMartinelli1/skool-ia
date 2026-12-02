@@ -13,6 +13,14 @@ def paso(nombre, *args):
     if r.returncode != 0:
         sys.exit(f"Falló el paso '{nombre}'. No se publicó nada.")
 
+
+def paso_opcional(nombre, *args):
+    """Como paso(), pero advisorio: si falla, avisa y sigue (no frena el pipeline)."""
+    print(f"\n=== {nombre}")
+    r = subprocess.run([sys.executable, str(AQUI / args[0]), *args[1:]])
+    if r.returncode != 0:
+        print(f"  (aviso: '{nombre}' terminó con error; el pipeline sigue igual)")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("carpeta")
@@ -21,6 +29,7 @@ def main():
     ap.add_argument("--musica")
     a = ap.parse_args()
     paso("Revisar guion", "validar.py", a.carpeta)
+    paso_opcional("Segundo revisor (Gemini)", "revisar.py", a.carpeta)
     paso("Imágenes", "imagenes.py", a.carpeta)
     paso("Voz", "voz.py", a.carpeta)
     paso("Video", "render.py", a.carpeta, *(["--musica", a.musica] if a.musica else []))

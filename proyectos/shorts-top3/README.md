@@ -12,12 +12,45 @@ Todos los días junta noticias, elige las 3 más importantes del mundo, arma un 
 | 1 | `recolectar.py` | Noticias del día (Google News, BBC Mundo) + campeonato de F1 (Jolpica) | Gratis |
 | 2 | Claude (rutina) | Elige el Top 3 y escribe `guion.json` siguiendo `RUTINA.md` | Incluido en tu plan |
 | 2b | `validar.py` | Revisa el guion: largo, fuentes reales, números en palabras. Si falla, no se publica | Gratis |
+| 2c | `revisar.py` | Segunda opinión de Gemini: ¿datos respaldados? ¿nada inventado? ¿gancho honesto? → `revision.txt` | Tu Gemini (opcional) |
 | 3 | `imagenes.py` | Fotos con licencia libre de Wikimedia Commons, con crédito | Gratis |
 | 4 | `voz.py` | Voz `es-AR-TomasNeural` (Edge TTS) + tiempo de cada palabra + boca del reportero | Gratis |
 | 5 | `render.py` | La plantilla `plantilla/index.html` cuadro por cuadro → MP4 1080x1920 (~80 s de render) | Gratis |
 | 6 | `subir.py` | Sube a YouTube con la API oficial | Gratis |
 
-`pipeline.py` corre los pasos 2b a 6 seguidos.
+`pipeline.py` corre los pasos 2b a 6 seguidos (el 2c es opcional: si no configuraste Gemini, se saltea solo).
+
+## Segundo revisor con Gemini (opcional)
+
+`validar.py` chequea el formato; `revisar.py` le suma el **criterio** de Gemini: lee el guion
+(y las noticias crudas si están) y marca datos dudosos, cosas sin respaldo en las fuentes o ganchos
+deshonestos. Es **advisorio**: escribe `revision.txt` para que lo leas y decidas; no frena el pipeline
+(salvo que lo corras con `--estricto` y Gemini marque "frenar").
+
+**Importante:** la suscripción de la app de Gemini NO sirve acá. Hace falta una **API key** gratuita:
+
+1. Entrá a https://aistudio.google.com → **Get API key** → creá una. (Tiene capa gratis con límites; de sobra para 1 video por día.)
+2. Guardala de una de estas dos formas, acá en `shorts-top3`:
+   - En un archivo `gemini_key.txt` (ya está gitignoreado), con la key sola adentro, **o**
+   - Como variable de entorno. En PowerShell, para dejarla fija:
+     ```
+     setx GEMINI_API_KEY "tu-key-aca"
+     ```
+     (cerrá y abrí la terminal para que tome.)
+3. Instalá la librería (ya está en `requirements.txt`): `python -m pip install -r requirements.txt`
+4. Averiguá qué modelo puede usar tu key y elegí uno Pro:
+   ```
+   python revisar.py --listar-modelos
+   ```
+   Pasalo con `--modelo` o dejándolo fijo con `setx GEMINI_MODELO "nombre-del-modelo"`.
+   Por defecto usa `gemini-3.5-flash` (los `2.5-pro`/`2.5-flash` quedaron cerrados para cuentas
+   nuevas, y los `gemini-4` tienen cuota gratis muy baja). Si un día da 503, reintenta solo.
+
+Probarlo suelto sobre una carpeta ya armada:
+
+```
+python revisar.py salida\AAAA-MM-DD
+```
 
 ## Instalar en tu PC (una vez)
 

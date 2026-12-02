@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gemini-cli": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "gemini-mcp-tool"]
+    }
+  }
+}
