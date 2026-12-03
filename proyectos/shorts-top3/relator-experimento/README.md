@@ -69,11 +69,18 @@ Hay que apuntarlas a los archivos de acá antes de correrlo.
 El swap de sprites da "saltitos". Para que el personaje se mueva **fluido** hay
 tres caminos:
 
-1. **Suavizado en HTML (ya hecho).** `render_relator_suave.py`: funde las bocas
-   (crossfade de 3 frames) en vez de saltarlas, y agrega vida con CSS
-   (respiración por escala, leve balanceo, parpadeo con ease-in-out). Gratis, sin
-   instalar nada, dentro del pipeline. Es la mejora inmediata. **Correlo igual que
-   `render_relator.py`** (ajustando las rutas de arriba del archivo).
+1. **Suavizado + boca anclada en HTML (ya hecho).** `render_relator_anclado.py`:
+   - **Cara 100% fija** y **boca anclada por su centro real** (función
+     `mouth_center`): detecta dónde está la boca en cada celda y la lleva siempre
+     al mismo punto, así no "patina" al costado. Es lo que faltaba.
+   - Funde las bocas (crossfade corto K=2) en vez de saltarlas. Gratis, sin
+     instalar nada, dentro del pipeline.
+   - **Parpadeo DESACTIVADO** a propósito: la celda de ojos cerrados tiene la
+     cabeza en otra posición y al taparlos se **duplicaba el marco de los
+     anteojos**. Un parpadeo glitcheado queda peor que sin parpadeo. Pendiente:
+     hacerlo **procedural** (dibujar el párpado con la piel de la propia base, que
+     sí calza) o dejarlo para SadTalker/Live2D, que lo hacen nativo.
+   - Correlo igual que `render_relator.py` (ajustando las rutas de arriba).
 2. **Animar la imagen con IA (video).** Le das la imagen + el audio y genera un
    video donde la cabeza, cejas y ojos se mueven solos:
    - **SadTalker** (https://github.com/OpenTalker/SadTalker) — **audio-driven**
@@ -92,7 +99,7 @@ tres caminos:
 
 Recomendación: para un salto grande sin monetizar problemas → **SadTalker** (con
 GPU seteada). Para quedarse en HTML con control total → **Live2D**. La mejora de
-hoy (camino 1) ya está aplicada en `render_relator_suave.py`.
+hoy (camino 1) ya está aplicada en `render_relator_anclado.py`.
 
 ## Alternativa que se descartó
 Avatar 3D en el navegador (met4citizen/talkinghead + wass08/wawa-lipsync): más
