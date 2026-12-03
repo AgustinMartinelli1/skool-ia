@@ -65,6 +65,35 @@ Hay que apuntarlas a los archivos de acá antes de correrlo.
 4. Ubicarlo en el video vertical 1080×1920 (idea: recuadro redondeado en la franja
    de abajo, medio cuerpo, con las fotos/tarjetas arriba).
 
+## Movimiento más fluido (investigado dic-2026)
+El swap de sprites da "saltitos". Para que el personaje se mueva **fluido** hay
+tres caminos:
+
+1. **Suavizado en HTML (ya hecho).** `render_relator_suave.py`: funde las bocas
+   (crossfade de 3 frames) en vez de saltarlas, y agrega vida con CSS
+   (respiración por escala, leve balanceo, parpadeo con ease-in-out). Gratis, sin
+   instalar nada, dentro del pipeline. Es la mejora inmediata. **Correlo igual que
+   `render_relator.py`** (ajustando las rutas de arriba del archivo).
+2. **Animar la imagen con IA (video).** Le das la imagen + el audio y genera un
+   video donde la cabeza, cejas y ojos se mueven solos:
+   - **SadTalker** (https://github.com/OpenTalker/SadTalker) — **audio-driven**
+     (ya tenés `voz.wav`), saca cabeza + expresiones + lip-sync. El que mejor
+     encaja. Corre en **GPU** (RTX 4050 6GB está en el mínimo justo; hoy el
+     PyTorch del proyecto es CPU, habría que instalar CUDA). Render lento pero
+     gratis/local.
+   - **LivePortrait** (https://github.com/KwaiVGI/LivePortrait) — mejor calidad de
+     movimiento pero **video-driven** (necesita un video "actor") y usa InsightFace
+     = **no comercial** → no sirve para monetizar. Solo referencia.
+3. **Live2D (títere 2D en el navegador).** Riggear el dibujo en el **Cubism
+   Editor** (cortar en partes y poner deformadores) y animarlo en web con
+   **pixi-live2d-display** (https://github.com/guansss/pixi-live2d-display) + el
+   fork con lip-sync `pixi-live2d-display-lipsyncpatch`. Suave y en HTML, pero el
+   rigging es laburo de artista.
+
+Recomendación: para un salto grande sin monetizar problemas → **SadTalker** (con
+GPU seteada). Para quedarse en HTML con control total → **Live2D**. La mejora de
+hoy (camino 1) ya está aplicada en `render_relator_suave.py`.
+
 ## Alternativa que se descartó
 Avatar 3D en el navegador (met4citizen/talkinghead + wass08/wawa-lipsync): más
 vistoso pero mucho más laburo y el español complica los visemas. Y foto real
