@@ -50,8 +50,9 @@ Una pieza nueva (URL, .html o video) y, si existe, la anterior (la web actual de
    `LISTA PARA MANDAR`, `CON ARREGLOS` o `NO TODAVÍA`. Las 2 o 3 razones con más peso.
 5. **Arreglos priorizados:** máximo 5, del que más mueve la aguja al que menos, cada uno con dónde está y qué cambiar
    (archivo y selector, o segundo del video).
-6. **Imágenes con Higgsfield:** si una imagen es el problema, proponé el prompt y el modelo, y pedí el costo con la
-   herramienta de cotizar. **Nunca generes sin que el usuario apruebe el gasto.**
+6. **Imágenes:** si una imagen es el problema, primero fotos propias del negocio, después stock libre (Pexels/Unsplash/Openverse,
+   con autor y licencia), y recién después Higgsfield: proponé prompt y modelo y cotizá. No generes por fuera del presupuesto aprobado.
+7. **Vara del 10:** además del veredicto, chequeá `proyectos/webs-automaticas/CAMINO-AL-10.md`. Sin las reglas A (verdad) cumplidas, tope 75.
 
 ## Entrega
 Escribí el informe en `<carpeta>/informe.md` y devolvé un resumen de 5 líneas: veredicto, puntajes anterior → nueva,

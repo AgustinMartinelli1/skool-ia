@@ -9,7 +9,7 @@
  "fuente": "fraunces",
  "paleta": {
   "marca": "#0f4c6e",
-  "acento": "#5fd6c6",
+  "acento": "#9bc53d",
   "fondo": "#f1f6f8"
  },
  "variantes": {
@@ -22,32 +22,40 @@
   "Toda la odontología, en un solo lugar.",
   "Tu centro odontológico en Rosario."
  ],
- "bajada": "Once especialidades y 25 profesionales en el mismo lugar, en pleno centro de Rosario. Para toda la familia y con las principales prepagas.",
+ "bajada": "Desde 1991, 25 profesionales de 11 especialidades atienden en el mismo piso de Córdoba 850. Chicos y grandes, con 19 prepagas y obras sociales.",
  "etiquetas": [
   "Desde 1991",
   "Lunes a viernes de 8:30 a 20 h",
   "Córdoba 850, piso 4"
  ],
  "sello": {
-  "grande": "11",
-  "chico": "especialidades en un mismo lugar"
+  "grande": "25",
+  "chico": "profesionales con matrícula, en el mismo centro",
+  "caras": [
+   "img/real/pro-dr-alejandro-montes.jpg",
+   "img/real/pro-dr-alejo-estrada.jpg",
+   "img/real/pro-dr-daro-carrio.jpg",
+   "img/real/pro-dr-diego-ferreyra.jpg",
+   "img/real/pro-dr-felipe-gonzalez.jpg"
+  ],
+  "fuente": "Dirigido por el Dr. Gustavo Gregoret y la Dra. Elisa Tuber"
  },
  "razones": [
   [
-   "Todas las especialidades",
-   "Implantes, ortodoncia, endodoncia, cirugía y más: no tenés que ir de un consultorio a otro."
+   "Los especialistas se consultan entre sí",
+   "Si tu tratamiento necesita ortodoncia, cirugía e implantes, los profesionales arman un único plan juntos: no vas de un consultorio a otro."
   ],
   [
-   "Para toda la familia",
-   "Atendemos a grandes y chicos, con odontopediatría incluida."
+   "Dirigido por ortodoncistas desde 1991",
+   "La Dra. Elisa Tuber y el Dr. Gustavo Gregoret fundaron el centro y lo dirigen hasta hoy."
   ],
   [
-   "Tecnología actual",
-   "Consultorios equipados para diagnosticar y tratar con precisión."
+   "Toda la familia en el mismo lugar",
+   "Cuatro odontopediatras para los chicos y once especialidades para los grandes, con las 19 prepagas de la lista."
   ]
  ],
  "servicios_titulo": "Nuestras especialidades",
- "servicios_sub": "Pedí turno con el especialista que necesitás.",
+ "servicios_sub": "Las 11, con profesionales propios. Tocá una para ver quién la atiende.",
  "servicios": [
   [
    "implante",
@@ -57,7 +65,7 @@
   [
    "brackets",
    "Ortodoncia y ortopedia",
-   "Dientes alineados, también sin brackets"
+   "Brackets metálicos, estéticos, linguales y sin brackets"
   ],
   [
    "diente",
@@ -67,7 +75,7 @@
   [
    "estrella",
    "Estética dental",
-   "Una sonrisa más blanca y pareja"
+   "Blanqueamiento y carillas"
   ],
   [
    "nene",
@@ -75,14 +83,29 @@
    "Atención pensada para los más chicos"
   ],
   [
+   "diente",
+   "Odontología integral",
+   "Controles, limpiezas y arreglos"
+  ],
+  [
    "escudo",
-   "Cirugía bucal y maxilofacial",
-   "Incluye cirugía ortognática y muelas de juicio"
+   "Cirugía bucal",
+   "Extracciones y muelas de juicio"
+  ],
+  [
+   "mandibula",
+   "Cirugía maxilofacial (ortognática)",
+   "Corrección de la posición de los maxilares"
   ],
   [
    "encia",
    "Periodoncia",
    "El cuidado de las encías"
+  ],
+  [
+   "implante",
+   "Prótesis dentales",
+   "Fijas y removibles"
   ],
   [
    "mandibula",
@@ -173,13 +196,7 @@
  "desc": "Centro Odontológico Privado en Rosario: implantes, ortodoncia, endodoncia, estética dental, odontopediatría y cirugía.",
  "web_actual": "https://www.coprivado.com.ar",
  "cta": "Pedí tu turno",
- "firma": "banda",
- "frase": "Implantes, ortodoncia, estética y odontopediatría: toda tu familia se atiende en un mismo lugar.",
- "historia": {
-  "anio": "1991",
-  "texto": "Desde 1991 reunimos todas las especialidades odontológicas en un mismo centro, como en las grandes ciudades del mundo: los especialistas trabajan juntos, y vos ganás comodidad y tiempo.",
-  "firma": "Dirección: Dra. Elisa Tuber y Dr. Gustavo Gregoret"
- },
+ "firma": "ninguna",
  "coberturas": {
   "titulo": "Prepagas con las que trabajamos",
   "items": [
@@ -801,6 +818,25 @@
      }
     ],
     [
+     "directores",
+     {
+      "titulo": "Quienes lo dirigen",
+      "texto": "Fundaron el centro en 1991 y lo dirigen hasta hoy. Los dos son especialistas en ortodoncia y ortopedia.",
+      "items": [
+       [
+        "img/real/dir-1.jpg",
+        "Dr. Gustavo Gregoret",
+        "Director · Ortodoncia y Ortopedia · Mat. 3926/02"
+       ],
+       [
+        "img/real/dir-0.jpg",
+        "Dra. Elisa Tuber",
+        "Directora · Ortodoncia y Ortopedia · Mat. 1938/02"
+       ]
+      ]
+     }
+    ],
+    [
      "galeria",
      {
       "titulo": "Nuestra clínica",
@@ -997,5 +1033,34 @@
   "img/real/cob-216_o-amr.jpg",
   "img/real/cob-58_o-osseg.jpg",
   "img/real/cob-56_o-iapos.jpg"
+ ],
+ "cifras": [
+  [
+   "1991",
+   "año en que abrimos en Rosario"
+  ],
+  [
+   "25",
+   "profesionales con matrícula"
+  ],
+  [
+   "11",
+   "especialidades bajo el mismo techo"
+  ],
+  [
+   "19",
+   "prepagas y obras sociales"
+  ]
+ ],
+ "servicios_link": "especialidades.html",
+ "redes": [
+  [
+   "Instagram",
+   "https://www.instagram.com/coprosario/"
+  ],
+  [
+   "Facebook",
+   "https://www.facebook.com/COPRosario/"
+  ]
  ]
 }

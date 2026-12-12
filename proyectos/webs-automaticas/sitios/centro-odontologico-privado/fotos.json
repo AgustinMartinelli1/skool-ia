@@ -1,18 +1,18 @@
 [
  {
   "rol": "portada",
-  "archivo": "img/portada.jpg",
-  "alt": "Una odontóloga conversa con un paciente sonriente en el sillón",
-  "autor": "Imagen ilustrativa generada con IA",
-  "licencia": "Higgsfield",
+  "archivo": "img/directores.jpg",
+  "alt": "El Dr. Gustavo Gregoret y la Dra. Elisa Tuber, directores del centro",
+  "autor": "Centro Odontológico Privado",
+  "licencia": "propia",
   "fuente": null
  },
  {
   "rol": "contenido",
-  "archivo": "img/contenido.jpg",
-  "alt": "Una odontóloga muestra un modelo de implante a un paciente",
-  "autor": "Imagen ilustrativa generada con IA",
-  "licencia": "Higgsfield",
+  "archivo": "img/consultorio.jpg",
+  "alt": "Consultorios del centro, con sillones amarillos",
+  "autor": "Centro Odontológico Privado",
+  "licencia": "propia",
   "fuente": null
  },
  {

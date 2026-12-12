@@ -51,7 +51,9 @@ def seccion(tipo, d, n):
             nombres = ", ".join(x["equipo"])
             return f'<div class="quienes"><span class="caras">{caras}</span><span><small>Te atiende{"n" if len(x["equipo"]) > 1 else ""}</small>{e(nombres)}</span></div>'
         items = "".join(
-            f'<article class="esp" id="{e(x["id"])}">{G.svg_icono(x["icono"])}<div><h3>{e(x["nombre"])}</h3><p>{e(x["texto"])}</p>{quienes(x)}'
+            f'<article class="esp" id="{e(x["id"])}">{G.svg_icono(x["icono"])}<div><h3>{e(x["nombre"])}</h3><p class="resumen-esp">{e(resumir(x["texto"], 200))}</p>'
+            + (f'<details class="mas-texto"><summary>Leer más sobre {e(x["nombre"].lower())}</summary><p>{e(x["texto"][len(resumir(x["texto"], 200)):].strip())}</p></details>' if len(x["texto"]) > len(resumir(x["texto"], 200)) + 40 else "")
+            + f'{quienes(x)}'
             f'<a class="mas" href="index.html#cita">Pedí turno para {e(x["nombre"].lower())} →</a></div></article>' for x in d["items"])
         indice = "".join(f'<a href="#{e(x["id"])}">{e(x["nombre"])}</a>' for x in d["items"])
         return f'<section class="pesp"><div class="wrap"><nav class="indice" aria-label="Especialidades">{indice}</nav><div class="lista-esp">{items}</div></div></section>'
@@ -68,7 +70,7 @@ def seccion(tipo, d, n):
             return (f'<section class="equipo"><div class="wrap">'
                     + (f'<h2>Dirección</h2><ul class="dirs-f">{"".join(tarjeta(q, True) for q in dirs)}</ul>' if dirs else "")
                     + f'<h2 class="h-eq">{e(d["titulo"])}</h2><div class="filtros" role="group" aria-label="Filtrar por especialidad">{filtros}</div>'
-                    + f'<ul class="pros">{"".join(tarjeta(q) for q in resto)}</ul><p class="sub">Fotos de su sitio actual.</p></div></section>'
+                    + f'<ul class="pros cascada">{"".join(tarjeta(q) for q in resto)}</ul><p class="sub">Fotos de su sitio actual.</p></div></section>'
                     + """<script>document.querySelectorAll('.filtros button').forEach(function(b){b.onclick=function(){var f=b.dataset.f;document.querySelectorAll('.filtros button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.pros .pro').forEach(function(li){li.hidden=f&&li.dataset.esp!==f})}})</script>""")
         dirs = "".join(f'<li><b>{e(x)}</b></li>' for x in d.get("directores", []))
         lista = "".join(f"<li>{e(x)}</li>" for x in d["items"])
@@ -77,17 +79,24 @@ def seccion(tipo, d, n):
                 + f'<ul class="lista-eq">{lista}</ul></div></section>')
     if tipo == "galeria":
         figs = "".join(f'<figure><img src="{e(a)}" alt="{e(b)}" loading="lazy"><figcaption>{e(b)}</figcaption></figure>' for a, b in d["items"])
-        return f'<section class="galeria"><div class="wrap"><h2>{e(d["titulo"])}</h2><div class="grilla-g">{figs}</div><p class="sub">{e(d.get("fuente", ""))}</p></div></section>'
+        return f'<section class="galeria"><div class="wrap"><h2>{e(d["titulo"])}</h2><div class="grilla-g cascada">{figs}</div><p class="sub">{e(d.get("fuente", ""))}</p></div></section>'
     if tipo == "coberturas":
         items = "".join(f"<li>{e(x)}</li>" for x in d["items"])
         logos = "".join(f'<img src="{e(x)}" alt="" loading="lazy" width="208" height="99">' for x in d.get("logos", []))
         logos = f'<div class="logos-cob" aria-hidden="true">{logos}</div>' if logos else ""
+        if logos:
+            items_sr = "".join(f"<li>{e(x)}</li>" for x in d["items"])
+            return (f'<section class="coberturas"><div class="wrap"><h2>{e(d["titulo"])}</h2>{logos}'
+                    f'<p class="sub">Todas: {e(", ".join(d["items"]))}. {e(d.get("nota", ""))}</p></div></section>')
         return f'<section class="coberturas"><div class="wrap"><h2>{e(d["titulo"])}</h2>{logos}<ul class="lista-cob">{items}</ul><p class="sub">{e(d.get("nota", ""))}</p></div></section>'
     if tipo == "articulos":
         arts = "".join(f'<details class="art{" con-foto" if a.get("foto") else ""}"><summary>' + (f'<img src="{e(a["foto"])}" alt="" loading="lazy" width="450" height="400">' if a.get("foto") else "") + f'<h3>{e(a["titulo"])}</h3><p>{e(resumir(a["texto"], 220))}</p><span class="leer">Leer completo</span></summary>'
                        f'<div class="cuerpo-art">' + "".join(f"<p>{e(p)}</p>" for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])", a["texto"]) if p) + '</div></details>'
                        for a in d["items"])
         return f'<section class="particulos"><div class="wrap">{arts}</div></section>'
+    if tipo == "directores":
+        tj = "".join(f'<figure><img src="{e(f)}" alt="{e(nm)}" loading="lazy" width="500" height="400"><figcaption><b>{e(nm)}</b><span>{e(rol)}</span></figcaption></figure>' for f, nm, rol in d["items"])
+        return f'<section class="pdirs"><div class="wrap"><h2>{e(d["titulo"])}</h2><p class="sub">{e(d.get("texto", ""))}</p><div class="dirs-g">{tj}</div></div></section>'
     if tipo == "cta":
         return (f'<section class="pcta"><div class="wrap"><h2>{e(d["titulo"])}</h2><p>{e(d["texto"])}</p>'
                 f'<a class="btn verde" href="index.html#cita">{e(d["boton"])}</a></div></section>')
@@ -129,6 +138,10 @@ CSS_EXTRA = (
     ".art.con-foto .cuerpo-art{margin-left:204px}@media(max-width:600px){.art.con-foto summary{grid-template-columns:1fr}.art.con-foto summary img{width:100%;height:190px;margin-bottom:12px}.art.con-foto .cuerpo-art{margin-left:0}}"
     "main>section:not(.pcab){padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}.pcta{padding:clamp(56px,8vw,96px) 20px!important}"
     "@media(max-width:600px){.filtros{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.filtros button{white-space:nowrap;flex:none}}"
+    ".mas-texto{margin-top:8px}.mas-texto summary{cursor:pointer;font-weight:700;color:var(--verde);min-height:44px;display:flex;align-items:center}.mas-texto p{margin-top:6px;max-width:68ch;color:var(--tinta-2)}"
+    ".dirs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:820px;margin-top:22px}.dirs-g img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 25%;border-radius:2px 48px 2px 2px}"
+    ".dirs-g figcaption{padding-top:12px}.dirs-g b{display:block;font-family:var(--disp);font-size:24px}.dirs-g span{color:var(--verde);font-weight:600}"
+    ".logos-cob img{height:58px}"
     "section{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}"
 )
 
@@ -145,8 +158,8 @@ def pagina(n, menu, p):
 <body>{G.sprite()}
 {cabecera(n, menu, p["archivo"])}
 <main>{cuerpo}</main>
-<footer><div class="wrap"><span>{e(n["nombre"])} · {e(" · ".join(n["direccion"]))} · <a href="tel:{e(c["tel"])}" style="color:inherit">{e(c["tel_ver"])}</a></span>
-<span>{e(G.TXT[n["idioma"]]["pie"].format(e=G.ESTUDIO["nombre"]))}</span></div></footer>
+{G.pie(n, G.TXT[n["idioma"]])}
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.cascada').forEach(function(g){{g.classList.add('espera');[].forEach.call(g.children,function(c,i){{c.style.transitionDelay=Math.min(i,12)*45+'ms'}});new IntersectionObserver(function(es,o){{if(es[0].isIntersecting){{g.classList.add('va');o.disconnect()}}}},{{rootMargin:'0px 0px -10% 0px'}}).observe(g)}});</script>
 </body></html>'''
 
 def main(slug):

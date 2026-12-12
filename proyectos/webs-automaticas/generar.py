@@ -146,6 +146,22 @@ def css_de(n):
             ".menu-movil{display:none;position:relative}.menu-movil summary{list-style:none;cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid var(--linea);border-radius:999px;min-height:44px;display:flex;align-items:center}"
             ".menu-movil summary::-webkit-details-marker{display:none}.menu-movil div{position:absolute;right:0;top:calc(100% + 8px);background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:8px;display:grid;min-width:220px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);z-index:20}"
             ".menu-movil div a{padding:12px 14px;border-radius:12px;color:var(--tinta);text-decoration:none;font-weight:600}@media(max-width:900px){.menu-movil{display:block}}"
+            ".cifras{padding:clamp(40px,6vw,72px) 20px;background:var(--verde);color:#fff}.cifras ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}"
+            ".cifras b{display:block;font-family:var(--disp);font-size:clamp(40px,5vw,68px);line-height:1;color:var(--acento);font-variant-numeric:tabular-nums}.cifras span{display:block;margin-top:8px;opacity:.88;max-width:20ch}"
+            "@media(max-width:700px){.cifras ul{grid-template-columns:1fr 1fr;gap:28px 16px}}"
+            ".caras-s{display:flex;margin:8px 0 6px}.caras-s img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid #fff;margin-left:-9px}.caras-s img:first-child{margin-left:0}"
+            ".servicios .lista a{display:contents;color:inherit;text-decoration:none}.servicios .lista li:has(a):hover b{color:var(--verde);text-decoration:underline}"
+            "main>.coberturas,main>.galeria,main>.equipo{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(24px,3vw,40px)}"
+            ".citas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}"
+            ".mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.mapa{position:relative;overflow:hidden}"
+            ".cascada.espera>*{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}.cascada.va>*{opacity:1;transform:none}"
+            ".pie{background:var(--verde);color:#fff;padding:56px 20px 28px}.pie .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;align-items:start}"
+            ".pie b{display:block;margin-bottom:10px;font-family:var(--disp);font-size:18px}.pie a{color:#fff;display:block;padding:4px 0;min-height:32px}.pie address{font-style:normal;opacity:.9;margin-bottom:8px}"
+            ".pie ul{list-style:none;opacity:.9}.pie .aviso-pie{display:block;margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;opacity:.75}"
+            "@media(min-width:1201px){.escena .google.con-caras{top:auto!important;bottom:-36px!important;left:-48px!important;right:auto!important;max-width:300px}}"
+            "[data-opiniones] .citas svg{position:static!important;display:block;margin:0 0 12px!important;transform:none!important}"
+            "[data-opiniones] .citas{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:end}[data-opiniones] .citas li{border:0!important;margin:0!important;padding:0!important}"
+            "[data-opiniones] .citas li+li{border-left:1px solid var(--linea)!important;padding-left:40px!important}@media(max-width:800px){[data-opiniones] .citas{grid-template-columns:1fr;gap:32px}[data-opiniones] .citas li+li{border-left:0!important;padding-left:0!important;border-top:1px solid var(--linea)!important;padding-top:24px!important}}"
             "html,body{overflow-x:clip}nav[hidden]{display:none!important}@media(max-width:560px){.barra .wrap>.btn{display:none}.barra .wrap{gap:10px}}"
             ".google,.agenda form,.menu-movil div,.barra.scrolled{box-shadow:none!important}.google{border:1px solid var(--linea)}"
             ".banda{padding:0}.banda figure{margin:0;position:relative;height:clamp(260px,52vw,620px);overflow:hidden}.banda img{width:100%;height:100%;object-fit:cover;display:block}"
@@ -170,6 +186,19 @@ def css_de(n):
 
 def sprite():
     return re.search(r'<svg width="0" height="0".*?</svg>', REF, re.S).group(0)
+
+def pie(n, t):
+    """Pie completo: datos, horario, páginas y redes (regla 12 de CAMINO-AL-10)."""
+    c = n["contacto"]
+    paginas = "".join(f'<a href="{e(h)}">{e(tx)}</a>' for tx, h in n.get("menu", []))
+    redes = "".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(r)}</a>' for r, u in n.get("redes", []))
+    horario = "".join(f"<li>{e(a)}: {e(b)}</li>" for a, b in n["horario"])
+    mail = f'<a href="mailto:{e(c["mail"])}">{e(c["mail"])}</a>' if c.get("mail") else ""
+    return (f'<footer class="pie"><div class="wrap"><div><b>{e(n["nombre"])}</b><address>{"<br>".join(e(x) for x in n["direccion"])}</address>'
+            f'<a href="tel:{e(c["tel"])}">{e(c["tel_ver"])}</a>{mail}</div><div><b>Horario</b><ul>{horario}</ul></div>'
+            + (f'<nav aria-label="Páginas"><b>Páginas</b>{paginas}</nav>' if paginas else "")
+            + (f'<div class="redes"><b>Seguinos</b>{redes}</div>' if redes else "")
+            + f'</div><p class="aviso-pie wrap">{e(t["pie"].format(e=ESTUDIO["nombre"]))}</p></footer>')
 
 def generar(slug):
     n = json.loads((AQUI / "negocios" / f"{slug}.json").read_text(encoding="utf-8"))
@@ -228,11 +257,14 @@ def generar(slug):
   </div>
   <div class="escena">
     <div class="arco">{img(portada, 560, 900, True)}{'<span class="credito">' + cred(portada) + '</span>' if portada else ''}</div>
-    <div class="google"><span class="fuente">{e(n["nombre"])}</span><span class="nota"><b>{e(n["sello"]["grande"])}</b></span><span class="cuantas">{e(n["sello"]["chico"])}</span></div>
+    <div class="google{' con-caras' if n["sello"].get("caras") else ''}"><span class="fuente">{e(n["sello"].get("fuente", n["nombre"]))}</span>{('<span class="caras-s">' + "".join(f'<img src="{e(x)}" alt="" width="40" height="40">' for x in n["sello"]["caras"]) + '</span>') if n["sello"].get("caras") else ''}<span class="nota"><b>{e(n["sello"]["grande"])}</b></span><span class="cuantas">{e(n["sello"]["chico"])}</span></div>
   </div>
 </div></section>''')
     razones = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in n["razones"])
     partes.append(f'<section class="razones"><div class="wrap"><h2>{t["razones"]}</h2><ol>{razones}</ol></div></section>')
+    if n.get("cifras"):
+        cf = "".join(f'<li><b data-cuenta="{e(a)}">{e(a)}</b><span>{e(b)}</span></li>' for a, b in n["cifras"])
+        partes.append(f'<section class="cifras"><div class="wrap"><ul>{cf}</ul></div></section>')
     if n.get("frase"):
         partes.append(f'<section class="frase-sec"><div class="wrap"><p class="frase" data-wow="words">{e(n["frase"])}</p></div></section>')
     if firma == "banda" and ambiente:
@@ -246,10 +278,11 @@ def generar(slug):
         partes.append(f'<section class="wow-pin escena-zoom" data-wow="zoom" style="--len:190vh" aria-label="{e(ambiente["alt"])}"><div class="wow-stage">'
                       f'<img src="{e(ambiente["archivo"])}" alt="{e(ambiente["alt"])}" loading="lazy" decoding="async">'
                       f'<span class="credito-escena">{cred(ambiente)}</span></div></section>')
-    servs = "".join(f"<li>{svg_icono(i)}<b>{e(a)}</b><span>{e(b)}</span></li>" for i, a, b in n["servicios"])
-    extra = ""
+    sl = n.get("servicios_link")
+    servs = "".join((f'<li><a href="{e(sl)}">{svg_icono(i)}<b>{e(a)}</b><span>{e(b)}</span></a></li>' if sl else f"<li>{svg_icono(i)}<b>{e(a)}</b><span>{e(b)}</span></li>") for i, a, b in n["servicios"])
+    extra = f'<a class="mas-eq" href="{e(sl)}">Ver cada especialidad y quién la atiende →</a>' if sl else ""
     if n.get("chips_extra"):
-        extra = f'<p class="sub" style="margin-top:28px"><b>{e(n["chips_extra"]["titulo"])}</b></p><ul class="chips-extra">' + "".join(f"<li>{e(x)}</li>" for x in n["chips_extra"]["items"]) + "</ul>"
+        extra += f'<p class="sub" style="margin-top:28px"><b>{e(n["chips_extra"]["titulo"])}</b></p><ul class="chips-extra">' + "".join(f"<li>{e(x)}</li>" for x in n["chips_extra"]["items"]) + "</ul>"
     partes.append(f'''<section class="servicios" id="servicios"><div class="wrap">
   <figure class="foto"><div data-wow="curtain" style="height:100%">{img(contenido, 800, 1000, False).replace(' loading="lazy"', '')}</div>{'<figcaption>' + cred(contenido) + '</figcaption>' if contenido else ''}</figure>
   <div><h2>{e(n["servicios_titulo"])}</h2><p class="sub">{e(n["servicios_sub"])}</p><ul class="lista">{servs}</ul>{extra}</div>
@@ -264,12 +297,12 @@ def generar(slug):
     if n.get("galeria"):
         gl = n["galeria"]
         fotos_g = "".join(f'<figure data-wow="curtain"><img src="{e(a)}" alt="{e(b)}" loading="lazy" decoding="async"><figcaption>{e(b)}</figcaption></figure>' for a, b in gl["items"])
-        partes.append(f'<section class="galeria"><div class="wrap"><h2>{e(gl["titulo"])}</h2><div class="grilla-g">{fotos_g}</div><p class="sub">{e(gl.get("fuente", ""))}</p></div></section>')
+        partes.append(f'<section class="galeria"><div class="wrap"><h2>{e(gl["titulo"])}</h2><div class="grilla-g cascada">{fotos_g}</div><p class="sub">{e(gl.get("fuente", ""))}</p></div></section>')
     if n.get("equipo"):
         eq = n["equipo"]
         if eq.get("fotos"):
             caras = "".join(f'<li><img src="{e(f)}" alt="{e(nm)}, {e(es)}" title="{e(nm)} · {e(es)}" loading="lazy" width="120" height="120"></li>' for f, nm, es in eq["fotos"])
-            partes.append(f'<section class="equipo"><div class="wrap"><h2>{e(eq["titulo"])}</h2><ul class="mosaico-eq">{caras}</ul>'
+            partes.append(f'<section class="equipo"><div class="wrap"><h2>{e(eq["titulo"])}</h2><ul class="mosaico-eq cascada">{caras}</ul>'
                           f'<a class="mas-eq" href="{e(eq.get("link", "#"))}">Conocé a cada profesional, su especialidad y matrícula →</a></div></section>')
         else:
             partes.append(f'<section class="equipo"><div class="wrap"><h2>{e(eq["titulo"])}</h2><ul class="lista-eq">' + "".join(f"<li>{e(x)}</li>" for x in eq["items"]) + '</ul></div></section>')
@@ -307,12 +340,11 @@ def generar(slug):
   <div><h2>{t["donde"]}</h2><address>{direccion}</address><ul class="horario">{horario}</ul>
     <p><a href="tel:{e(c["tel"])}">{e(c["tel_ver"])}</a></p></div>
   <div class="mapa" id="mapa">
-    <svg class="calles" viewBox="0 0 400 300" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" aria-hidden="true"><path d="M-10 92h420M-10 208h420M118 -10v320M286 -10v320"/><path d="M-10 300L400 20" stroke-width="7"/></svg>
     <div class="marca-mapa"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
       <div class="botones"><button type="button" id="ver-mapa">{t["ver_mapa"]}</button><a href="{e(mapa_url)}" target="_blank" rel="noopener">{t["abrir_mapa"]}</a></div></div>
   </div>
 </div></section></main>''')
-    partes.append(f'<footer><div class="wrap"><span>{e(n["nombre"])} · {e(" · ".join(n["direccion"]))}</span><span>{e(t["pie"].format(e=ESTUDIO["nombre"]))}</span></div></footer>')
+    partes.append(pie(n, t))
     if c["modo"] == "whatsapp":
         partes.append(f'<a class="flota" href="https://wa.me/{c["wa"]}" aria-label="{e(t["cta_wa"])}">{wa_ico}</a>')
     else:
@@ -343,12 +375,27 @@ if (flota && portada && 'IntersectionObserver' in window) {{
   flota.classList.add('oculta');
   new IntersectionObserver(function (es) {{ flota.classList.toggle('oculta', es[0].isIntersecting); }}, {{ threshold: 0.35 }}).observe(portada);
 }}
-document.getElementById('ver-mapa').addEventListener('click', function () {{
+function verMapa() {{
+  if (document.querySelector('#mapa iframe')) return;
   var f = document.createElement('iframe');
   f.src = 'https://www.google.com/maps?q={urllib.parse.quote(n["mapa_q"])}&output=embed';
   f.title = {json.dumps(n["nombre"], ensure_ascii=False)};
+  f.loading = 'lazy';
   document.getElementById('mapa').appendChild(f);
-  this.closest('.marca-mapa').hidden = true;
+  document.querySelector('.marca-mapa').hidden = true;
+}}
+document.getElementById('ver-mapa').addEventListener('click', verMapa);
+if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) {{ if (es[0].isIntersecting) {{ verMapa(); o.disconnect(); }} }}, {{ rootMargin: '400px' }}).observe(document.getElementById('mapa'));
+document.querySelectorAll('[data-cuenta]').forEach(function (el) {{
+  var fin = parseInt(el.dataset.cuenta, 10), desde = fin > 1000 ? fin - 40 : 0;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.textContent = desde;
+  new IntersectionObserver(function (es, o) {{ if (!es[0].isIntersecting) return; o.disconnect(); var t0 = performance.now();
+    (function paso(t) {{ var k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(desde + (fin - desde) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); }})(t0); }}, {{ threshold: .6 }}).observe(el);
+}});
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.cascada').forEach(function (g) {{
+  g.classList.add('espera'); [].forEach.call(g.children, function (c, i) {{ c.style.transitionDelay = Math.min(i, 12) * 45 + 'ms'; }});
+  new IntersectionObserver(function (es, o) {{ if (es[0].isIntersecting) {{ g.classList.add('va'); o.disconnect(); }} }}, {{ rootMargin: '0px 0px -10% 0px' }}).observe(g);
 }});
 </script>'''
     precarga = f'<link rel="preload" as="image" fetchpriority="high" href="{e(portada["archivo"])}">' if portada else ""
