@@ -1,0 +1,45 @@
+/* Structure only. Every colour, radius and font comes from the brand tokens you define on :root:
+   --ink, --paper, --accent, --accent-ink, --line, --radius, --font. Give each site its own look on top of this. */
+
+.spin { position: relative; aspect-ratio: 1; cursor: grab; touch-action: pan-y; user-select: none; outline-offset: 4px; }
+.spin.is-dragging { cursor: grabbing; }
+.spin img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+
+[data-compare] { position: relative; overflow: hidden; }
+[data-compare] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-compare] img + img { position: absolute; inset: 0; }
+[data-compare] input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+[data-compare]::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--at, 50%); width: 2px; background: var(--paper, #fff); pointer-events: none; }
+[data-compare]:focus-within { outline: 2px solid var(--accent, #000); outline-offset: 2px; }
+
+[data-mixer] [data-pick][aria-pressed="true"] { outline: 2px solid var(--ink, #000); outline-offset: 2px; }
+
+[data-hotspots] { position: relative; margin: 0; }
+[data-hotspots] > img { display: block; width: 100%; }
+[data-spot] { position: absolute; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; border: 0;
+  background: var(--accent, #000); color: var(--accent-ink, #fff); font: inherit; cursor: pointer; }
+[data-spot] + * { position: absolute; transform: translate(-50%, 24px); max-width: 240px; margin: 0; padding: 10px 12px; z-index: 2;
+  background: var(--paper, #fff); color: var(--ink, #000); border: 1px solid var(--line, #0002); border-radius: var(--radius, 8px); }
+
+.has-reveal [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.has-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .has-reveal [data-reveal] { opacity: 1; transform: none; transition: none; } }
+
+[data-bag] { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); overflow: auto; z-index: 50; padding: 20px;
+  background: var(--paper, #fff); color: var(--ink, #000); border-left: 1px solid var(--line, #0002); }
+.bag-head, .bag-line, .bag-item { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.bag-item { align-items: flex-start; justify-content: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line, #0002); }
+.bag-item img { width: 72px; height: 90px; object-fit: contain; }
+.bag-info { display: grid; gap: 4px; }
+.bag-qty { display: flex; gap: 10px; align-items: center; }
+.bag-sum { padding: 16px 0; display: grid; gap: 6px; }
+.bag-code { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-bottom: 16px; }
+.bag-code input { flex: 1 1 140px; min-width: 0; padding: 10px; font: inherit; }
+.bag-code-msg { flex-basis: 100%; font-size: .9em; }
+.bag-total { font-weight: 700; }
+.bag-go { width: 100%; }
+
+dialog[data-offer] { border: 0; padding: 0; max-width: min(520px, 92vw); border-radius: var(--radius, 8px); background: var(--paper, #fff); color: var(--ink, #000); }
+dialog[data-offer]::backdrop { background: #0008; }
+
+.quiz-options { display: grid; gap: 8px; }

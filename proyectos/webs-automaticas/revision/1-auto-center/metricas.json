@@ -1,0 +1,25 @@
+{
+ "origen": "https://ancla-studio-demos.netlify.app/1-auto-center/",
+ "errores_consola": [],
+ "lcp_ms": 644,
+ "cls": 0,
+ "desborde_horizontal": false,
+ "botones_chicos": 8,
+ "ejemplos_botones_chicos": [
+  "1\n1 Auto Center",
+  "INPUT",
+  "INPUT",
+  "INPUT",
+  "INPUT"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 3,
+ "h1": [
+  "No surprises on the bill.\nYour auto repair shop in Hialeah."
+ ],
+ "titulo": "1 Auto Center Corp · Your auto repair shop in Hialeah",
+ "noindex": true,
+ "peso_kb": 76,
+ "pedidos": 3,
+ "escritorio_desborde": false
+}

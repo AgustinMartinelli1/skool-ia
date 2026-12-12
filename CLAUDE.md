@@ -47,7 +47,10 @@ Comunidad: **Imperio Agéntico** (skool.com/imperio).
   `higgsfield-code-video-pipeline-v2` (guion → video 2D-en-3D / 8-bit / 3D, voz+assets Higgsfield) instalados.
   Hay conector de **vidIQ** disponible (research de YouTube; se conecta desde la tarjeta Connect o `/mcp`).
 - Proyecto `proyectos/webs-automaticas/` ("Ancla Studio"): muestras de webs para negocios con web vieja + mail de propuesta.
-  Prueba dic-2026: 3 Rosario (USD 250) + 3 Miami (USD 600), borradores en Gmail. Deploy en Netlify `ancla-studio-demos`.
+  Prueba dic-2026: 3 Rosario (USD 250) + 3 Miami (USD 600), borradores en Gmail. Demos en ancla-studio-demos.netlify.app.
+  Panel "Antes y después": https://claude.ai/artifact/BT3uqCwiQJbfDq4uHUjNzf (db colección `negocios`: estado, veredicto, puntajes).
+- Diseño: agente `.claude/agents/director-de-arte.md` + `herramientas/revision-visual/capturar.py` para juzgar todo lo visual
+  (¿mejor que lo anterior?). Skills de diseño instalados: higgsfield-website-skill, hf-clothing, logo-vector-redraw.
 - Crear agentes en Cloudflare + OpenRouter ("La Forja") → skill `crear-agente-imperio` instalado; info en
   `materiales/crear-agente-imperio/`. El skill pide tuteo, pero con Agustín seguir en rioplatense.
 

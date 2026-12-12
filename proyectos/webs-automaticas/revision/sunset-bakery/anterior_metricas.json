@@ -1,0 +1,25 @@
+{
+ "origen": "https://sunsetbakerymiami.com",
+ "errores_consola": [],
+ "lcp_ms": 1312,
+ "cls": 0,
+ "desborde_horizontal": false,
+ "botones_chicos": 10,
+ "ejemplos_botones_chicos": [
+  "Follow on Instagram",
+  "A",
+  "A",
+  "Home",
+  "About"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 1,
+ "h1": [
+  "Sunset Bakery & Cafe"
+ ],
+ "titulo": "Sunset Bakery & Cafe - Cuban Pastries & Luch in Miami, FL",
+ "noindex": false,
+ "peso_kb": 48417,
+ "pedidos": 119,
+ "escritorio_desborde": true
+}

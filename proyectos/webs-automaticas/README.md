@@ -45,3 +45,12 @@ Cada negocio nuevo: un JSON en `negocios/` (copiá uno parecido), `python fotos.
 - Mails: uno por negocio, con opción de baja. En EE.UU. (CAN-SPAM) agregar dirección postal real. No escribir a Australia,
   Nueva Zelanda ni España sin consentimiento previo.
 - El estudio se llama "Ancla Studio" en `estudio.json` (se cambia ahí y se regeneran las muestras).
+
+## Panel y revisión de diseño
+
+- **Panel "Antes y después"** (artifact de Claude): https://claude.ai/artifact/BT3uqCwiQJbfDq4uHUjNzf
+  Cada negocio con su web actual vs. la propuesta, el veredicto de diseño, el precio y el estado (borrador → enviado →
+  respondió → vendido). Los datos viven en la base del panel (colección `negocios`): se actualizan sin republicar.
+- **Director de arte** (`.claude/agents/director-de-arte.md`): juzga cada pieza contra la anterior con
+  `herramientas/revision-visual/capturar.py` (celular, escritorio, cuadros de movimiento y métricas).
+  Informes en `revision/<slug>/informe.md` y resumen en `revision/resumen.json`.

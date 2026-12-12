@@ -1,0 +1,25 @@
+{
+ "origen": "https://ancla-studio-demos.netlify.app/sunset-bakery/",
+ "errores_consola": [],
+ "lcp_ms": 404,
+ "cls": 0,
+ "desborde_horizontal": false,
+ "botones_chicos": 8,
+ "ejemplos_botones_chicos": [
+  "S\nSunset",
+  "INPUT",
+  "INPUT",
+  "INPUT",
+  "INPUT"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 3,
+ "h1": [
+  "Made fresh daily, since 1978.\nYour Cuban bakery in Miami."
+ ],
+ "titulo": "Sunset Bakery & Cafe · Your Cuban bakery in Miami",
+ "noindex": true,
+ "peso_kb": 67,
+ "pedidos": 3,
+ "escritorio_desborde": false
+}

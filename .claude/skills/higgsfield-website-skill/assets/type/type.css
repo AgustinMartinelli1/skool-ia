@@ -1,0 +1,45 @@
+/* Type system. Fluid sizes between a 360 px and a 1440 px screen, no breakpoints.
+   Text steps grow gently (ratio 1.2 to 1.25); display steps grow hard (1.2 to 1.4), because a
+   headline that is only twice the body size is what makes a page look timid.
+   Set the families in your own tokens: --display, --text, --mono. Nothing here names a font. */
+
+:root {
+  --t-m2: clamp(0.6944rem, 0.6859rem + 0.0379vw, 0.7200rem);
+  --t-m1: clamp(0.8333rem, 0.8111rem + 0.0988vw, 0.9000rem);
+  --t0: clamp(1.0000rem, 0.9583rem + 0.1852vw, 1.1250rem);
+  --t1: clamp(1.2000rem, 1.1312rem + 0.3056vw, 1.4062rem);
+  --t2: clamp(1.4400rem, 1.3341rem + 0.4708vw, 1.7578rem);
+  --d1: clamp(1.7280rem, 1.2750rem + 2.0133vw, 3.0870rem);  /* 28 to 49 px */
+  --d2: clamp(2.0736rem, 1.3242rem + 3.3307vw, 4.3218rem);  /* 33 to 69 px */
+  --d3: clamp(2.4883rem, 1.3009rem + 5.2773vw, 6.0505rem);  /* 40 to 97 px */
+  --d4: clamp(2.9860rem, 1.1577rem + 8.1255vw, 8.4707rem);  /* 48 to 136 px */
+  --d5: clamp(3.5832rem, 0.8246rem + 12.2605vw, 11.8590rem);  /* 57 to 190 px */
+  --measure: 62ch;
+  --lead-text: 1.5;       /* body line height; 1.4 for a large x-height sans, 1.6 for a small serif */
+  --lead-display: 0.96;   /* display line height; 0.86 to 0.92 for all-caps or condensed */
+  --track-display: -0.035em;  /* tighten large type; -0.02em for serifs, up to -0.06em for heavy grotesques */
+  --track-caps: 0.08em;       /* open up small capitals and labels */
+}
+
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-family: var(--text, serif); font-size: var(--t0); line-height: var(--lead-text); font-kerning: normal;
+  font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; hanging-punctuation: first; }
+
+h1, h2, h3, .display { font-family: var(--display, var(--text, serif)); line-height: var(--lead-display); letter-spacing: var(--track-display);
+  font-weight: var(--display-weight, 500); text-wrap: balance; margin: 0; }
+.d5 { font-size: var(--d5); }  h1, .d4 { font-size: var(--d4); }  h2, .d3 { font-size: var(--d3); }
+h3, .d2 { font-size: var(--d2); line-height: 1.05; }  .d1 { font-size: var(--d1); line-height: 1.1; letter-spacing: -0.02em; }
+
+p, li, dd { max-width: var(--measure); text-wrap: pretty; }
+.lede { font-size: var(--t2); line-height: 1.35; max-width: 34ch; }
+.small { font-size: var(--t-m1); }
+.label { font-family: var(--mono, var(--text)); font-size: var(--t-m2); line-height: 1.2; letter-spacing: var(--track-caps); text-transform: uppercase; }
+.price, .num, td { font-variant-numeric: tabular-nums lining-nums; }
+.caps { text-transform: uppercase; letter-spacing: var(--track-caps); }
+em, .italic { font-style: italic; }
+
+/* A headline that is part of the picture: sized by the screen, not by the scale. */
+.poster { font-size: clamp(3.5rem, 17vw, 20rem); line-height: 0.82; letter-spacing: -0.05em; text-wrap: nowrap; }
+
+:where(a) { text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
+::selection { background: var(--ink, #000); color: var(--paper, #fff); }

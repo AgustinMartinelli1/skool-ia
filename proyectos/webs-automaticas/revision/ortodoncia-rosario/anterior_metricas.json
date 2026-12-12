@@ -1,0 +1,24 @@
+{
+ "origen": "https://www.ortodonciarosario.com.ar",
+ "errores_consola": [
+  "Mixed Content: The page at 'https://www.ortodonciarosario.com.ar/' was loaded over HTTPS, but requested an insecure script 'http://ajax.googleapis.com/ajax/libs",
+  "Bad element for Flickity: .main-gallery",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "lcp_ms": 2444,
+ "cls": 0.001,
+ "desborde_horizontal": false,
+ "botones_chicos": 2,
+ "ejemplos_botones_chicos": [
+  "Toggle navigation",
+  "Top"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 3,
+ "h1": [],
+ "titulo": "ORTODONCIA ROSARIO S.R.L. - Argentina",
+ "noindex": false,
+ "peso_kb": 1570,
+ "pedidos": 44,
+ "escritorio_desborde": false
+}

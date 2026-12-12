@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-wow-loader>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion library demo</title>
+<link rel="stylesheet" href="wow.css">
+<style>
+  :root { --paper: #f3efe6; --ink: #151515; --accent: #e4572e; --accent-ink: #fff; --line: #15151522; --radius: 14px; --gap: 24px; --font: system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); }
+  main > section, main > header { padding: 12vh var(--gap); }
+  h1, h2 { font-size: clamp(36px, 7vw, 110px); line-height: .95; margin: 0 0 .3em; letter-spacing: -.03em; }
+  .note { font-size: 13px; opacity: .6; max-width: 46ch; }
+  .card { width: min(70vw, 340px); aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: #0001; }
+  .card img, .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .big { font-size: clamp(26px, 4.4vw, 64px); line-height: 1.1; max-width: 22ch; }
+  .btn { display: inline-block; padding: 16px 26px; border-radius: 99px; background: var(--ink); color: var(--paper); border: 0; font: inherit; cursor: pointer; }
+  .rows > a { display: block; padding: 18px 0; border-top: 1px solid var(--line); font-size: clamp(22px, 3.4vw, 48px); color: inherit; text-decoration: none; }
+  .panel { padding: 8vh 6vw; border-radius: var(--radius); min-height: 62vh; color: #fff; }
+  footer { background: var(--ink); color: var(--paper); padding: 14vh var(--gap); min-height: 60vh; }
+  [data-wow="steps"] [data-step] { padding: 0 4vw; }
+</style>
+</head>
+<body>
+<p class="note" style="position:fixed;right:12px;top:8px;z-index:60;margin:0">Placeholders. Shows wiring only; never ship this look. <button class="btn" data-bag-open style="padding:6px 12px">Bag</button></p>
+
+<main class="wow-over">
+  <header>
+    <h1 data-wow="scramble">MOTION LIBRARY</h1>
+    <p class="note">22 scramble · 19 loader (the counter you just saw) · 12 cursor label over the cards below</p>
+    <a class="btn" data-wow="magnetic" href="#zoom">11 magnetic button</a>
+  </header>
+
+  <section class="wow-pin" data-wow="zoom" id="zoom" style="--len:220vh;padding:0">
+    <div class="wow-stage"><img src="../components/demo/c.webp" alt=""><h2 class="wow-fade" style="position:relative;color:#fff">5 zoom-through</h2></div>
+  </section>
+
+  <section>
+    <p class="big" data-wow="words">4 These words light up one by one as the paragraph crosses the screen, so a single sentence can hold a whole screen.</p>
+  </section>
+
+  <section class="wow-pin" data-wow="hscroll" style="padding:0">
+    <div class="wow-stage"><div class="wow-track">
+      <div class="card" data-cursor="Drag"><img src="../components/demo/a.webp" alt=""></div>
+      <div class="card" data-cursor="Drag"><img src="../components/demo/b.webp" alt=""></div>
+      <div class="card" data-cursor="Drag"><img src="../components/demo/c.webp" alt=""></div>
+      <div class="card" data-cursor="Drag"><img src="../components/demo/d.webp" alt=""></div>
+      <div class="card" data-cursor="Drag"><img src="../components/demo/a.webp" alt=""></div>
+      <div class="card" data-cursor="Drag"><img src="../components/demo/b.webp" alt=""></div>
+    </div></div>
+  </section>
+
+  <section data-paper="#151515" data-ink="#f3efe6">
+    <h2>6 theme change</h2>
+    <p class="note">The page takes this section's colours while it is in the middle of the screen.</p>
+    <div data-wow="marquee" style="font-size:clamp(40px,9vw,140px);font-weight:700"><span>10 marquee follows the scroll</span><span>·</span></div>
+  </section>
+
+  <section data-paper="#f3efe6" data-ink="#151515" data-wow="steps">
+    <div class="wow-media"><img src="../components/demo/a.webp" alt=""><img src="../components/demo/b.webp" alt=""><img src="../components/demo/d.webp" alt=""></div>
+    <div><article data-step><h2>7 steps</h2><p>First step.</p></article><article data-step><h2>Second</h2><p>The picture changes.</p></article><article data-step><h2>Third</h2><p>And again.</p></article></div>
+  </section>
+
+  <section>
+    <h2>3 stacking cards</h2>
+    <div data-wow="stack">
+      <div class="panel" style="background:#c8553d">One</div><div class="panel" style="background:#588b8b">Two</div><div class="panel" style="background:#28536b">Three</div>
+    </div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--gap)">
+    <div><h2 style="font-size:28px">8 curtain</h2><div class="card" data-wow="curtain"><img src="../components/demo/b.webp" alt=""></div></div>
+    <div><h2 style="font-size:28px">9 parallax</h2><div class="card" data-wow="parallax" style="--depth:-120px"><img src="../components/demo/c.webp" alt=""></div></div>
+    <div><h2 style="font-size:28px">13 tilt</h2><div class="card" data-wow="tilt"><img src="../components/demo/d.webp" alt=""></div></div>
+    <div><h2 style="font-size:28px">15 spotlight</h2><div class="card" data-wow="spotlight"><img class="fill" src="../components/demo/before.webp" alt=""><img class="wow-top" src="../components/demo/after.webp" alt=""></div></div>
+  </section>
+
+  <section>
+    <h2>14 peek list</h2>
+    <div class="rows" data-wow="peek">
+      <a href="#" data-peek="../components/demo/a.webp">First row</a><a href="#" data-peek="../components/demo/b.webp">Second row</a><a href="#" data-peek="../components/demo/c.webp">Third row</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>16 drag strip</h2>
+    <div data-wow="drag">
+      <div class="card"><img src="../components/demo/a.webp" alt=""></div><div class="card"><img src="../components/demo/b.webp" alt=""></div><div class="card"><img src="../components/demo/c.webp" alt=""></div>
+      <div class="card"><img src="../components/demo/d.webp" alt=""></div><div class="card"><img src="../components/demo/a.webp" alt=""></div><div class="card"><img src="../components/demo/b.webp" alt=""></div>
+    </div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap);align-items:center">
+    <div><h2 style="font-size:28px">17 deck</h2>
+      <div data-wow="deck" style="max-width:300px">
+        <div class="card" style="width:100%"><img src="../components/demo/a.webp" alt="" draggable="false"></div><div class="card" style="width:100%"><img src="../components/demo/b.webp" alt="" draggable="false"></div>
+        <div class="card" style="width:100%"><img src="../components/demo/c.webp" alt="" draggable="false"></div><div class="card" style="width:100%"><img src="../components/demo/d.webp" alt="" draggable="false"></div>
+      </div></div>
+    <div data-product><h2 style="font-size:28px">21 fly to bag · 18 morph</h2>
+      <div class="card" id="morph"><img data-fly-img src="../components/demo/d.webp" alt=""></div>
+      <p><button class="btn" data-add='{"id":"x","name":"X","price":10}'>Add to bag</button> <button class="btn" id="swap">Swap with a morph</button></p></div>
+  </section>
+
+  <section class="wow-pin" data-wow="wipe" data-shape="circle" style="--len:220vh;padding:0">
+    <div class="wow-stage"><img src="../components/demo/a.webp" alt=""><img src="../components/demo/c.webp" alt=""><h2 style="height:auto;inset:auto auto 8vh var(--gap);color:#fff">23 wipe</h2></div>
+  </section>
+
+  <section class="wow-pin" data-wow="explode" style="--len:240vh;padding:0">
+    <div class="wow-stage">
+      <h2 style="position:absolute;left:var(--gap);top:12vh">24 explode</h2>
+      <div data-depth="-1" class="panel" style="min-height:0;width:220px;height:70px;background:#c8553d">lid</div>
+      <div data-depth="0" class="panel" style="min-height:0;width:220px;height:70px;background:#588b8b">body</div>
+      <div data-depth="1" class="panel" style="min-height:0;width:220px;height:70px;background:#28536b">base</div>
+    </div>
+  </section>
+
+  <section class="wow-pin" data-wow="gather" style="--len:220vh;padding:0">
+    <div class="wow-stage"><div class="wow-grid" style="display:grid;grid-template-columns:repeat(3,min(26vw,200px));gap:12px">
+      <img class="fill" src="../components/demo/a.webp" alt=""><img class="fill" src="../components/demo/b.webp" alt=""><img class="fill" src="../components/demo/c.webp" alt="">
+      <img class="fill" src="../components/demo/d.webp" alt=""><img class="fill" src="../components/demo/a.webp" alt=""><img class="fill" src="../components/demo/b.webp" alt="">
+    </div><h2 style="position:absolute;left:var(--gap);top:10vh;font-size:28px">27 gather</h2></div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--gap)" data-wow="trail" data-images="../components/demo/a.webp,../components/demo/b.webp,../components/demo/c.webp">
+    <div><h2 style="font-size:28px">25 pixel</h2><div class="card" data-wow="pixel"><img src="../components/demo/c.webp" alt=""></div></div>
+    <div><h2 style="font-size:28px">26 swap</h2><div class="card" data-wow="swap"><img src="../components/demo/a.webp" alt=""><img src="../components/demo/b.webp" alt=""></div></div>
+    <div><h2 style="font-size:28px">30 trail · 28 buy bar · 29 menu</h2><p class="note">Move the pointer across this row. Scroll past the button for the bar.</p>
+      <button class="btn" data-buy>Buy</button> <button class="btn" data-menu-toggle aria-controls="menu">Menu</button></div>
+  </section>
+
+  <section class="wow-pin" data-wow="sequence" data-src="../components/demo/spin/{i}.webp" data-frames="24" style="--len:260vh;padding:0">
+    <div class="wow-stage"><img src="../components/demo/spin/00.webp" alt="" style="max-width:520px"><h2 style="position:absolute;left:var(--gap);top:12vh">1 sequence</h2></div>
+  </section>
+</main>
+
+<footer class="wow-under"><h2>20 footer under the page</h2><p class="note">The page lifts away and the footer is already there.</p></footer>
+
+<div data-wow="buybar" data-watch="[data-buy]"><strong>Placeholder product · $48</strong><button class="btn">Buy</button></div>
+<nav class="wow-menu" id="menu" aria-label="Menu"><a href="#zoom">Shop</a><a href="#zoom">Lookbook</a><a href="#zoom">About</a><button class="btn" data-menu-toggle style="justify-self:start;margin-top:4vh;background:var(--paper);color:var(--ink)">Close</button></nav>
+<script src="wow.js"></script>
+<script>
+  document.getElementById("swap").addEventListener("click", function () {
+    var img = document.querySelector("#morph img");
+    img.style.viewTransitionName = "demo-pic";
+    Wow.swap(function () { img.src = img.src.indexOf("d.webp") > -1 ? "../components/demo/a.webp" : "../components/demo/d.webp"; });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+ "origen": "https://www.coprivado.com.ar",
+ "errores_consola": [],
+ "lcp_ms": 1436,
+ "cls": 0.351,
+ "desborde_horizontal": false,
+ "botones_chicos": 6,
+ "ejemplos_botones_chicos": [
+  "TOGGLE NAVIGATION",
+  "INPUT",
+  "VER LAS ESPECIALIDADES",
+  "VER MÁS",
+  "CONSULTAS@COPRIVADO.COM.AR"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 20,
+ "h1": [],
+ "titulo": "Centro Odontológico Privado",
+ "noindex": false,
+ "peso_kb": 1736,
+ "pedidos": 71,
+ "escritorio_desborde": false
+}

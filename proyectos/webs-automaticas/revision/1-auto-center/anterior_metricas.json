@@ -1,0 +1,27 @@
+{
+ "origen": "https://www.autocentercorp.com",
+ "errores_consola": [
+  "Failed to load resource: the server responded with a status of 404 ()"
+ ],
+ "lcp_ms": 868,
+ "cls": 0.01,
+ "desborde_horizontal": false,
+ "botones_chicos": 65,
+ "ejemplos_botones_chicos": [
+  "English",
+  "Home",
+  "Locations",
+  "Hialeah, FL",
+  "Hollywood, FL"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 12,
+ "h1": [
+  "HIALEAH & HOLLYWOOD, FL’S SOURCE FOR AUTO REPAIRS & PREVENTATIVE MAINTENANCE"
+ ],
+ "titulo": "Auto Repair Shop in Hialeah & Hollywood, FL | 1 Auto Center Corp & 2 Auto Center",
+ "noindex": false,
+ "peso_kb": 778,
+ "pedidos": 85,
+ "escritorio_desborde": false
+}

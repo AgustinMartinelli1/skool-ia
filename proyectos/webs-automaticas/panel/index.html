@@ -1,0 +1,159 @@
+<title>Antes y después</title>
+<meta name="claude:search" content="Panel de prospectos de un estudio web: cada negocio muestra su web actual al lado de la propuesta nueva, el veredicto de diseño con puntajes, el precio y el estado de la venta. Se puede cambiar el estado de cada negocio. Parecido a un tablero de ventas o un portafolio de antes y después.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: un tablero de ventas para revisar rápido
+   IDEA la pared de un estudio con las láminas "antes / después" de cada cliente, y una cinta de estados abajo
+   PICTURE cada lámina es la captura real Hoy vs Propuesta, grande, en su marco
+   COLOUR blanco, tinta casi negra, cobalto para lo que avanza, verde para vendido, ámbar para pendiente
+   TYPE Space Grotesk 600 para cifras y títulos + Inter para el texto
+   LAYOUT laptop: título y cifras arriba, embudo de estados, grilla de 2 láminas; celular: todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0f16);--ink:light-dark(#11151c,#e8edf5);--muted:light-dark(#5a6472,#9aa6b6);--line:light-dark(#e3e7ee,#232a36);--panel:light-dark(#f4f6fa,#131824);--blue:light-dark(#1240e0,#7d9bff);--green:light-dark(#0e7a4a,#4fd39a);--amber:light-dark(#a35d00,#ffb547);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-top:22px}
+.cifra{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cifra .num{font-size:30px;font-weight:700;line-height:1.1}
+.cifra span{color:var(--muted);font-size:14px}
+.embudo{display:flex;gap:6px;margin-top:16px;height:12px;border-radius:99px;overflow:hidden;background:var(--line)}
+.embudo i{display:block;height:100%}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px;color:var(--muted)}
+.leyenda b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filtros button{font:500 14px Inter,system-ui;padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.lamina{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.foto{background:var(--panel);aspect-ratio:1000/640;display:grid;place-items:center;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:contain;display:block}
+.cuerpo{padding:16px 18px 18px;display:grid;gap:12px}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cab h3{margin:0;font-size:21px}
+.lugar{color:var(--muted);font-size:14px}
+.precio{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
+.gancho{margin:0;font-size:15px}
+.veredicto{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px}
+.chip{font:600 12px Inter,system-ui;padding:4px 9px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.puntajes{font-family:"Space Grotesk",sans-serif;font-weight:600}
+.barra{grid-column:1/-1;display:grid;gap:4px}
+.barra div{display:grid;grid-template-columns:5.5em 1fr 2.2em;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.barra s{display:block;height:8px;border-radius:99px;text-decoration:none}
+.arreglos{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acciones a{font-weight:600;font-size:14px;color:var(--blue);text-decoration:none;padding:8px 2px;min-height:40px;display:inline-flex;align-items:center}
+.acciones a:hover{text-decoration:underline}
+label.estado{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+select{font:500 15px Inter,system-ui;padding:8px 10px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.aviso{font-size:14px;color:var(--muted);margin-top:14px}
+.vacio{border:1px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--muted)}
+@media(max-width:820px){.grilla{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){label.estado{margin-left:0}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1 id="titulo">Antes y después de cada web</h1>
+  <p class="lead" id="bajada">La web que tiene hoy cada negocio al lado de la propuesta que le armamos, con el veredicto de diseño y el estado de la venta.</p>
+  <div class="cifras" id="cifras"></div>
+  <div class="embudo" id="embudo" aria-hidden="true"></div>
+  <div class="leyenda" id="leyenda"></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por mercado"></div>
+  <div class="grilla" id="grilla"><div class="vacio" id="cargando">Cargando los negocios…</div></div>
+  <p class="aviso" id="aviso" hidden></p>
+</div></main>
+
+<script>
+{
+const ESTADOS = [["borrador","Borrador listo","var(--muted)"],["enviado","Enviado","var(--blue)"],["respondio","Respondió","var(--amber)"],["vendido","Vendido","var(--green)"],["descartado","No le interesa","var(--red)"]];
+const VER = {"MEJOR":"var(--green)","LISTA PARA MANDAR":"var(--green)","IGUAL":"var(--amber)","NO TODAVÍA":"var(--amber)","PEOR":"var(--red)"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url = u => /^https:\/\//.test(String(u || "")) ? esc(u) : "#";
+let negocios = [], filtro = "todos", db = null;
+
+function cifras() {
+  const cuenta = k => negocios.filter(n => (n.estado || "borrador") === k).length;
+  const vendido = negocios.filter(n => n.estado === "vendido").reduce((a, n) => a + (+n.precio || 0), 0);
+  const potencial = negocios.filter(n => n.estado !== "descartado").reduce((a, n) => a + (+n.precio || 0), 0);
+  const revisados = negocios.filter(n => n.puntaje_nueva != null);
+  const mejora = revisados.filter(n => n.puntaje_anterior != null).map(n => n.puntaje_nueva - n.puntaje_anterior);
+  const media = mejora.length ? (mejora.reduce((a, b) => a + b, 0) / mejora.length) : null;
+  document.getElementById("cifras").innerHTML = [
+    [negocios.length, "muestras armadas"],
+    [cuenta("enviado") + cuenta("respondio") + cuenta("vendido"), "mails enviados"],
+    ["USD " + vendido.toLocaleString("es-AR"), "vendido"],
+    ["USD " + potencial.toLocaleString("es-AR"), "en juego"],
+    [media == null ? "—" : (media > 0 ? "+" : "") + media.toFixed(1), "puntos de diseño vs. su web actual"]
+  ].map(([n, t]) => `<div class="cifra"><div class="num">${esc(n)}</div><span>${esc(t)}</span></div>`).join("");
+  const total = negocios.length || 1;
+  document.getElementById("embudo").innerHTML = ESTADOS.map(([k, , c]) => `<i style="width:${cuenta(k) / total * 100}%;background:${c}"></i>`).join("");
+  document.getElementById("leyenda").innerHTML = ESTADOS.map(([k, t, c]) => `<span><b style="background:${c}"></b>${esc(t)} · ${cuenta(k)}</span>`).join("");
+}
+
+function filtros() {
+  const mercados = [["todos", "Todos"], ...[...new Set(negocios.map(n => n.mercado))].map(m => [m, m === "AR" ? "Argentina" : m === "US" ? "Estados Unidos" : m])];
+  const box = document.getElementById("filtros");
+  box.innerHTML = mercados.map(([k, t]) => `<button type="button" data-m="${esc(k)}" aria-pressed="${k === filtro}">${esc(t)}</button>`).join("");
+}
+
+function veredicto(n) {
+  if (!n.veredicto) return `<div class="veredicto"><span class="chip" style="color:var(--muted)">Revisión en curso</span><span>El director de arte todavía no la evaluó.</span></div>`;
+  const c = VER[n.veredicto] || "var(--muted)";
+  const fila = (t, v, col) => v == null ? "" : `<div><span>${t}</span><s style="width:${Math.max(4, v * 10)}%;background:${col}"></s><span class="puntajes">${(+v).toFixed(1)}</span></div>`;
+  return `<div class="veredicto"><span class="chip" style="color:${c}">${esc(n.veredicto)}</span><span>${esc((n.razones || [])[0] || "")}</span>
+    <div class="barra">${fila("Su web hoy", n.puntaje_anterior, "var(--muted)")}${fila("Propuesta", n.puntaje_nueva, "var(--blue)")}</div></div>
+    ${(n.arreglos || []).length ? `<details><summary style="cursor:pointer;font-size:14px;font-weight:600">Arreglos sugeridos (${n.arreglos.length})</summary><ol class="arreglos">${n.arreglos.map(a => `<li>${esc(a)}</li>`).join("")}</ol></details>` : ""}`;
+}
+
+function render() {
+  cifras(); filtros();
+  const lista = negocios.filter(n => filtro === "todos" || n.mercado === filtro).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
+  const g = document.getElementById("grilla");
+  if (!lista.length) { g.innerHTML = `<div class="vacio">Todavía no hay negocios cargados.</div>`; return; }
+  g.innerHTML = lista.map(n => `<article class="lamina" data-id="${esc(n.id)}">
+    <div class="foto">${n.img ? `<img src="${esc(n.img)}" alt="Web actual y propuesta de ${esc(n.nombre)}" loading="lazy">` : ""}</div>
+    <div class="cuerpo">
+      <div class="cab"><div><h3>${esc(n.nombre)}</h3><div class="lugar">${esc(n.ciudad)} · ${esc(n.rubro)}</div></div><div class="precio">USD ${esc(n.precio)}</div></div>
+      <p class="gancho"><b>Gancho del mail:</b> ${esc(n.gancho)}</p>
+      ${veredicto(n)}
+      <div class="acciones">
+        <a href="${url(n.demo)}" target="_blank" rel="noopener">Ver propuesta ↗</a>
+        <a href="${url(n.web_actual)}" target="_blank" rel="noopener">Su web hoy ↗</a>
+        <label class="estado">Estado <select id="estado-${esc(n.id)}" data-id="${esc(n.id)}">${ESTADOS.map(([k, t]) => `<option value="${k}"${(n.estado || "borrador") === k ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+      </div>
+    </div></article>`).join("");
+}
+
+document.getElementById("filtros").addEventListener("click", e => {
+  const b = e.target.closest("button[data-m]"); if (!b) return;
+  filtro = b.dataset.m; render();
+});
+document.getElementById("grilla").addEventListener("change", async e => {
+  const s = e.target.closest("select[data-id]"); if (!s || !db) return;
+  const aviso = document.getElementById("aviso");
+  try { await db.doc("negocios/" + s.dataset.id).update({ estado: s.value, actualizado: new Date().toISOString() }); aviso.hidden = true; }
+  catch (err) { aviso.textContent = "No se pudo guardar el estado (" + (err && err.code || "error") + "). Solo quien edita el panel puede cambiarlo."; aviso.hidden = false; }
+});
+
+(async () => {
+  const aviso = document.getElementById("aviso");
+  const timer = setTimeout(() => { aviso.textContent = "Los datos están tardando en llegar; puede que lo que ves no esté al día."; aviso.hidden = false; }, 10000);
+  db = await window.claude?.use?.("db");
+  if (!db) { clearTimeout(timer); document.getElementById("cargando").textContent = "Este panel necesita abrirse dentro de Claude para mostrar los negocios."; return; }
+  db.collection("negocios").onSnapshot(snap => {
+    negocios = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!snap.metadata.fromCache) { clearTimeout(timer); aviso.hidden = true; }
+    render();
+  }, err => { clearTimeout(timer); aviso.textContent = "No se pudieron leer los datos (" + err.code + ")."; aviso.hidden = false; });
+})();
+}
+</script>
