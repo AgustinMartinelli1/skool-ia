@@ -2,7 +2,7 @@
  {
   "rol": "portada",
   "archivo": "img/portada.jpg",
-  "alt": "Pastelitos de guayaba recién horneados",
+  "alt": "Freshly baked guava pastelitos",
   "autor": "Foto de su sitio actual",
   "licencia": "propia",
   "fuente": "https://sunsetbakerymiami.com"
@@ -10,7 +10,7 @@
  {
   "rol": "contenido",
   "archivo": "img/contenido.jpg",
-  "alt": "Bandeja de pastelitos de guayaba",
+  "alt": "A tray of guava pastelitos",
   "autor": "Foto de su sitio actual",
   "licencia": "propia",
   "fuente": "https://sunsetbakerymiami.com"
@@ -18,7 +18,7 @@
  {
   "rol": "ambiente",
   "archivo": "img/ambiente.jpg",
-  "alt": "El salón de Sunset Bakery & Cafe con su vitrina",
+  "alt": "Inside Sunset Bakery & Cafe, with its pastry display",
   "autor": "Foto de su sitio actual",
   "licencia": "propia",
   "fuente": "https://sunsetbakerymiami.com"

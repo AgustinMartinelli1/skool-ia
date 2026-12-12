@@ -1,33 +1,34 @@
 {
   "centro-odontologico-privado": {
     "veredicto": "MEJOR",
-    "estado_envio": "CON ARREGLOS",
+    "estado_envio": "LISTA PARA MANDAR",
     "puntos_actual": 40,
     "puntos_v1": 61,
     "puntos_v2": 77,
-    "puntos_por_eje_v2": {
+    "puntos_v3": 80,
+    "puntos_por_eje_v3": {
       "claridad": 13,
-      "imagenes": 12,
-      "toque_humano": 7,
-      "movimiento": 7,
+      "imagenes": 13,
+      "toque_humano": 8,
+      "movimiento": 6,
       "jerarquia": 8,
-      "tipografia": 8,
+      "tipografia": 7,
       "color": 7,
-      "confianza": 7,
+      "confianza": 9,
       "graficos": 4,
-      "tecnica": 4
+      "tecnica": 5
     },
     "razones": [
-      "Las fotos cambian la página: la portada (odontóloga conversando con un paciente) dice 'consultorio cálido' en un segundo; la v1 eran SVG genéricos y la web actual, fotos de banco con texto encimado y sin H1",
-      "Escena firma real: la frase 'Implantes, ortodoncia…' se ilumina palabra por palabra y abre a un zoom con la familia de tres generaciones; buena idea, pero en el celular hay un tramo de pantalla azul vacía antes de que aparezca la foto",
-      "Lo que la frena en 77: la foto de la escena no dice que es IA, la cortina deja una caja gris vacía en la captura de página completa y el botón flotante tapa texto"
+      "Ahora es SU sitio: logo real, historia desde 1991, 25 profesionales con matrícula, galería con fotos reales de la clínica y las 19 prepagas siempre a la vista. Confianza pasa de 7 a 9",
+      "Se resolvieron los cinco arreglos de la v2 (rótulo de la familia, zoom vacío, cortina, .flota sobre la portada, favicon) y la técnica queda limpia: 0 errores, LCP 88 ms, CLS 0",
+      "Llega justo a 80: el revelado de la foto de especialidades todavía muestra una caja gris vacía al scrollear, el bloque de prepagas se pega a 'Nuestra clínica' sin aire y la lista de 25 nombres en celular son dos pantallas de texto"
     ],
     "arreglos": [
-      "Rotular la tercera foto (img/ambiente.jpg, la de la escena zoom, la familia): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de .escena-zoom .wow-stage.",
-      "Zoom en celular (css/wow.css, [data-wow=\"zoom\"] dentro de @media (max-width:700px)): arranca con inset 26% y deja la .wow-stage azul vacía; bajar el inset inicial a ~12% o darle a .wow-stage la misma foto borrosa de fondo para que nunca se vea un bloque liso",
-      "Cortina ([data-wow=\"curtain\"] en .foto): el marco queda gris con el rótulo flotando hasta que entra en pantalla; poner la foto con opacidad 0,15 de base o empezar en inset(0 0 60% 0) para que no parezca una imagen rota",
-      ".flota (botón de llamada) pisa la bajada de la portada y el título 'Todas las especialidades': dejar padding-right:72px en .portada p y en los títulos de lista, o mostrar .flota recién después de pasar la portada",
-      "Favicon: el único error de consola es un 404 de /favicon.ico; sumar <link rel=\"icon\" href=\"data:,\"> (o el logo) en el <head>. Al subir a Netlify, confirmar que no volvió el sello 'Powered by Netlify' sobre .flota"
+      "Revelado de la foto de servicios (css/wow.css, [data-wow=\"curtain\"] dentro de .servicios .foto): arranca en clip-path inset(0 0 100% 0), la imagen tiene loading=\"lazy\" y se dispara recién con rootMargin -12%; en las capturas de celular y escritorio queda una caja lisa con solo el rótulo. Sacar loading=\"lazy\" de esa imagen, arrancar en inset(0 0 55% 0) (o poner la foto al 15 % de opacidad de base) y disparar antes con rootMargin \"0px 0px 15% 0px\" en seen() de js/wow.js. Es un revelado suave, no una escena fijada.",
+      "Aire entre secciones: 'Consultá por otras prepagas u obras sociales.' queda pegado al título 'Nuestra clínica' (celular y escritorio). Darle padding-top (el mismo de las demás secciones, ~72 px) a la sección de la galería.",
+      "Equipo en celular: 25 nombres en una columna son casi dos pantallas. Mostrar los 8 primeros y un botón 'Ver los 25 profesionales' (details/summary), o dos columnas compactas; en escritorio dejarlo como está.",
+      "'Fotos de su sitio actual' quedó debajo de la galería y arriba del título del equipo, como si fuera un antetítulo de 'Nuestro equipo'. Pasarlo como pie de la galería (debajo de las fotos, alineado y en gris) o sacarlo, ya que cada foto tiene su pie.",
+      "Color: el verde manzana del logo no aparece en ningún otro lado. Usarlo en un detalle (números del 'Por qué nos eligen' o el subrayado de 1991) para que la paleta salga del logo y no de la plantilla."
     ]
   },
   "gyj-odontologia": {
@@ -36,29 +37,30 @@
     "puntos_actual": 38,
     "puntos_v1": 60,
     "puntos_v2": 75,
-    "puntos_por_eje_v2": {
+    "puntos_v3": 77,
+    "puntos_por_eje_v3": {
       "claridad": 13,
-      "imagenes": 12,
+      "imagenes": 11,
       "toque_humano": 7,
       "movimiento": 6,
       "jerarquia": 8,
       "tipografia": 8,
-      "color": 7,
-      "confianza": 7,
-      "graficos": 3,
-      "tecnica": 4
+      "color": 6,
+      "confianza": 9,
+      "graficos": 4,
+      "tecnica": 5
     },
     "razones": [
-      "La web actual queda tapada por un popup de WhatsApp de media pantalla en cada scroll; la v2 tiene un solo protagonista ('Pedí tu turno' por WhatsApp) y fotos con personas reales del rubro",
-      "Las fotos son de lo mejor de las seis: consultorio con pared coral y plantas (se siente de barrio, no de cadena), odontóloga enseñando a cepillarse a una nena con su mamá: es exactamente 'atendemos a todas las edades'",
-      "Lo que la frena: los steps en celular dejan huecos grandes y repiten la foto de la portada, y sigue sin reseñas"
+      "Mejor que la v2 en confianza: las 64 obras sociales reales con buscador son exactamente lo que busca el paciente de GyJ, y el aviso de vista previa más el logo dejan claro de quién es",
+      "Se arreglaron la foto repetida, los steps vacíos, el rótulo de la recepción, el favicon y el flotante sobre la portada",
+      "No llega a 80: la foto de servicios aparece como caja gris vacía (con el rótulo de IA flotando), el logo es ilegible y no combina, y sigue sin reseñas"
     ],
     "arreglos": [
-      "Rotular la tercera foto (img/ambiente.jpg, la de la escena steps, la recepción): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de [data-wow=\"steps\"] .wow-media.",
-      "Steps en celular (section.visita-steps, [data-wow=\"steps\"] con @media max-width:760px): la foto fija de 46vh + pasos de 60vh dejan pantallas casi vacías y el paso 2 queda en gris al 35 %; en celular usar la lista simple de 3 pasos (como la v1) o bajar [data-step] a min-height:auto",
-      "No repetir img/portada.jpg en .wow-media de los steps: es la misma foto del arco de la portada; usar contenido o ambiente, o una cuarta foto",
-      "Sumar 2 o 3 reseñas reales de Google en #opiniones (hoy no hay ninguna) y sacar el círculo coral decorativo de .portada .arco si no aporta (es el adorno más 'plantilla' de la página)",
-      ".flota de WhatsApp pisa 'integral' en la bajada de la portada: padding-right en .portada p o mostrarla después de la portada; agregar favicon para el 404"
+      "Revelado de la foto de servicios (css/wow.css, [data-wow=\"curtain\"] dentro de .servicios .foto): arranca en clip-path inset(0 0 100% 0), la imagen tiene loading=\"lazy\" y se dispara recién con rootMargin -12%; en las capturas de celular y escritorio queda una caja lisa con solo el rótulo. Sacar loading=\"lazy\" de esa imagen, arrancar en inset(0 0 55% 0) (o poner la foto al 15 % de opacidad de base) y disparar antes con rootMargin \"0px 0px 15% 0px\" en seen() de js/wow.js. Es un revelado suave, no una escena fijada.",
+      "Logo (img.logo, height=46): el círculo azul no se lee a ese tamaño. Subirlo a 56–60 px y sumar al lado el texto 'GyJ Odontología' en la tipografía de la página, como hace COP; o pedirle al negocio el logo en versión horizontal.",
+      "Color de marca: el logo es azul y la página verde. Probar el azul del logo como color de acento (números de pasos, íconos de servicios) o pasar el verde a un azul petróleo; hoy parecen dos marcas distintas.",
+      "Sumar 2 o 3 reseñas reales de Google en una sección 'Lo que dicen nuestros pacientes' antes de 'Pedí tu turno' (COP, Sunset y 1 Auto Center ya las tienen; acá falta).",
+      "Lista de obras sociales en celular: son unas tres pantallas. Dejarla visible como pidió el usuario, pero fijar el buscador arriba de la lista mientras se scrollea dentro de la sección (position:sticky en el input) para que no haya que volver a subir."
     ]
   },
   "ortodoncia-rosario": {
@@ -67,29 +69,30 @@
     "puntos_actual": 36,
     "puntos_v1": 58,
     "puntos_v2": 70,
-    "puntos_por_eje_v2": {
-      "claridad": 13,
-      "imagenes": 9,
+    "puntos_v3": 73,
+    "puntos_por_eje_v3": {
+      "claridad": 12,
+      "imagenes": 12,
       "toque_humano": 6,
       "movimiento": 6,
-      "jerarquia": 8,
+      "jerarquia": 7,
       "tipografia": 8,
       "color": 7,
-      "confianza": 5,
+      "confianza": 6,
       "graficos": 4,
-      "tecnica": 4
+      "tecnica": 5
     },
     "razones": [
-      "La portada pegó: adolescente sonriendo con brackets, foto cálida y nítida; dice 'ortodoncia' sin leer nada. La web actual no tiene H1 ni botón y muestra contadores que se contradicen (122.980 y 143.000 pacientes)",
-      "La escena firma elige mal la foto: el zoom muestra una peatonal con una torre gótica y una catedral que no existen en Rosario. Es un lugar inventado, sin relación con la ortodoncia, y quien es de Rosario lo nota",
-      "Queda en el límite (70) por esa foto, el WhatsApp con característica 11 sin confirmar y la tercera foto sin rótulo de IA"
+      "Sube porque se fue el mayor error de la v2: la peatonal con catedral inventada. Ahora las tres fotos son del rubro (nena en el sillón, ortodoncista con un adolescente con brackets) y todas rotuladas",
+      "El enlace para pacientes actuales y el logo real la acercan al negocio de verdad",
+      "Sigue en CON ARREGLOS: el WhatsApp 11 5199-3558 sin confirmar, el botón principal queda debajo del pliegue en celular, la foto de servicios sale como caja vacía y no hay reseñas"
     ],
     "arreglos": [
-      "Cambiar img/ambiente.jpg de la .escena-zoom: sacar la peatonal inventada y poner una escena del consultorio (ortodoncista ajustando brackets a un chico, con la mamá al lado). Prompt propuesto y cotizado abajo",
-      "Rotular la tercera foto (img/ambiente.jpg, la de la escena zoom): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de .escena-zoom .wow-stage.",
-      "Confirmar con el negocio el WhatsApp 11 5199-3558 (característica de Buenos Aires para un consultorio de Rosario) antes de mandar; está en .flota, en el botón de la portada y en el formulario",
-      "La tarjeta 'Sáb' (.portada .google) tapa la boca y los brackets, que son justo el producto: moverla al borde inferior izquierdo, fuera de la cara",
-      "Zoom en celular con tramo azul vacío y cortina gris (mismos arreglos de css/wow.css que en el resto); .flota pisa 'turno' en la bajada; favicon 404"
+      "Confirmar con el negocio el 11 5199-3558 (característica de Buenos Aires para un consultorio de Rosario) antes de mandar: está en .flota, en la portada, en el bloque de turnos y en 'Dónde estamos'. Es lo único que puede hacer quedar mal la demo.",
+      "Portada en celular: con el texto centrado, la foto y el párrafo, el botón 'Escribinos por WhatsApp' queda cortado al pie de la primera pantalla. Subir los botones arriba de la foto o achicar la foto a ~38vh en @media (max-width:700px).",
+      "Revelado de la foto de servicios (css/wow.css, [data-wow=\"curtain\"] dentro de .servicios .foto): arranca en clip-path inset(0 0 100% 0), la imagen tiene loading=\"lazy\" y se dispara recién con rootMargin -12%; en las capturas de celular y escritorio queda una caja lisa con solo el rótulo. Sacar loading=\"lazy\" de esa imagen, arrancar en inset(0 0 55% 0) (o poner la foto al 15 % de opacidad de base) y disparar antes con rootMargin \"0px 0px 15% 0px\" en seen() de js/wow.js. Es un revelado suave, no una escena fijada.",
+      "Portada en escritorio: la foto es una franja ancha que en la primera pantalla solo muestra los ojos de la chica; usar la foto a la derecha del texto (como en COP y GyJ) o un recorte más alto con object-position en la sonrisa, que es el producto.",
+      "Sumar 2 o 3 reseñas reales de Google antes del bloque de turnos; es la única odontología de las tres sin ninguna prueba social."
     ]
   },
   "holiday-bakery": {
@@ -98,91 +101,94 @@
     "puntos_actual": null,
     "puntos_v1": 53,
     "puntos_v2": 77,
-    "puntos_por_eje_v2": {
+    "puntos_v3": 78,
+    "puntos_por_eje_v3": {
       "claridad": 13,
       "imagenes": 13,
       "toque_humano": 6,
       "movimiento": 6,
       "jerarquia": 8,
       "tipografia": 8,
-      "color": 8,
-      "confianza": 7,
+      "color": 7,
+      "confianza": 8,
       "graficos": 4,
-      "tecnica": 4
+      "tecnica": 5
     },
     "razones": [
-      "El salto más grande de las seis (+24): la v1 tenía un pan en SVG que parecía un fantasma; ahora la portada es una bandeja de pastelitos de guayaba y queso que da hambre, y hay fotos de la bandeja de catering en una oficina y del panadero sacando pan cubano",
-      "Se corrigió la contradicción de la v1 (sello 1975 contra 'desde 1999'): ahora todo dice 1999",
-      "La frenan los steps en celular (huecos y foto repetida), el texto de plantilla 'Así es tu primera visita' en una panadería y la falta de reseñas"
+      "Se resolvieron casi todos los arreglos de la v2: título de plantilla, foto repetida, steps vacíos, rótulo del panadero, favicon y flotante sobre la portada",
+      "El logo real le da carácter, pero es azul y naranja sobre una paleta bordó: suma identidad y resta coherencia",
+      "Se queda en 78: la foto de servicios sale como caja vacía, el horario del bloque de pedido sigue en una línea corrida (y solo con W 16th Ave) y no hay reseñas ni fotos propias"
     ],
     "arreglos": [
-      "Cambiar el título de section.visita 'Así es tu primera visita' por 'Cómo pedir tu bandeja' (en una panadería nadie hace 'primera visita'; se nota la plantilla)",
-      "Rotular la tercera foto (img/ambiente.jpg, la de la escena steps, el panadero): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de [data-wow=\"steps\"] .wow-media.",
-      "Steps en celular: la foto fija repite la portada (pastelitos) y deja pantallas casi vacías; en celular mostrar los 3 pasos en lista o bajar el min-height de [data-step]; usar la foto del panadero en el paso 3",
-      "Sumar 2 reseñas reales de Google y, si el cliente responde, reemplazar las fotos IA por fotos de sus productos (en panadería la foto real vende más que cualquier ilustrativa)",
-      "Ordenar el horario del bloque de pedido (hoy es una línea corrida de dos locales y dos horarios) en una lista por local; .flota tapa 'cariño' en la bajada; favicon 404"
+      "Revelado de la foto de servicios (css/wow.css, [data-wow=\"curtain\"] dentro de .servicios .foto): arranca en clip-path inset(0 0 100% 0), la imagen tiene loading=\"lazy\" y se dispara recién con rootMargin -12%; en las capturas de celular y escritorio queda una caja lisa con solo el rótulo. Sacar loading=\"lazy\" de esa imagen, arrancar en inset(0 0 55% 0) (o poner la foto al 15 % de opacidad de base) y disparar antes con rootMargin \"0px 0px 15% 0px\" en seen() de js/wow.js. Es un revelado suave, no una escena fijada.",
+      "Horario del bloque 'Pide tu bandeja': hoy dice 'W 16th Ave · lun a sáb 5:30 AM – 7 PM · W 16th Ave · domingo…' en una línea y omite Miami Lakes. Mostrar los dos locales en lista (como ya está en 'Dónde estamos') o poner 'Abierto todos los días desde las 5:30 AM' y remitir a Ubicación.",
+      "Sumar 2 o 3 reseñas reales de Google antes del pedido (las otras panaderías y el taller ya las tienen).",
+      "Pedirle al negocio fotos de sus bandejas y pastelitos y reemplazar las ilustrativas: en panadería la foto real vende más, como se ve en Sunset.",
+      "Color: llevar el azul del logo a un detalle (números de los pasos o el subrayado de 'desde 1999') para que logo y página parezcan la misma marca. En escritorio, correr el rótulo del panadero o la .flota para que no se tapen."
     ]
   },
   "sunset-bakery": {
     "veredicto": "MEJOR",
-    "estado_envio": "CON ARREGLOS",
+    "estado_envio": "LISTA PARA MANDAR",
     "puntos_actual": 61,
     "puntos_v1": 62,
     "puntos_v2": 74,
-    "puntos_por_eje_v2": {
+    "puntos_v3": 80,
+    "puntos_por_eje_v3": {
       "claridad": 13,
-      "imagenes": 10,
-      "toque_humano": 7,
-      "movimiento": 7,
+      "imagenes": 12,
+      "toque_humano": 8,
+      "movimiento": 6,
       "jerarquia": 8,
       "tipografia": 8,
-      "color": 8,
-      "confianza": 5,
+      "color": 7,
+      "confianza": 9,
       "graficos": 4,
-      "tecnica": 4
+      "tecnica": 5
     },
     "razones": [
-      "La v2 gana en claridad, jerarquía y técnica: la web actual pesa 48 MB, desborda en escritorio y repite diez botones rojos 'Order Now'; la v2 tiene un solo protagonista y un pedido armado",
-      "Pero el negocio YA tiene fotos reales y buenas de sus pastelitos, croquetas, ropa vieja y del local; reemplazarlas por fotos IA es un retroceso en verdad, y la mujer IA detrás del mostrador, justo después de 'Andy and Mich…', se lee como si fuera la dueña",
-      "El rótulo 'Imagen ilustrativa generada con IA' está en castellano en una página en inglés"
+      "El gran cambio es de verdad: usa las fotos reales del negocio y reseñas de su sitio (Kenneth, Joe, Juliette); la v2 las reemplazaba por IA. Confianza pasa de 5 a 9",
+      "Mantiene lo que la v2 ya hacía mejor que la web actual: un solo protagonista ('Order for your office or party'), 614 KB contra 48 MB y sin desborde",
+      "Llega a 80 con lo justo: la foto de servicios sale como caja rosa vacía, el logo es ilegible y la foto del salón es un panorámico de baja calidad"
     ],
     "arreglos": [
-      "Usar las fotos reales del negocio (pastelitos, croquetas, ropa vieja, el local) en .portada, .foto y la escena, con permiso del cliente, y dejar la IA solo donde no haya foto real",
-      "Escena zoom (img/ambiente.jpg): sacar la mujer IA de la parte de la historia de Andy y Mich o rotularla bien; el alt dice 'A couple behind the counter' y la foto muestra una sola persona. Corregirlo",
-      "Rótulo de las fotos en inglés en sitios con idioma 'en' ('Illustrative AI-generated image') en .credito y figcaption: lo resuelve generar.py según negocios/*.json → idioma",
-      "Rotular la tercera foto (img/ambiente.jpg, la de la escena zoom): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de .escena-zoom .wow-stage.",
-      "Zoom en celular con tramo bordó vacío y cortina rosa vacía (css/wow.css); .flota tapa 'and' en la bajada; favicon 404"
+      "Revelado de la foto de servicios (css/wow.css, [data-wow=\"curtain\"] dentro de .servicios .foto): arranca en clip-path inset(0 0 100% 0), la imagen tiene loading=\"lazy\" y se dispara recién con rootMargin -12%; en las capturas de celular y escritorio queda una caja lisa con solo el rótulo. Sacar loading=\"lazy\" de esa imagen, arrancar en inset(0 0 55% 0) (o poner la foto al 15 % de opacidad de base) y disparar antes con rootMargin \"0px 0px 15% 0px\" en seen() de js/wow.js. Es un revelado suave, no una escena fijada.",
+      "Alt en inglés en sitios/sunset-bakery/index.html: 'Bandeja de pastelitos de guayaba', 'El salón de Sunset Bakery & Cafe con su vitrina' y 'Pastelitos de guayaba recién horneados' (lo resuelve generar.py según idioma, como ya hace con los rótulos).",
+      "Logo (img.logo): el sello rojo a 46 px es un punto. Subirlo a 56–60 px y sumar 'Sunset Bakery & Cafe' en texto al lado, o pedir la versión horizontal.",
+      "Foto del salón (img/ambiente.jpg, banda): es un panorámico con distorsión y poca resolución; a ancho completo en escritorio se nota. Mostrarla en un contenedor de 1100 px máximo o usar otra foto del sitio (vitrina de pastelitos de cerca).",
+      "La .flota tapa el final del pie 'Photo from their curren…' en la banda en celular; correr el pie a la izquierda o subirlo."
     ]
   },
   "1-auto-center": {
     "veredicto": "MEJOR",
-    "estado_envio": "CON ARREGLOS",
+    "estado_envio": "LISTA PARA MANDAR",
     "puntos_actual": 51,
     "puntos_v1": 60,
     "puntos_v2": 74,
-    "puntos_por_eje_v2": {
-      "claridad": 13,
+    "puntos_v3": 81,
+    "puntos_por_eje_v3": {
+      "claridad": 14,
       "imagenes": 12,
-      "toque_humano": 7,
+      "toque_humano": 8,
       "movimiento": 6,
       "jerarquia": 8,
       "tipografia": 8,
       "color": 6,
-      "confianza": 6,
-      "graficos": 4,
-      "tecnica": 4
+      "confianza": 9,
+      "graficos": 5,
+      "tecnica": 5
     },
     "razones": [
-      "La web actual tiene contenido real (reseñas, garantía 36/36, ASE) pero en el celular la tapan cuatro flotantes ('Need help?', 'Text us', idioma, accesibilidad) y tiene 65 botones chicos; la v2 dice 'No surprises on the bill' con un mecánico explicando el presupuesto: promesa y prueba en la misma pantalla",
-      "Fotos del rubro bien elegidas: disco y caliper de freno con guantes y el taller con dos autos en elevador y palmeras de Miami",
-      "La frenan el rótulo de IA en castellano en una página en inglés, los steps en celular con huecos y un texto cortado por .flota"
+      "La mejor primera pantalla de las seis: 'No surprises on the bill.' + mecánico explicando el presupuesto + 264+ reseñas + sellos ASE/TechNet/RepairPal antes del primer scroll",
+      "Ahora tiene la prueba que tenía la web actual (reseñas con nombre, garantía 36/36, taller real) sin sus cuatro flotantes ni 65 botones chicos",
+      "Lo que la frena: la foto de servicios aparece como caja vacía (en escritorio un bloque gris entero), el logo se lee mal y el amarillo de la marca sigue sin usarse"
     ],
     "arreglos": [
-      "Rótulo de las fotos en inglés ('Illustrative AI-generated image') en .credito y figcaption: hoy dice 'Imagen ilustrativa generada con IA' en un sitio en inglés (generar.py, según idioma)",
-      "Rotular la tercera foto (img/ambiente.jpg, la de la escena steps, el taller): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de [data-wow=\"steps\"] .wow-media.",
-      "Steps en celular (section.visita-steps): pantallas vacías y foto de portada repetida en el paso 1; en celular usar lista o reducir [data-step] y no reusar img/portada.jpg",
-      ".flota tapa 'Monday to F…' en 'Two locations' y el borde del botón de portada: padding-right en el texto o mostrar .flota después de la portada",
-      "Color: el amarillo del logo solo aparece en una mancha detrás de la foto; usarlo en el sello 264+ o en los números de los pasos para que se sienta la marca. Favicon 404"
+      "Revelado de la foto de servicios (css/wow.css, [data-wow=\"curtain\"] dentro de .servicios .foto): arranca en clip-path inset(0 0 100% 0), la imagen tiene loading=\"lazy\" y se dispara recién con rootMargin -12%; en las capturas de celular y escritorio queda una caja lisa con solo el rótulo. Sacar loading=\"lazy\" de esa imagen, arrancar en inset(0 0 55% 0) (o poner la foto al 15 % de opacidad de base) y disparar antes con rootMargin \"0px 0px 15% 0px\" en seen() de js/wow.js. Es un revelado suave, no una escena fijada.",
+      "Logo (img.logo): a 46 px el '1 AUTO' es un escudo chico ilegible. Subirlo a 56–60 px o sumar '1 Auto Center' en texto al lado.",
+      "Color: el amarillo del logo solo aparece en la mancha detrás de la foto y en las comillas. Usarlo en los números de 'How it works' o en el '264+' para que se sienta la marca y no un negro genérico.",
+      "La garantía '3-year / 36,000-mile' se repite cuatro veces (bajada, chip, 'Fixed right the first time' y la frase grande). Dejarla en la frase grande y el chip; en la bajada hablar de las dos sedes o del español.",
+      "Revisar la foto real del taller en la banda: es oscura y con mucho ruido; subir un poco la exposición (filter: brightness(1.08)) o recortarla hacia los mecánicos."
     ]
   }
 }

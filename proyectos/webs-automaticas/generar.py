@@ -140,8 +140,14 @@ def css_de(n):
             ".visita-steps [data-step]{padding:0 4px}.visita-steps [data-step] .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;margin-bottom:12px}"
             ".visita-steps [data-step] h3{font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);line-height:1.1;margin-bottom:8px}"
             ".foto [data-wow=curtain] img{height:100%;object-fit:cover}"
+            "[data-wow=curtain]{clip-path:inset(0 0 38% 0)}[data-wow=curtain].is-in{clip-path:inset(0)}"
             ".sellos{display:flex;gap:14px;align-items:center;margin-top:18px}.sellos img{height:72px;width:auto}"
             ".marca .logo{height:46px;width:auto;max-width:190px;object-fit:contain;display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"
+            ".menu-movil{display:none;position:relative}.menu-movil summary{list-style:none;cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid var(--linea);border-radius:999px;min-height:44px;display:flex;align-items:center}"
+            ".menu-movil summary::-webkit-details-marker{display:none}.menu-movil div{position:absolute;right:0;top:calc(100% + 8px);background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:8px;display:grid;min-width:220px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);z-index:20}"
+            ".menu-movil div a{padding:12px 14px;border-radius:12px;color:var(--tinta);text-decoration:none;font-weight:600}@media(max-width:900px){.menu-movil{display:block}}"
+            "html,body{overflow-x:clip}nav[hidden]{display:none!important}@media(max-width:560px){.barra .wrap>.btn{display:none}.barra .wrap{gap:10px}}"
+            ".google,.agenda form,.menu-movil div,.barra.scrolled{box-shadow:none!important}.google{border:1px solid var(--linea)}"
             ".banda{padding:0}.banda figure{margin:0;position:relative;height:clamp(260px,52vw,620px);overflow:hidden}.banda img{width:100%;height:100%;object-fit:cover;display:block}"
             ".historia .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center}.anio{font-family:var(--disp);font-weight:700;font-size:clamp(64px,10vw,140px);line-height:.9;color:var(--verde);letter-spacing:-.04em}"
             ".htexto{font-size:clamp(19px,1.8vw,23px);line-height:1.5;max-width:58ch}.hfirma{margin-top:10px;color:var(--tinta-2);font-weight:600}"
@@ -154,6 +160,7 @@ def css_de(n):
             ".ya-paciente{margin-top:18px;font-size:15px}.ya-paciente a{color:inherit;font-weight:700}"
             "@media(max-width:600px){.historia .wrap{grid-template-columns:1fr}.lista-cob{columns:2;column-gap:16px}.lista-cob li{font-size:14px}.lista-eq{columns:1}}"
             "@media(max-width:900px){.sellos{order:99;justify-content:center;margin-top:20px}}"
+            "@media(max-width:1200px){.escena{padding:0!important}.escena .google{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:14px auto 0 0;width:max-content;max-width:calc(100% - 32px);z-index:2}}"
             "@media(max-width:700px){.visita-steps [data-wow=steps] .wow-media{top:64px;height:42vh}.visita-steps [data-step]{min-height:42vh}.frase{max-width:none}.escena-zoom{--len:150vh!important}}")
     if n.get("fuente") == "unbounded":
         css += "@media(max-width:600px){.portada h1{font-size:clamp(28px,8vw,40px)}.marca b{font-size:15px}.barra .btn{font-size:14px}}"
@@ -185,8 +192,12 @@ def generar(slug):
     marca_svg = (f'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="{n["paleta"]["marca"]}"/>'
                  f'<text x="16" y="21.5" text-anchor="middle" font-family={fam.replace(chr(34), chr(39))} font-weight="800" font-size="15" fill="{n["paleta"]["acento"]}">{e(n["corto"][0].upper())}</text></svg>')
 
-    marca_html = (f'<img class="logo" src="{e(n["logo"])}" alt="{e(n["nombre"])}" height="46"><span class="sr">{e(n["nombre"])}</span>' if n.get("logo")
+    marca_html = (f'<img class="logo" src="{e(n["logo"])}" alt="{e(n["nombre"])}" height="{n.get("logo_alto", 46)}" style="height:{n.get("logo_alto", 46)}px"><span class="sr">{e(n["nombre"])}</span>' if n.get("logo")
                   else f'{marca_svg}<span><b>{e(n["corto"])}</b><small>{e(n["sub"])}</small></span>')
+    menu_html = ""
+    if n.get("menu"):
+        lk = "".join(f'<a href="{e(h)}">{e(tx)}</a>' for tx, h in n["menu"])
+        menu_html = f'<nav aria-label="Secciones">{lk}</nav><details class="menu-movil"><summary>Menú</summary><div>{lk}</div></details>'
     def img(f, clase_w, alto, prio):
         if not f:
             return arte(n, alto > 950) if prio else mosaico(n)
@@ -199,8 +210,8 @@ def generar(slug):
     partes = []
     partes.append(f'<div class="aviso">{e(t["aviso"].format(n=n["nombre"], e=ESTUDIO["nombre"]))}</div>')
     partes.append(f'''<header class="barra"><div class="wrap">
-  <a class="marca" href="#">{marca_html}</a>
-  <nav aria-label="Secciones"><a href="#servicios">{t["nav"][0]}</a>{'<a href="#coberturas">Obras sociales</a>' if n.get("coberturas") else ''}{'<a href="#opiniones">' + t["nav"][1] + '</a>' if n["opiniones"] else ''}<a href="#ubicacion">{t["nav"][2]}</a></nav>
+  <a class="marca" href="#">{marca_html}</a>{menu_html}
+  {'' if n.get("menu") else ''}<nav aria-label="Secciones"{' hidden' if n.get("menu") else ''}><a href="#servicios">{t["nav"][0]}</a>{'<a href="#coberturas">Obras sociales</a>' if n.get("coberturas") else ''}{'<a href="#opiniones">' + t["nav"][1] + '</a>' if n["opiniones"] else ''}<a href="#ubicacion">{t["nav"][2]}</a></nav>
   <a class="btn verde" href="#cita">{wa_ico if c["modo"] == "whatsapp" else ""}{e(n.get("cta", t["cta"]))}</a>
 </div></header>''')
     datos = "".join(f"<li>{e(x)}</li>" for x in n["etiquetas"])
@@ -238,7 +249,7 @@ def generar(slug):
     if n.get("chips_extra"):
         extra = f'<p class="sub" style="margin-top:28px"><b>{e(n["chips_extra"]["titulo"])}</b></p><ul class="chips-extra">' + "".join(f"<li>{e(x)}</li>" for x in n["chips_extra"]["items"]) + "</ul>"
     partes.append(f'''<section class="servicios" id="servicios"><div class="wrap">
-  <figure class="foto"><div data-wow="curtain" style="height:100%">{img(contenido, 800, 1000, False)}</div>{'<figcaption>' + cred(contenido) + '</figcaption>' if contenido else ''}</figure>
+  <figure class="foto"><div data-wow="curtain" style="height:100%">{img(contenido, 800, 1000, False).replace(' loading="lazy"', '')}</div>{'<figcaption>' + cred(contenido) + '</figcaption>' if contenido else ''}</figure>
   <div><h2>{e(n["servicios_titulo"])}</h2><p class="sub">{e(n["servicios_sub"])}</p><ul class="lista">{servs}</ul>{extra}</div>
 </div></section>''')
     if n.get("coberturas"):
@@ -274,7 +285,7 @@ def generar(slug):
         fs.append(f'<fieldset><legend>{e(leyenda)}</legend><div class="chips">{chips}</div></fieldset>')
     te = n.get("turnos_existentes")
     extra_agenda = f'<p class="ya-paciente">{e(te["texto"])} <a href="{e(te["link"])}" target="_blank" rel="noopener">{e(te["boton"])} ↗</a></p>' if te else ""
-    horario_corto = " · ".join(f"{a} {b}" for a, b in n["horario"][:2])
+    horario_corto = n.get("horario_corto") or " · ".join(f"{a} {b}" for a, b in n["horario"][:2])
     partes.append(f'''<section class="agenda" id="cita"><div class="wrap">
   <div><h2>{e(n["form"]["titulo"])}</h2><p class="sub">{e(n["form"]["sub"])}</p>
     <ul class="contacto"><li>{e(horario_corto)}</li><li><a href="tel:{e(c["tel"])}">{e(c["tel_ver"])}</a></li></ul>{extra_agenda}</div>
@@ -311,6 +322,10 @@ document.getElementById('form-cita').addEventListener('submit', function (ev) {{
   txt = txt.replace(/\\s*(soy|I'm)\\s*\\./, '').replace('{{nombre}}', '');
   location.href = {destino_js};
 }});
+if ('IntersectionObserver' in window) {{
+  var ob = new IntersectionObserver(function (es) {{ es.forEach(function (x) {{ if (x.isIntersecting) {{ x.target.classList.add('is-in'); ob.unobserve(x.target); }} }}); }}, {{ rootMargin: '0px 0px 20% 0px' }});
+  document.querySelectorAll('[data-wow=curtain]').forEach(function (el) {{ ob.observe(el); }});
+}} else document.querySelectorAll('[data-wow=curtain]').forEach(function (el) {{ el.classList.add('is-in'); }});
 var bc = document.getElementById('buscar-cobertura');
 if (bc) bc.addEventListener('input', function () {{
   var q = this.value.trim().toLowerCase();

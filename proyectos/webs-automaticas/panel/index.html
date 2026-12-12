@@ -92,7 +92,7 @@ function cifras() {
     [cuenta("enviado") + cuenta("respondio") + cuenta("vendido"), "mails enviados"],
     ["USD " + vendido.toLocaleString("es-AR"), "vendido"],
     ["USD " + potencial.toLocaleString("es-AR"), "en juego"],
-    [media == null ? "—" : (media > 0 ? "+" : "") + media.toFixed(1), "puntos de diseño vs. su web actual"]
+    [media == null ? "—" : (media > 0 ? "+" : "") + Math.round(media), "puntos de diseño (sobre 100) vs. su web actual"]
   ].map(([n, t]) => `<div class="cifra"><div class="num">${esc(n)}</div><span>${esc(t)}</span></div>`).join("");
   const total = negocios.length || 1;
   document.getElementById("embudo").innerHTML = ESTADOS.map(([k, , c]) => `<i style="width:${cuenta(k) / total * 100}%;background:${c}"></i>`).join("");
@@ -108,9 +108,9 @@ function filtros() {
 function veredicto(n) {
   if (!n.veredicto) return `<div class="veredicto"><span class="chip" style="color:var(--muted)">Revisión en curso</span><span>El director de arte todavía no la evaluó.</span></div>`;
   const c = VER[n.veredicto] || "var(--muted)";
-  const fila = (t, v, col) => v == null ? "" : `<div><span>${t}</span><s style="width:${Math.max(4, v * 10)}%;background:${col}"></s><span class="puntajes">${(+v).toFixed(1)}</span></div>`;
+  const fila = (t, v, col) => v == null ? "" : `<div><span>${t}</span><s style="width:${Math.max(4, +v)}%;background:${col}"></s><span class="puntajes">${Math.round(+v)}</span></div>`;
   return `<div class="veredicto"><span class="chip" style="color:${c}">${esc(n.veredicto)}</span><span>${esc((n.razones || [])[0] || "")}</span>
-    <div class="barra">${fila("Su web hoy", n.puntaje_anterior, "var(--muted)")}${fila("Propuesta", n.puntaje_nueva, "var(--blue)")}</div></div>
+    <div class="barra">${fila("Su web hoy", n.puntaje_anterior, "var(--muted)")}${fila("Propuesta", n.puntaje_nueva, "var(--blue)")}</div>${n.estado_envio ? `<span style="grid-column:1/-1;font-size:13px;font-weight:600">Sobre 100 · ${esc(n.estado_envio)}</span>` : ""}</div>
     ${n.nota ? `<p style="margin:0;font-size:13px;color:var(--muted)">${esc(n.nota)}</p>` : ""}
     ${(n.arreglos || []).length ? `<details><summary style="cursor:pointer;font-size:14px;font-weight:600">Pendiente (${n.arreglos.length})</summary><ol class="arreglos">${n.arreglos.map(a => `<li>${esc(a)}</li>`).join("")}</ol></details>` : ""}`;
 }

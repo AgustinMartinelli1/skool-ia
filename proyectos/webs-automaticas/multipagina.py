@@ -1,0 +1,123 @@
+"""Páginas internas de un sitio (además del inicio que arma generar.py), con el mismo diseño.
+
+Uso: python multipagina.py <slug>      → sitios/<slug>/<pagina>.html para cada entrada de "paginas" en el JSON
+Tipos de sección: cabecera, texto, especialidades, equipo, galeria, coberturas, articulos, cta.
+Todo el contenido sale del JSON del negocio (tomado de su sitio actual): nada inventado.
+"""
+import json, re, sys
+from pathlib import Path
+
+import generar as G
+
+AQUI = Path(__file__).resolve().parent
+e = G.e
+
+def resumir(texto, maximo=330):
+    """Las primeras oraciones del texto del propio negocio, hasta ~maximo caracteres."""
+    oraciones = re.split(r"(?<=[.!?])\s+", texto.strip())
+    salida = ""
+    for o in oraciones:
+        if len(salida) + len(o) > maximo and salida:
+            break
+        salida += (" " if salida else "") + o
+    return salida
+
+def cabecera(n, menu, actual):
+    c = n["contacto"]
+    links = "".join(f'<a href="{e(h)}"{" aria-current=page" if h == actual else ""}>{e(t)}</a>' for t, h in menu)
+    logo = (f'<img class="logo" src="img/logo.png" alt="{e(n["nombre"])}" style="height:{n.get("logo_alto", 46)}px">'
+            if n.get("logo") else f'<b>{e(n["corto"])}</b>')
+    return f'''<div class="aviso">{e(G.TXT[n["idioma"]]["aviso"].format(n=n["nombre"], e=G.ESTUDIO["nombre"]))}</div>
+<header class="barra"><div class="wrap">
+  <a class="marca" href="index.html">{logo}</a>
+  <nav aria-label="Secciones">{links}</nav>
+  <details class="menu-movil"><summary>Menú</summary><div>{links}</div></details>
+  <a class="btn verde" href="index.html#cita">{e(n.get("cta", G.TXT[n["idioma"]]["cta"]))}</a>
+</div></header>'''
+
+def seccion(tipo, d, n):
+    if tipo == "cabecera":
+        return (f'<section class="pcab"><div class="wrap"><h1>{e(d["titulo"])}</h1>'
+                f'<p class="bajada">{e(d["bajada"])}</p></div></section>')
+    if tipo == "texto":
+        ps = "".join(f"<p>{e(p)}</p>" for p in d["parrafos"])
+        return f'<section class="ptexto"><div class="wrap"><h2>{e(d["titulo"])}</h2><div class="cols">{ps}</div></div></section>'
+    if tipo == "especialidades":
+        items = "".join(
+            f'<article class="esp" id="{e(x["id"])}">{G.svg_icono(x["icono"])}<div><h3>{e(x["nombre"])}</h3><p>{e(x["texto"])}</p>'
+            f'<a class="mas" href="index.html#cita">Pedí turno para {e(x["nombre"].lower())} →</a></div></article>' for x in d["items"])
+        indice = "".join(f'<a href="#{e(x["id"])}">{e(x["nombre"])}</a>' for x in d["items"])
+        return f'<section class="pesp"><div class="wrap"><nav class="indice" aria-label="Especialidades">{indice}</nav><div class="lista-esp">{items}</div></div></section>'
+    if tipo == "equipo":
+        dirs = "".join(f'<li><b>{e(x)}</b></li>' for x in d.get("directores", []))
+        lista = "".join(f"<li>{e(x)}</li>" for x in d["items"])
+        return (f'<section class="equipo"><div class="wrap"><h2>{e(d["titulo"])}</h2>'
+                + (f'<p class="sub">Dirección</p><ul class="dirs">{dirs}</ul>' if dirs else "")
+                + f'<ul class="lista-eq">{lista}</ul></div></section>')
+    if tipo == "galeria":
+        figs = "".join(f'<figure><img src="{e(a)}" alt="{e(b)}" loading="lazy"><figcaption>{e(b)}</figcaption></figure>' for a, b in d["items"])
+        return f'<section class="galeria"><div class="wrap"><h2>{e(d["titulo"])}</h2><div class="grilla-g">{figs}</div><p class="sub">{e(d.get("fuente", ""))}</p></div></section>'
+    if tipo == "coberturas":
+        items = "".join(f"<li>{e(x)}</li>" for x in d["items"])
+        return f'<section class="coberturas"><div class="wrap"><h2>{e(d["titulo"])}</h2><ul class="lista-cob">{items}</ul><p class="sub">{e(d.get("nota", ""))}</p></div></section>'
+    if tipo == "articulos":
+        arts = "".join(f'<details class="art"><summary><h3>{e(a["titulo"])}</h3><p>{e(resumir(a["texto"], 220))}</p><span class="leer">Leer completo</span></summary>'
+                       f'<div class="cuerpo-art">' + "".join(f"<p>{e(p)}</p>" for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])", a["texto"]) if p) + '</div></details>'
+                       for a in d["items"])
+        return f'<section class="particulos"><div class="wrap">{arts}</div></section>'
+    if tipo == "cta":
+        return (f'<section class="pcta"><div class="wrap"><h2>{e(d["titulo"])}</h2><p>{e(d["texto"])}</p>'
+                f'<a class="btn verde" href="index.html#cita">{e(d["boton"])}</a></div></section>')
+    raise ValueError(tipo)
+
+CSS_EXTRA = (
+    ".barra nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}"
+    ".menu-movil{display:none;position:relative}.menu-movil summary{list-style:none;cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid var(--linea);border-radius:999px;min-height:44px;display:flex;align-items:center}"
+    ".menu-movil summary::-webkit-details-marker{display:none}.menu-movil div{position:absolute;right:0;top:calc(100% + 8px);background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:8px;display:grid;min-width:220px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);z-index:20}"
+    ".menu-movil div a{padding:12px 14px;border-radius:12px;color:var(--tinta);text-decoration:none;font-weight:600}.menu-movil div a:hover{background:var(--salvia)}"
+    "@media(max-width:900px){.menu-movil{display:block}}"
+    ".pcab{padding:clamp(48px,8vw,104px) 20px clamp(24px,4vw,48px)}.pcab h1{font-family:var(--disp);font-size:clamp(38px,5.4vw,66px);line-height:1;letter-spacing:-.03em;max-width:18ch;color:var(--tinta)}"
+    ".pcab .bajada{margin-top:18px;max-width:60ch;font-size:clamp(17px,1.5vw,20px);color:var(--tinta-2)}"
+    ".ptexto .cols{columns:2 320px;column-gap:40px;margin-top:20px}.ptexto p{margin-bottom:14px;break-inside:avoid}"
+    ".pesp .wrap{display:grid;grid-template-columns:240px 1fr;gap:clamp(24px,4vw,64px);align-items:start}"
+    ".indice{position:sticky;top:96px;display:grid;gap:2px;border-left:2px solid var(--linea);padding-left:14px}.indice a{color:var(--tinta-2);text-decoration:none;padding:6px 0;font-size:15px}.indice a:hover{color:var(--verde)}"
+    ".esp{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:28px 0;border-top:1px solid var(--linea);scroll-margin-top:100px}"
+    ".esp svg{width:40px;height:40px;color:var(--verde)}.esp h3{font-family:var(--disp);font-size:clamp(22px,2.2vw,28px);margin-bottom:8px}.esp p{max-width:68ch;color:var(--tinta-2)}"
+    ".esp .mas{display:inline-block;margin-top:12px;font-weight:700;color:var(--verde);text-decoration:none;min-height:44px;padding-top:10px}"
+    "@media(max-width:900px){.pesp .wrap{grid-template-columns:1fr}.indice{position:static;border-left:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.indice a{border:1px solid var(--linea);border-radius:999px;padding:8px 12px;background:var(--papel)}}"
+    ".dirs{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 24px}.dirs li{background:var(--verde);color:#fff;border-radius:999px;padding:8px 16px}"
+    ".art{border-top:1px solid var(--linea);padding:22px 0}.art summary{list-style:none;cursor:pointer}.art summary::-webkit-details-marker{display:none}"
+    ".art h3{font-family:var(--disp);font-size:clamp(21px,2vw,26px);margin-bottom:6px}.art summary p{color:var(--tinta-2);max-width:70ch}"
+    ".art .leer{display:inline-block;margin-top:10px;font-weight:700;color:var(--verde)}.art[open] .leer{display:none}.cuerpo-art{max-width:70ch;margin-top:14px}.cuerpo-art p{margin-bottom:12px}"
+    ".pcta{background:var(--verde);color:#fff;text-align:center}.pcta h2{font-family:var(--disp);font-size:clamp(28px,3.6vw,44px)}.pcta p{margin:10px auto 22px;max-width:52ch;opacity:.92}"
+    ".pcta .btn{background:#fff;color:var(--verde)}"
+    "section{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}"
+)
+
+def pagina(n, menu, p):
+    cuerpo = "".join(seccion(t, d, n) for t, d in p["secciones"])
+    c = n["contacto"]
+    return f'''<!DOCTYPE html>
+<html lang="{"en" if n["idioma"] == "en" else "es"}" data-portada="{n["variantes"]["portada"]}" data-razones="{n["variantes"]["razones"]}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(p["titulo"])} · {e(n["nombre"])}</title>
+<meta name="description" content="{e(p["descripcion"])}"><meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/{G.FUENTES[n.get("fuente","bricolage")][1]}" as="font" type="font/woff2" crossorigin>
+<style>{G.css_de(n)}{CSS_EXTRA}</style></head>
+<body>{G.sprite()}
+{cabecera(n, menu, p["archivo"])}
+<main>{cuerpo}</main>
+<footer><div class="wrap"><span>{e(n["nombre"])} · {e(" · ".join(n["direccion"]))} · <a href="tel:{e(c["tel"])}" style="color:inherit">{e(c["tel_ver"])}</a></span>
+<span>{e(G.TXT[n["idioma"]]["pie"].format(e=G.ESTUDIO["nombre"]))}</span></div></footer>
+</body></html>'''
+
+def main(slug):
+    n = json.loads((AQUI / "negocios" / f"{slug}.json").read_text(encoding="utf-8"))
+    menu = n["menu"]
+    for p in n.get("paginas", []):
+        (AQUI / "sitios" / slug / p["archivo"]).write_text(pagina(n, menu, p), encoding="utf-8")
+        print(f"  ✓ {slug}/{p['archivo']}")
+
+if __name__ == "__main__":
+    for s in sys.argv[1:]:
+        main(s)

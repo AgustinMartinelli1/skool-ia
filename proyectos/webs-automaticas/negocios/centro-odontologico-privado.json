@@ -257,5 +257,342 @@
    ]
   ]
  },
- "logo": "img/logo.png"
+ "logo": "img/logo.png",
+ "menu": [
+  [
+   "Inicio",
+   "index.html"
+  ],
+  [
+   "Especialidades",
+   "especialidades.html"
+  ],
+  [
+   "Equipo",
+   "equipo.html"
+  ],
+  [
+   "Nosotros",
+   "nosotros.html"
+  ],
+  [
+   "Consejos",
+   "consejos.html"
+  ],
+  [
+   "Turnos",
+   "index.html#cita"
+  ]
+ ],
+ "paginas": [
+  {
+   "archivo": "especialidades.html",
+   "titulo": "Especialidades",
+   "descripcion": "Las 11 especialidades odontológicas del Centro Odontológico Privado de Rosario.",
+   "secciones": [
+    [
+     "cabecera",
+     {
+      "titulo": "Once especialidades en un mismo lugar",
+      "bajada": "Contar con especialistas en cada disciplina permite atenderte en un mismo espacio, sin trasladarte a consultorios distantes, y facilita las interconsultas para un tratamiento integral. También toda la familia puede atenderse acá."
+     }
+    ],
+    [
+     "especialidades",
+     {
+      "items": [
+       {
+        "id": "cirugia-bucal",
+        "nombre": "Cirugía bucal",
+        "icono": "escudo",
+        "texto": "Dentro de la cirugía bucal, los tratamientos más frecuentes son las extracciones dentarias, y en la actualidad, dada la gran cantidad de posibilidades de tratamiento que existen para evitar perder una pieza, las extracciones más frecuentes son las de dientes retenidos. Los dientes retenidos son dientes que no han erupcionado durante el periodo normal en que deben hacerlo y permanecen dentro del hueso, parcial o totalmente."
+       },
+       {
+        "id": "cirugia-maxilofacial-ortognatica",
+        "nombre": "Cirugía maxilofacial (ortognática)",
+        "icono": "mandibula",
+        "texto": "Los problemas graves en la forma y la ubicación de los maxilares no podrán corregirse totalmente con tratamientos realizados durante el crecimiento, y habrá que solucionarlos una vez que se haya completado dicho crecimiento mediante un tratamiento que incluye la ortodoncia y la cirugía de los maxilares (cirugía ortognática)."
+       },
+       {
+        "id": "endodoncia",
+        "nombre": "Endodoncia",
+        "icono": "diente",
+        "texto": "Cuando la enfermedad de la caries se profundiza dentro de la estructura del diente y llega hasta la pulpa, que es el órgano que contiene vasos y nervios, comienza el dolor que en etapas avanzadas puede ser insoportable."
+       },
+       {
+        "id": "estetica-dental",
+        "nombre": "Estética Dental",
+        "icono": "estrella",
+        "texto": "Cada vez son más los pacientes que quieren una sonrisa perfecta! Una sonrisa atractiva destaca a quien la lleva. Al fin y al cabo, la posibilidad de reconocer una sonrisa ideal está en la experiencia emocional que tenemos cuando nos miramos al espejo."
+       },
+       {
+        "id": "implantes-y-rehabilitacion",
+        "nombre": "Implantes y Rehabilitación",
+        "icono": "implante",
+        "texto": "Un implante dental es una raíz dental artificial, de titanio, que se coloca quirúrgicamente en el hueso maxilar para dar soporte a una prótesis dental. Los implantes son una opción ideal para personas sanas que han perdido uno o más dientes por enfermedad periodontal, caries, trauma, u otra razón. Después de la pérdida de la pieza dentaría, el implante puede ser colocado sobre el hueso remanente existente."
+       },
+       {
+        "id": "odontologia-integral",
+        "nombre": "Odontología integral",
+        "icono": "diente",
+        "texto": "La Odontología Integral (General o Restauradora) es la encargada de solucionar los problemas primarios que presentan los dientes y otras estructuras relacionadas. En la mayoría de los casos es el contacto inicial que tiene el paciente con el profesional de la Odontología, quien realizará un diagnóstico integral de la boca del paciente, acompañando el examen clínico con una radiografía panorámica en la mayoría de los casos."
+       },
+       {
+        "id": "odontopediatria",
+        "nombre": "Odontopediatría",
+        "icono": "nene",
+        "texto": "Mantener saludables los dientes de nuestros niños es importante para la prevención del dolor y la infección y también para permitirles alimentarse adecuadamente. Los dientes de leche son también indispensables para mantener el espacio de los dientes permanentes que tienen que erupcionar. Cuándo es aconsejable realizar la primera visita al odontopediatra? Una vez que ha finalizado la erupción de los dientes de leche, aproximadamente a los 2 años."
+       },
+       {
+        "id": "ortodoncia-y-ortopedia",
+        "nombre": "Ortodoncia y Ortopedia",
+        "icono": "brackets",
+        "texto": "Son las especialidades que se ocupan del diagnóstico, prevención y tratamiento de problemas causados por el mal desarrollo de los maxilares y mal posicionamiento de los dientes. Tiene como objetivo lograr una correcta función de la boca y una adecuada estética, tanto dentaria como facial. Actualmente tener una buena sonrisa es sinónimo de salud y bienestar social."
+       },
+       {
+        "id": "periodoncia",
+        "nombre": "Periodoncia",
+        "icono": "encia",
+        "texto": "La Periodoncia es la especialidad de la odontología que se encarga de cuidar y cuando es necesario, tratar las encías y tejidos de soporte dentario. Este soporte está dado por el hueso que rodea las raíces dentarias y por un tejido que une ambos elementos, denominado ligamento periodontal."
+       },
+       {
+        "id": "protesis-dentales",
+        "nombre": "Prótesis dentales",
+        "icono": "implante",
+        "texto": "Las prótesis dentales son piezas que se confeccionan para sustituir dientes ausentes. Con ello, hablamos de REHABILITAR una boca. Sea cual sea el tipo de rehabilitación necesaria, tanto removible como fija, le ofreceremos la mejor opción posible en función de cada caso."
+       },
+       {
+        "id": "trastornos-de-la-atm",
+        "nombre": "Trastornos de la ATM",
+        "icono": "mandibula",
+        "texto": "La articulación témporo mandibular (ATM) es una articulación que conecta la mandíbula con el cráneo y es la responsable de todos los movimientos que realizamos con la boca: hablar, comer, tragar, entre otros. La disfunción témporo mandibular (DTM) se produce cuando hay una alteración del normal funcionamiento de la ATM."
+       }
+      ]
+     }
+    ],
+    [
+     "cta",
+     {
+      "titulo": "¿Querés un turno?",
+      "texto": "Contanos qué especialidad necesitás y cuándo te queda bien. Te respondemos para confirmar.",
+      "boton": "Pedí tu turno"
+     }
+    ]
+   ]
+  },
+  {
+   "archivo": "equipo.html",
+   "titulo": "Equipo",
+   "descripcion": "Los profesionales del Centro Odontológico Privado, con su matrícula.",
+   "secciones": [
+    [
+     "cabecera",
+     {
+      "titulo": "25 profesionales, todos con su matrícula",
+      "bajada": "Especialistas en cada disciplina, trabajando juntos en el mismo centro."
+     }
+    ],
+    [
+     "equipo",
+     {
+      "titulo": "Nuestro equipo",
+      "directores": [
+       "Dra. Elisa Tuber",
+       "Dr. Gustavo Gregoret"
+      ],
+      "items": [
+       "Dr. Alejandro Montes · Mat. 5581/02",
+       "Dr. Alejo Estrada · Mat. 995/01",
+       "Dr. Darío Carrio · Mat. 3273/02",
+       "Dr. Diego Ferreyra · Mat. 4789/02",
+       "Dr. Felipe Gonzalez · Mat. 6036/02",
+       "Dr. Fernando Muñoz · Mat. 3931/02",
+       "Dr. Gustavo Garabelli · Mat. 2945/02",
+       "Dr. Gustavo Gregoret · Mat. 3926/02",
+       "Dr. Jose Galleano · Mat. 3146/02",
+       "Dr. Luca Garabelli · Mat. 6225/02",
+       "Dr. Rubén Bianchi · Mat. 3575/02",
+       "Dr. Sebastián Santoni · Mat. 4098/02",
+       "Dra. Analia Sanchez · Mat. 4728/02",
+       "Dra. Andrea Guglielmett · Mat. 3681/02",
+       "Dra. Clara Moisman · Mat. 3679/02",
+       "Dra. Elisa Tuber · Mat. 1938/02",
+       "Dra. Fabiana Gondou · Mat. 3191/02",
+       "Dra. Laura Poza · Mat. 4760/02",
+       "Dra. Mariana Chiavon · Mat. 2840/02",
+       "Dra. Marianella Barroso · Mat. 5451/02",
+       "Dra. Natalia Villanueva · Mat. 5798/02",
+       "Dra. Patricia Orsi · Mat. 3248/02",
+       "Dra. Paula Gatti · Mat. 6033/02",
+       "Dra. Verónica Lucero · Mat. 4134/02",
+       "Dra. Virginia Ferreyra · Mat. 3867/02"
+      ]
+     }
+    ],
+    [
+     "cta",
+     {
+      "titulo": "¿Querés un turno?",
+      "texto": "Contanos qué especialidad necesitás y cuándo te queda bien. Te respondemos para confirmar.",
+      "boton": "Pedí tu turno"
+     }
+    ]
+   ]
+  },
+  {
+   "archivo": "nosotros.html",
+   "titulo": "Nosotros",
+   "descripcion": "La historia del Centro Odontológico Privado, en Rosario desde 1991.",
+   "secciones": [
+    [
+     "cabecera",
+     {
+      "titulo": "En Rosario desde 1991",
+      "bajada": "Nacimos con el objetivo de brindar una odontología de excelencia y, como en las grandes ciudades del mundo, reunir todas las especialidades en un mismo centro."
+     }
+    ],
+    [
+     "texto",
+     {
+      "titulo": "Todo lo que necesitás, en un mismo lugar",
+      "parrafos": [
+       "Tener todas las especialidades juntas facilita el trabajo interdisciplinario: los profesionales se consultan entre sí y arman un plan para toda tu boca.",
+       "Para vos significa comodidad y ahorro de tiempo: diagnóstico y tratamiento de forma ágil, sin ir de un consultorio a otro.",
+       "El centro está dirigido por la Dra. Elisa Tuber y el Dr. Gustavo Gregoret."
+      ]
+     }
+    ],
+    [
+     "galeria",
+     {
+      "titulo": "Nuestra clínica",
+      "fuente": "Fotos de su sitio actual",
+      "items": [
+       [
+        "img/clinica-0.jpg",
+        "Sala de espera"
+       ],
+       [
+        "img/clinica-1.jpg",
+        "Consultorio"
+       ],
+       [
+        "img/clinica-2.jpg",
+        "Consultorio de ortodoncia"
+       ],
+       [
+        "img/clinica-5.jpg",
+        "Sala de espera"
+       ]
+      ]
+     }
+    ],
+    [
+     "coberturas",
+     {
+      "titulo": "Prepagas con las que trabajamos",
+      "items": [
+       "Swiss Medical",
+       "OSDE",
+       "OMINT",
+       "Medicus",
+       "ACA Salud",
+       "Galeno",
+       "Caja Forense",
+       "Federada Salud",
+       "Ciencias Económicas",
+       "Universidad",
+       "Jerárquicos Salud",
+       "Sancor",
+       "Medifé",
+       "OSPAC",
+       "Prensa",
+       "Prevención Salud",
+       "AMR",
+       "OSSEG",
+       "IAPOS"
+      ],
+      "nota": "Consultá por otras prepagas u obras sociales."
+     }
+    ],
+    [
+     "cta",
+     {
+      "titulo": "¿Querés un turno?",
+      "texto": "Contanos qué especialidad necesitás y cuándo te queda bien. Te respondemos para confirmar.",
+      "boton": "Pedí tu turno"
+     }
+    ]
+   ]
+  },
+  {
+   "archivo": "consejos.html",
+   "titulo": "Consejos",
+   "descripcion": "Consejos de salud bucal del equipo del Centro Odontológico Privado.",
+   "secciones": [
+    [
+     "cabecera",
+     {
+      "titulo": "Consejos y novedades",
+      "bajada": "Notas del equipo sobre salud bucal: para chicos, para el embarazo, para mayores, ortodoncia y más."
+     }
+    ],
+    [
+     "articulos",
+     {
+      "items": [
+       {
+        "url": "novedad/189/Higiene-de-la-ortodoncia.html",
+        "titulo": "Higiene de la ortodoncia",
+        "texto": "El éxito del tratamiento también depende de la higiene de tus dientes y encías. La corrección de los dientes se realiza no solamente por motivos estéticos, los dientes torcidos ocasionan un desgaste desparejo de las superficies dentarias, o también problemas de mandíbula, que pueden llegar a generar complicaciones a lo largo de la vida. También pueden dificultar la limpieza, haciéndolos más propensos a la caries y la periodontitis. La duración del tratamiento oscila entre 18 y 30 meses en niños y más en adultos."
+       },
+       {
+        "url": "novedad/190/Embarazo-salud-bucal.html",
+        "titulo": "Embarazo y salud bucal",
+        "texto": "Los cambios hormonales que experimenta el organismo durante el embarazo pueden aumentar el riesgo de desarrollar enfermedades gingivales. El embarazo provoca fluctuaciones hormonales que pueden sensibilizar las encías haciéndolas más vulnerables a la placa bacteriana. Si se presentan indicios de enfermedad gingival, estos pueden empeorar durante el embarazo. Se ha comprobado que alrededor del 70% de las embarazadas padecen alguna enfermedad gigival. Se debería realizar una consulta con el odontólogo si se observan los siguientes síntomas: - Las encías sangran con el cepillado o la limpieza interdental."
+       },
+       {
+        "url": "novedad/191/Higiene-oral-para-ninos.html",
+        "titulo": "Higiene oral para niños",
+        "texto": "Es muy importante despertar en el niño la motivación y el entusiasmo por el cuidado de los dientes. Elogiando su conducta cada vez que se cepille los dientes. Los primeros en aparecer suelen ser los cuatro incisivos, entre los 6 meses y el año de edad. La aparición de estos dientes lleva aparejado dolor y sensibilidad en las encías. Alrededor de los 3 años de edad la mayoría ya tiene la dentadura completa (20 dientes). Estos son muy importantes, ya que ocupan el lugar de los definitivos, si uno se pierde el definitivo podría salir torcido."
+       },
+       {
+        "url": "novedad/192/Salud-oral-en-mayores.html",
+        "titulo": "Salud oral en mayores",
+        "texto": "Una de cada seis personas mayores de 65 años padece de hipertensión arterial, esta aumenta el riesgo de ataques al corazón o de accidentes cerebro-vasculares. La presión arterial alta se debe al estrechamiento de las arterias que regulan el flujo sanguíneo del organismo, haciendo que el corazón se esfuerce más para bombear sangre, aumentando la presión de los vasos sanguíneos. El 90-95% de los casos corresponde a una hipertensión primaria o esencial, los factores de riesgo son: antecedentes familiares, consumo elevado de sal, inactividad física, ingesta excesiva de alcohol, alimentación alta en grasas saturadas, edad superior a los 60 años, diabetes, sobrepeso y obesidad, tabaquismo, niveles altos de stress. El porcentaje restante sufre de hipertensión arterial secundaria, la tensión es causada por una enfermedad o situación orgánica especial, como: alteraciones de la tiroides, reacciones a medicamentos, tumores en glándulas suprarrenales, embarazo."
+       },
+       {
+        "url": "novedad/193/Blanqueamiento-dental.html",
+        "titulo": "Blanqueamiento dental",
+        "texto": "Existen muchos tipos de blanqueamiento dental, pero no todos tienen la misma eficacia. El odontólogo debe ser quien le recomiende el que más se ajusta a sus necesidades. La intensidad de blanqueamiento dependerá de cada paciente, de su color particular que deberá ser estudiado por el especialista para determinar las expectativas del blanqueamiento. Responden bien casi todos los dientes excepto aquellos con tinciones por tetraciclinas (colores marrones ó grises). Se recomienda el blanqueamiento ambulatorio por un período más largo que puede llegar a los tres ó seis meses. De esta forma se obtendrán blanqueamientos seguros y graduales aunque sigue resultando difícil realizar un pronóstico sobre el color final."
+       },
+       {
+        "url": "novedad/221/Software-que-permite-predecir-los-cambios-de-una-cara.html",
+        "titulo": "Un software que permite predecir los cambios de una cara",
+        "texto": "Cuando un paciente presenta una maloclusión o “mala mordida”, la causa puede ser una mala disposición de los dientes, o en otros casos un problema en el desarrollo de los maxilares. Los primeros, son tratados con ortodoncia y se obtienen muy buenos resultados. Pero si el problema está en las bases óseas, seguramente el paciente presenta una alteración estética: como ser una mandíbula muy grande, con mordida invertida, o mandíbula muy pequeña y atrás, o ambos maxilares muy pequeños, o desvíos laterales que hacen que el rostro sea asimétrico. La afectación facial por estas alteraciones de crecimiento suele ser de tal magnitud, que el paciente presenta problemas de autoestima, de desvalorización y hasta de falta de inserción en el medio social que lo rodea. Más aún en la época actual, donde una buena cara y una buena sonrisa son sinónimo de bienestar y éxito. Estos pacientes no lograrán nunca un buen resultado con un tratamiento sólo ortodóncico, porque nunca quedará la mordida y los dientes en posiciones óptimas, y además lo más importante es que no se solucionarán los problemas estéticos. ¿Cuál es el tratamiento indicado en estos pacientes que presentan alteraciones esqueletales? Debemos hacer un muy buen diagnóstico de las estructuras dentarias, craneofaciales y fundamentalmente, de la estética facial, utilizando análisis que miden el rostro de frente y de perfil y permiten detectar con exactitud dónde están los problemas. Luego se debe"
+       },
+       {
+        "url": "novedad/222/Una-solucion-para-los-ronquidos.html",
+        "titulo": "Una solución para los ronquidos",
+        "texto": "El ronquido es causado por una restricción en la vía respiratoria alta. Son vibraciones ruidosas producidas cuando el aire se esfuerza por pasar a través del velo del paladar, úvula, y otras estructuras de la garganta. Se calcula que un 45% de los adultos ronca ocasionalmente, y un 25% lo hace de forma habitual. Un roncador no tiene la misma calidad de sueño que quien no ronca, pero a su vez, algunos acompañan los ronquidos con apneas del sueño, que son períodos de tiempo prolongados sin respiración (apneas: ausencia de la respiración) o descensos de la respiración (hipoapneas) y que ocurren repetidas veces durante el sueño. Las apneas e hipoapneas disminuyen la oxigenación de la sangre, de manera que quienes las padecen no tiene un sueño reparador y muy comúnmente presentan somnoliencia diurna, además existe evidencia clínica de que la apnea interviene en el desarrollo de la hipertensión, los accidentes cerebrovasculares, el infarto cardíaco y la muerte prematura. La apnea del sueño afecta al 5% de la población adulta, pero esta cifra aumenta notoriamente con la edad, hasta llegar a un 25% en paciente de más de 65 años. A su vez, tanto los ronquidos como las apneas se favorecen con el exceso de peso y la acumulación de tejido graso en el cuello. Haciendo un monitoreo del sueño que se llama polisomnografía, y que puede realizarse en forma ambulatoria, es decir, en el domicilio del paciente. Una vez hecho el correcto diagnóstico, el paciente puede ser sólo ro"
+       },
+       {
+        "url": "novedad/224/El-dolor-de-cabeza-o-de-oidos-puede-tener-una-causa-odontologica.html",
+        "titulo": "El dolor de cabeza o de oídos puede tener una causa odontológica",
+        "texto": "El equilibrio de este sistema (articulación y músculos) es delicado y cualquier alteración del mismo puede derivar en trastornos de la articulación témporomandibular Suele haber pacientes que han consultado a múltiples especialista médicos por alguno de estos síntomas, hasta que finalmente encuentran la solución en un odontólogo. ¿Por qué? Para entender ésto, debemos conocer algunos detalles de nuestra anatomía. La articulación témporomandibular también llamada \"ATM\", es la unión del hueso de la mandíbula con el cráneo, localizada justo por delante del oído a cada lado de la cabeza. Esta articulación está rodeada de músculos que controlan la posición y los movimientos mandibulares. Es una articulación de gran importancia ya que su alteración afecta notablemente funciones esenciales para el ser humano como hablar, masticar, bostezar. El equilibrio de este sistema (articulación y músculos) es delicado y cualquier alteración del mismo puede derivar en trastornos de la articulación témporomandibular Es probable que su ATM esté afectada: - si nota ruidos o chasquidos al abrir o cerrar la boca - si tiene desgastes en los dientes y posee sensibilidad dental - si padece de dolor de cabeza en forma habitual - si aprieta o frota sus dientes cuando duerme - si tiene molestias o dolor frecuente en el oído o alrededor del mismo - si tiene dolor de mandíbula cuando se despierta - si tuvo algún tipo de traumatismo en la zona cráneomandibula"
+       }
+      ]
+     }
+    ],
+    [
+     "cta",
+     {
+      "titulo": "¿Querés un turno?",
+      "texto": "Contanos qué especialidad necesitás y cuándo te queda bien. Te respondemos para confirmar.",
+      "boton": "Pedí tu turno"
+     }
+    ]
+   ]
+  }
+ ]
 }
