@@ -1,0 +1,74 @@
+[
+ {
+  "slug": "centro-odontologico-privado",
+  "nombre": "Centro Odontológico Privado",
+  "mercado": "rosario",
+  "mail": "",
+  "fecha_borrador": "2026-12-12",
+  "fecha_envio": null,
+  "estado": "borrador",
+  "seguimientos": [],
+  "puntaje": null,
+  "url": "https://ancla-studio-demos.netlify.app/centro-odontologico-privado/"
+ },
+ {
+  "slug": "gyj-odontologia",
+  "nombre": "GyJ Odontología",
+  "mercado": "rosario",
+  "mail": "",
+  "fecha_borrador": "2026-12-12",
+  "fecha_envio": null,
+  "estado": "borrador",
+  "seguimientos": [],
+  "puntaje": null,
+  "url": "https://ancla-studio-demos.netlify.app/gyj-odontologia/"
+ },
+ {
+  "slug": "ortodoncia-rosario",
+  "nombre": "Ortodoncia Rosario",
+  "mercado": "rosario",
+  "mail": "",
+  "fecha_borrador": "2026-12-12",
+  "fecha_envio": null,
+  "estado": "borrador",
+  "seguimientos": [],
+  "puntaje": null,
+  "url": "https://ancla-studio-demos.netlify.app/ortodoncia-rosario/"
+ },
+ {
+  "slug": "holiday-bakery",
+  "nombre": "Holiday Bakery",
+  "mercado": "miami",
+  "mail": "",
+  "fecha_borrador": "2026-12-12",
+  "fecha_envio": null,
+  "estado": "borrador",
+  "seguimientos": [],
+  "puntaje": null,
+  "url": "https://ancla-studio-demos.netlify.app/holiday-bakery/"
+ },
+ {
+  "slug": "sunset-bakery",
+  "nombre": "Sunset Bakery & Cafe",
+  "mercado": "miami",
+  "mail": "",
+  "fecha_borrador": "2026-12-12",
+  "fecha_envio": null,
+  "estado": "borrador",
+  "seguimientos": [],
+  "puntaje": null,
+  "url": "https://ancla-studio-demos.netlify.app/sunset-bakery/"
+ },
+ {
+  "slug": "1-auto-center",
+  "nombre": "1 Auto Center Corp",
+  "mercado": "miami",
+  "mail": "",
+  "fecha_borrador": "2026-12-12",
+  "fecha_envio": null,
+  "estado": "borrador",
+  "seguimientos": [],
+  "puntaje": null,
+  "url": "https://ancla-studio-demos.netlify.app/1-auto-center/"
+ }
+]

@@ -1,1 +1,17 @@
-{"nombre": "Ancla Studio", "firma": "Agustín · Ancla Studio", "precio": {"AR": 250, "US": 600}}
+{
+ "nombre": "Ancla Studio",
+ "firma": "Agustín · Ancla Studio",
+ "precio": {
+  "AR": 250,
+  "US": 600
+ },
+ "por_dia": 2,
+ "mercados": [
+  "rosario"
+ ],
+ "whatsapp": "",
+ "mail": "",
+ "instagram": "",
+ "direccion_postal": "",
+ "dominio_demos": "ancla-studio-demos.netlify.app"
+}
