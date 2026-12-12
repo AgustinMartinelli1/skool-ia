@@ -24,17 +24,17 @@ TXT = {
     "es": {"nav": ["Servicios", "Opiniones", "Ubicación"], "razones": "Por qué nos eligen", "visita": "Así es tu primera visita",
            "donde": "Dónde estamos", "ver_mapa": "Ver el mapa aquí", "abrir_mapa": "Abrir en Google Maps", "nombre": "Tu nombre",
            "nombre_ph": "¿Cómo te llamas?", "llamar": "Llamar al", "cta_wa": "Escríbenos por WhatsApp", "cta": "Haz tu pedido",
-           "aviso": "Vista previa · propuesta de diseño para {n}, preparada por {e}. No es el sitio oficial.",
+           "aviso": "Vista previa privada · propuesta de diseño para {n}, preparada por {e}. Usamos su logo y sus fotos solo para mostrársela: no es el sitio oficial ni se comercializa.",
            "pie": "Vista previa de diseño preparada por {e} · no es el sitio oficial.", "foto": "Foto ilustrativa"},
     "es-AR": {"nav": ["Servicios", "Opiniones", "Ubicación"], "razones": "Por qué nos eligen", "visita": "Así es tu primera visita",
               "donde": "Dónde estamos", "ver_mapa": "Ver el mapa acá", "abrir_mapa": "Abrir en Google Maps", "nombre": "Tu nombre",
               "nombre_ph": "¿Cómo te llamás?", "llamar": "Llamar al", "cta_wa": "Escribinos por WhatsApp", "cta": "Pedí tu turno",
-              "aviso": "Vista previa · propuesta de diseño para {n}, preparada por {e}. No es el sitio oficial.",
+              "aviso": "Vista previa privada · propuesta de diseño para {n}, preparada por {e}. Usamos su logo y sus fotos solo para mostrársela: no es el sitio oficial ni se comercializa.",
               "pie": "Vista previa de diseño preparada por {e} · no es el sitio oficial.", "foto": "Foto ilustrativa"},
     "en": {"nav": ["Services", "Reviews", "Location"], "razones": "Why people choose us", "visita": "How it works",
            "donde": "Find us", "ver_mapa": "Show the map here", "abrir_mapa": "Open in Google Maps", "nombre": "Your name",
            "nombre_ph": "What's your name?", "llamar": "Call", "cta_wa": "Message us on WhatsApp", "cta": "Book now",
-           "aviso": "Preview · design proposal for {n}, prepared by {e}. Not the official website.",
+           "aviso": "Private preview · design proposal for {n}, prepared by {e}. Your logo and photos are used only to show it to you: not the official website and not for sale.",
            "pie": "Design preview prepared by {e} · not the official website.", "foto": "Illustrative photo"},
 }
 
@@ -132,12 +132,29 @@ def css_de(n):
             ".flota{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.barra .btn,.marca b{white-space:nowrap}"
             ".frase-sec{padding:clamp(56px,9vw,120px) 20px}.frase{font-family:var(--disp);font-weight:600;font-size:clamp(28px,4.4vw,58px);line-height:1.08;letter-spacing:-.02em;max-width:22ch;color:var(--verde);text-wrap:balance}"
             ".frase .w{display:inline-block;margin-right:.24em}"
-            ".escena-zoom{background:var(--verde-hondo)}"
+            ".escena-zoom{background:var(--crema)}"
+            "[data-wow=zoom] .wow-stage>img{clip-path:inset(calc((1 - var(--p,1))*12%) calc((1 - var(--p,1))*9%) round calc((1 - var(--p,1))*28px))!important}"
+            ".credito-escena{position:absolute;right:12px;bottom:12px;z-index:2;font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}"
+            ".flota{transition:transform .35s var(--ease),opacity .35s}.flota.oculta{transform:translateY(120px);opacity:0;pointer-events:none}"
             ".visita-steps [data-wow=steps]{margin-top:28px}.visita-steps .wow-media{border-radius:28px;overflow:hidden}"
             ".visita-steps [data-step]{padding:0 4px}.visita-steps [data-step] .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;margin-bottom:12px}"
             ".visita-steps [data-step] h3{font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);line-height:1.1;margin-bottom:8px}"
             ".foto [data-wow=curtain] img{height:100%;object-fit:cover}"
-            "@media(max-width:700px){.visita-steps [data-wow=steps] .wow-media{top:64px;height:42vh}.frase{max-width:none}}")
+            ".sellos{display:flex;gap:14px;align-items:center;margin-top:18px}.sellos img{height:72px;width:auto}"
+            ".marca .logo{height:46px;width:auto;max-width:190px;object-fit:contain;display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"
+            ".banda{padding:0}.banda figure{margin:0;position:relative;height:clamp(260px,52vw,620px);overflow:hidden}.banda img{width:100%;height:100%;object-fit:cover;display:block}"
+            ".historia .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center}.anio{font-family:var(--disp);font-weight:700;font-size:clamp(64px,10vw,140px);line-height:.9;color:var(--verde);letter-spacing:-.04em}"
+            ".htexto{font-size:clamp(19px,1.8vw,23px);line-height:1.5;max-width:58ch}.hfirma{margin-top:10px;color:var(--tinta-2);font-weight:600}"
+            ".coberturas{background:var(--papel);border-top:1px solid var(--linea)}.cab-cob{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}"
+            ".lista-cob{list-style:none;columns:4 190px;column-gap:28px;margin:22px 0 14px}.lista-cob li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--linea);font-size:15px}.lista-cob li.no{display:none}"
+            ".filtro{display:grid;gap:4px;font-size:14px;color:var(--tinta-2)}.filtro input{font:16px var(--sans);padding:10px 14px;border-radius:12px;border:1px solid var(--linea);min-width:220px;background:#fff;color:var(--tinta)}"
+            ".grilla-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}.grilla-g figure{margin:0;border-radius:20px;overflow:hidden;position:relative}"
+            ".grilla-g img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.grilla-g figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 10px;border-radius:99px}"
+            ".lista-eq{list-style:none;columns:3 240px;column-gap:28px;margin-top:20px}.lista-eq li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--linea);font-size:15px}"
+            ".ya-paciente{margin-top:18px;font-size:15px}.ya-paciente a{color:inherit;font-weight:700}"
+            "@media(max-width:600px){.historia .wrap{grid-template-columns:1fr}.lista-cob{columns:2;column-gap:16px}.lista-cob li{font-size:14px}.lista-eq{columns:1}}"
+            "@media(max-width:900px){.sellos{order:99;justify-content:center;margin-top:20px}}"
+            "@media(max-width:700px){.visita-steps [data-wow=steps] .wow-media{top:64px;height:42vh}.visita-steps [data-step]{min-height:42vh}.frase{max-width:none}.escena-zoom{--len:150vh!important}}")
     if n.get("fuente") == "unbounded":
         css += "@media(max-width:600px){.portada h1{font-size:clamp(28px,8vw,40px)}.marca b{font-size:15px}.barra .btn{font-size:14px}}"
     return css
@@ -168,27 +185,33 @@ def generar(slug):
     marca_svg = (f'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="{n["paleta"]["marca"]}"/>'
                  f'<text x="16" y="21.5" text-anchor="middle" font-family={fam.replace(chr(34), chr(39))} font-weight="800" font-size="15" fill="{n["paleta"]["acento"]}">{e(n["corto"][0].upper())}</text></svg>')
 
+    marca_html = (f'<img class="logo" src="{e(n["logo"])}" alt="{e(n["nombre"])}" height="46"><span class="sr">{e(n["nombre"])}</span>' if n.get("logo")
+                  else f'{marca_svg}<span><b>{e(n["corto"])}</b><small>{e(n["sub"])}</small></span>')
     def img(f, clase_w, alto, prio):
         if not f:
             return arte(n, alto > 950) if prio else mosaico(n)
         atr = 'fetchpriority="high"' if prio else 'loading="lazy"'
         return f'<img src="{e(f["archivo"])}" width="{clase_w}" height="{alto}" alt="{e(f["alt"])}" {atr} decoding="async">'
 
-    cred = lambda f: ((e(f["autor"]) if f.get("licencia") == "Higgsfield" else f'{t["foto"]} · {e(f["autor"])} ({e(f["licencia"])})') if f else "")
+    aviso_ia = "Illustrative image generated with AI" if n["idioma"] == "en" else "Imagen ilustrativa generada con IA"
+    propia = "Photo from their current website" if n["idioma"] == "en" else "Foto de su sitio actual"
+    cred = lambda f: ((aviso_ia if f.get("licencia") == "Higgsfield" else propia if f.get("licencia") == "propia" else f'{t["foto"]} · {e(f["autor"])} ({e(f["licencia"])})') if f else "")
     partes = []
     partes.append(f'<div class="aviso">{e(t["aviso"].format(n=n["nombre"], e=ESTUDIO["nombre"]))}</div>')
     partes.append(f'''<header class="barra"><div class="wrap">
-  <a class="marca" href="#">{marca_svg}<span><b>{e(n["corto"])}</b><small>{e(n["sub"])}</small></span></a>
-  <nav aria-label="Secciones"><a href="#servicios">{t["nav"][0]}</a>{'<a href="#opiniones">' + t["nav"][1] + '</a>' if n["opiniones"] else ''}<a href="#ubicacion">{t["nav"][2]}</a></nav>
+  <a class="marca" href="#">{marca_html}</a>
+  <nav aria-label="Secciones"><a href="#servicios">{t["nav"][0]}</a>{'<a href="#coberturas">Obras sociales</a>' if n.get("coberturas") else ''}{'<a href="#opiniones">' + t["nav"][1] + '</a>' if n["opiniones"] else ''}<a href="#ubicacion">{t["nav"][2]}</a></nav>
   <a class="btn verde" href="#cita">{wa_ico if c["modo"] == "whatsapp" else ""}{e(n.get("cta", t["cta"]))}</a>
 </div></header>''')
     datos = "".join(f"<li>{e(x)}</li>" for x in n["etiquetas"])
+    sellos = "".join(f'<img src="{e(x["archivo"])}" alt="{e(x["alt"])}" height="72" loading="lazy">' for x in n.get("sellos", []))
+    sellos = f'<div class="sellos">{sellos}</div>' if sellos else ""
     partes.append(f'''<main><section class="portada"><div class="wrap">
   <div class="texto">
     <h1><span class="l"><span>{e(n["titular"][0])}</span></span><span class="l fina"><span>{e(n["titular"][1])}</span></span></h1>
     <p class="bajada">{e(n["bajada"])}</p>
     <div class="acciones"><a class="btn verde" href="#cita">{wa_ico if c["modo"] == "whatsapp" else ""}{e(t["cta_wa"] if c["modo"] == "whatsapp" else n["form"]["titulo"])}</a>{tel_btn}</div>
-    <ul class="datos">{datos}</ul>
+    <ul class="datos">{datos}</ul>{sellos}
   </div>
   <div class="escena">
     <div class="arco">{img(portada, 560, 900, True)}{'<span class="credito">' + cred(portada) + '</span>' if portada else ''}</div>
@@ -199,9 +222,17 @@ def generar(slug):
     partes.append(f'<section class="razones"><div class="wrap"><h2>{t["razones"]}</h2><ol>{razones}</ol></div></section>')
     if n.get("frase"):
         partes.append(f'<section class="frase-sec"><div class="wrap"><p class="frase" data-wow="words">{e(n["frase"])}</p></div></section>')
+    if firma == "banda" and ambiente:
+        partes.append(f'<section class="banda"><figure data-wow="curtain"><img src="{e(ambiente["archivo"])}" alt="{e(ambiente["alt"])}" loading="lazy" decoding="async">'
+                      f'<span class="credito-escena">{cred(ambiente)}</span></figure></section>')
+    if n.get("historia"):
+        h = n["historia"]
+        partes.append(f'<section class="historia"><div class="wrap"><p class="anio">{e(h["anio"])}</p><div><p class="htexto">{e(h["texto"])}</p>'
+                      + (f'<p class="hfirma">{e(h["firma"])}</p>' if h.get("firma") else "") + '</div></div></section>')
     if firma == "zoom" and ambiente:
         partes.append(f'<section class="wow-pin escena-zoom" data-wow="zoom" style="--len:190vh" aria-label="{e(ambiente["alt"])}"><div class="wow-stage">'
-                      f'<img src="{e(ambiente["archivo"])}" alt="{e(ambiente["alt"])}" loading="lazy" decoding="async"></div></section>')
+                      f'<img src="{e(ambiente["archivo"])}" alt="{e(ambiente["alt"])}" loading="lazy" decoding="async">'
+                      f'<span class="credito-escena">{cred(ambiente)}</span></div></section>')
     servs = "".join(f"<li>{svg_icono(i)}<b>{e(a)}</b><span>{e(b)}</span></li>" for i, a, b in n["servicios"])
     extra = ""
     if n.get("chips_extra"):
@@ -210,14 +241,29 @@ def generar(slug):
   <figure class="foto"><div data-wow="curtain" style="height:100%">{img(contenido, 800, 1000, False)}</div>{'<figcaption>' + cred(contenido) + '</figcaption>' if contenido else ''}</figure>
   <div><h2>{e(n["servicios_titulo"])}</h2><p class="sub">{e(n["servicios_sub"])}</p><ul class="lista">{servs}</ul>{extra}</div>
 </div></section>''')
+    if n.get("coberturas"):
+        cb = n["coberturas"]
+        items = "".join(f"<li>{e(x)}</li>" for x in cb["items"])
+        busca = ('<label class="filtro"><span>Buscá la tuya</span><input type="search" id="buscar-cobertura" placeholder="Ej.: IAPOS" autocomplete="off"></label>'
+                 if len(cb["items"]) > 12 else "")
+        partes.append(f'<section class="coberturas" id="coberturas"><div class="wrap"><div class="cab-cob"><h2>{e(cb["titulo"])}</h2>{busca}</div>'
+                      f'<ul class="lista-cob" id="lista-cob">{items}</ul><p class="sub">{e(cb.get("nota", ""))}</p></div></section>')
+    if n.get("galeria"):
+        gl = n["galeria"]
+        fotos_g = "".join(f'<figure data-wow="curtain"><img src="{e(a)}" alt="{e(b)}" loading="lazy" decoding="async"><figcaption>{e(b)}</figcaption></figure>' for a, b in gl["items"])
+        partes.append(f'<section class="galeria"><div class="wrap"><h2>{e(gl["titulo"])}</h2><div class="grilla-g">{fotos_g}</div><p class="sub">{e(gl.get("fuente", ""))}</p></div></section>')
+    if n.get("equipo"):
+        eq = n["equipo"]
+        partes.append(f'<section class="equipo"><div class="wrap"><h2>{e(eq["titulo"])}</h2><ul class="lista-eq">' + "".join(f"<li>{e(x)}</li>" for x in eq["items"]) + '</ul></div></section>')
     pasos = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(n["pasos"], 1))
-    fotos_pasos = [f for f in (portada, contenido, ambiente) if f]
+    fotos_pasos = [f for f in (contenido, ambiente, portada) if f]
     if firma == "steps" and len(fotos_pasos) == 3:
         medias = "".join(f'<img src="{e(f["archivo"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async">' for f in fotos_pasos)
+        medias += f'<span class="credito-escena is-on">{aviso_ia if any(f.get("licencia") == "Higgsfield" for f in fotos_pasos) else propia}</span>'
         arts = "".join(f'<article data-step><span class="n" aria-hidden="true">{i}</span><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i, (a, b) in enumerate(n["pasos"], 1))
-        partes.append(f'<section class="visita visita-steps"><div class="wrap"><h2>{t["visita"]}</h2><div data-wow="steps"><div class="wow-media">{medias}</div><div>{arts}</div></div></div></section>')
+        partes.append(f'<section class="visita visita-steps"><div class="wrap"><h2>{e(n.get("visita_titulo", t["visita"]))}</h2><div data-wow="steps"><div class="wow-media">{medias}</div><div>{arts}</div></div></div></section>')
     else:
-        partes.append(f'<section class="visita"><div class="wrap"><h2>{t["visita"]}</h2><ol class="pasos">{pasos}</ol></div></section>')
+        partes.append(f'<section class="visita"><div class="wrap"><h2>{e(n.get("visita_titulo", t["visita"]))}</h2><ol class="pasos">{pasos}</ol></div></section>')
     if n["opiniones"]:
         citas = "".join(f'<li><svg aria-hidden="true"><use href="#comillas"/></svg><blockquote>{e(q)}</blockquote><cite>{e(a)}</cite></li>' for q, a in n["opiniones"][:3])
         partes.append(f'''<section class="opiniones" id="opiniones"><div class="wrap"><h2>{e(n["opiniones_titulo"])}</h2>
@@ -226,10 +272,12 @@ def generar(slug):
     for i, (leyenda, campo, opciones) in enumerate(n["form"]["preguntas"]):
         chips = "".join(f'<input type="radio" name="{campo}" id="{campo}{j}" value="{e(o.lower() if n["idioma"] != "en" else o.lower())}"{" checked" if j == 0 else ""}><label for="{campo}{j}">{e(o)}</label>' for j, o in enumerate(opciones))
         fs.append(f'<fieldset><legend>{e(leyenda)}</legend><div class="chips">{chips}</div></fieldset>')
+    te = n.get("turnos_existentes")
+    extra_agenda = f'<p class="ya-paciente">{e(te["texto"])} <a href="{e(te["link"])}" target="_blank" rel="noopener">{e(te["boton"])} ↗</a></p>' if te else ""
     horario_corto = " · ".join(f"{a} {b}" for a, b in n["horario"][:2])
     partes.append(f'''<section class="agenda" id="cita"><div class="wrap">
   <div><h2>{e(n["form"]["titulo"])}</h2><p class="sub">{e(n["form"]["sub"])}</p>
-    <ul class="contacto"><li>{e(horario_corto)}</li><li><a href="tel:{e(c["tel"])}">{e(c["tel_ver"])}</a></li></ul></div>
+    <ul class="contacto"><li>{e(horario_corto)}</li><li><a href="tel:{e(c["tel"])}">{e(c["tel_ver"])}</a></li></ul>{extra_agenda}</div>
   <form id="form-cita">{"".join(fs)}
     <label class="campo"><span>{t["nombre"]}</span><input name="nombre" autocomplete="given-name" placeholder="{e(t["nombre_ph"])}"></label>
     <button type="submit">{wa_ico if c["modo"] == "whatsapp" else ""}{e(n["form"]["boton"])}</button>
@@ -263,6 +311,16 @@ document.getElementById('form-cita').addEventListener('submit', function (ev) {{
   txt = txt.replace(/\\s*(soy|I'm)\\s*\\./, '').replace('{{nombre}}', '');
   location.href = {destino_js};
 }});
+var bc = document.getElementById('buscar-cobertura');
+if (bc) bc.addEventListener('input', function () {{
+  var q = this.value.trim().toLowerCase();
+  document.querySelectorAll('#lista-cob li').forEach(function (li) {{ li.classList.toggle('no', q && li.textContent.toLowerCase().indexOf(q) < 0); }});
+}});
+var flota = document.querySelector('.flota'), portada = document.querySelector('.portada');
+if (flota && portada && 'IntersectionObserver' in window) {{
+  flota.classList.add('oculta');
+  new IntersectionObserver(function (es) {{ flota.classList.toggle('oculta', es[0].isIntersecting); }}, {{ threshold: 0.35 }}).observe(portada);
+}}
 document.getElementById('ver-mapa').addEventListener('click', function () {{
   var f = document.createElement('iframe');
   f.src = 'https://www.google.com/maps?q={urllib.parse.quote(n["mapa_q"])}&output=embed';
@@ -281,6 +339,7 @@ document.getElementById('ver-mapa').addEventListener('click', function () {{
 <meta name="description" content="{e(n["desc"])}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="{n["paleta"]["fondo"]}">
+<link rel="icon" href="data:image/svg+xml,{urllib.parse.quote(marca_svg)}">
 <link rel="preload" href="fonts/{archivo}" as="font" type="font/woff2" crossorigin>
 {precarga}
 <link rel="stylesheet" href="css/wow.css">

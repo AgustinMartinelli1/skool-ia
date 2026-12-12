@@ -22,11 +22,11 @@
   "Toda la odontología, en un solo lugar.",
   "Tu centro odontológico en Rosario."
  ],
- "bajada": "Once especialidades y un equipo de profesionales en el mismo consultorio, en pleno centro de Rosario. Para toda la familia.",
+ "bajada": "Once especialidades y 25 profesionales en el mismo lugar, en pleno centro de Rosario. Para toda la familia y con las principales prepagas.",
  "etiquetas": [
+  "Desde 1991",
   "Lunes a viernes de 8:30 a 20 h",
-  "Córdoba 850, piso 4",
-  "Prepagas y obras sociales"
+  "Córdoba 850, piso 4"
  ],
  "sello": {
   "grande": "11",
@@ -173,6 +173,89 @@
  "desc": "Centro Odontológico Privado en Rosario: implantes, ortodoncia, endodoncia, estética dental, odontopediatría y cirugía.",
  "web_actual": "https://www.coprivado.com.ar",
  "cta": "Pedí tu turno",
- "firma": "zoom",
- "frase": "Implantes, ortodoncia, estética y odontopediatría: toda tu familia se atiende en un mismo lugar."
+ "firma": "banda",
+ "frase": "Implantes, ortodoncia, estética y odontopediatría: toda tu familia se atiende en un mismo lugar.",
+ "historia": {
+  "anio": "1991",
+  "texto": "Desde 1991 reunimos todas las especialidades odontológicas en un mismo centro, como en las grandes ciudades del mundo: los especialistas trabajan juntos, y vos ganás comodidad y tiempo.",
+  "firma": "Dirección: Dra. Elisa Tuber y Dr. Gustavo Gregoret"
+ },
+ "coberturas": {
+  "titulo": "Prepagas con las que trabajamos",
+  "items": [
+   "Swiss Medical",
+   "OSDE",
+   "OMINT",
+   "Medicus",
+   "ACA Salud",
+   "Galeno",
+   "Caja Forense",
+   "Federada Salud",
+   "Ciencias Económicas",
+   "Universidad",
+   "Jerárquicos Salud",
+   "Sancor",
+   "Medifé",
+   "OSPAC",
+   "Prensa",
+   "Prevención Salud",
+   "AMR",
+   "OSSEG",
+   "IAPOS"
+  ],
+  "nota": "Consultá por otras prepagas u obras sociales."
+ },
+ "equipo": {
+  "titulo": "Nuestro equipo: 25 profesionales",
+  "items": [
+   "Dr. Alejandro Montes · Mat. 5581/02",
+   "Dr. Alejo Estrada · Mat. 995/01",
+   "Dr. Darío Carrio · Mat. 3273/02",
+   "Dr. Diego Ferreyra · Mat. 4789/02",
+   "Dr. Felipe Gonzalez · Mat. 6036/02",
+   "Dr. Fernando Muñoz · Mat. 3931/02",
+   "Dr. Gustavo Garabelli · Mat. 2945/02",
+   "Dr. Gustavo Gregoret · Mat. 3926/02",
+   "Dr. Jose Galleano · Mat. 3146/02",
+   "Dr. Luca Garabelli · Mat. 6225/02",
+   "Dr. Rubén Bianchi · Mat. 3575/02",
+   "Dr. Sebastián Santoni · Mat. 4098/02",
+   "Dra. Analia Sanchez · Mat. 4728/02",
+   "Dra. Andrea Guglielmett · Mat. 3681/02",
+   "Dra. Clara Moisman · Mat. 3679/02",
+   "Dra. Elisa Tuber · Mat. 1938/02",
+   "Dra. Fabiana Gondou · Mat. 3191/02",
+   "Dra. Laura Poza · Mat. 4760/02",
+   "Dra. Mariana Chiavon · Mat. 2840/02",
+   "Dra. Marianella Barroso · Mat. 5451/02",
+   "Dra. Natalia Villanueva · Mat. 5798/02",
+   "Dra. Patricia Orsi · Mat. 3248/02",
+   "Dra. Paula Gatti · Mat. 6033/02",
+   "Dra. Verónica Lucero · Mat. 4134/02",
+   "Dra. Virginia Ferreyra · Mat. 3867/02"
+  ]
+ },
+ "galeria": {
+  "titulo": "Nuestra clínica",
+  "fuente": "Fotos de su sitio actual",
+  "items": [
+   [
+    "img/clinica-0.jpg",
+    "Sala de espera"
+   ],
+   [
+    "img/clinica-1.jpg",
+    "Consultorio"
+   ],
+   [
+    "img/clinica-2.jpg",
+    "Consultorio de ortodoncia"
+   ],
+   [
+    "img/clinica-5.jpg",
+    "Sala de espera"
+   ]
+  ]
+ },
+ "logo": "img/logo.png"
 }

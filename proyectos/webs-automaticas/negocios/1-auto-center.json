@@ -165,6 +165,22 @@
  "desc": "1 Auto Center Corp in Hialeah and Hollywood, FL: ASE-certified auto repair with a 3-year / 36,000-mile warranty. Hablamos español.",
  "web_actual": "https://www.autocentercorp.com",
  "cta": "Book service",
- "firma": "steps",
- "frase": "Every repair is backed by a 3-year / 36,000-mile warranty."
+ "firma": "banda",
+ "frase": "Every repair is backed by a 3-year / 36,000-mile warranty.",
+ "sellos": [
+  {
+   "archivo": "img/sello-ase.png",
+   "alt": "ASE Certified"
+  },
+  {
+   "archivo": "img/sello-technet.png",
+   "alt": "TechNet Professional · Nationwide warranty 36 months / 36,000 miles"
+  },
+  {
+   "archivo": "img/sello-repairpal.png",
+   "alt": "RepairPal Certified"
+  }
+ ],
+ "visita_titulo": "How it works",
+ "logo": "img/logo.png"
 }

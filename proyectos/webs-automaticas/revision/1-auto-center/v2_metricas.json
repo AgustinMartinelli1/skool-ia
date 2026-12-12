@@ -1,0 +1,27 @@
+{
+ "origen": "http://localhost:8765/1-auto-center/index.html",
+ "errores_consola": [
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "lcp_ms": 72,
+ "cls": 0,
+ "desborde_horizontal": false,
+ "botones_chicos": 8,
+ "ejemplos_botones_chicos": [
+  "1\n1 Auto Center",
+  "INPUT",
+  "INPUT",
+  "INPUT",
+  "INPUT"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 4,
+ "h1": [
+  "No surprises on the bill.\nYour auto repair shop in Hialeah."
+ ],
+ "titulo": "1 Auto Center Corp · Your auto repair shop in Hialeah",
+ "noindex": true,
+ "peso_kb": 595,
+ "pedidos": 7,
+ "escritorio_desborde": false
+}

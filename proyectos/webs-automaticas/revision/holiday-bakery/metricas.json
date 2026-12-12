@@ -1,14 +1,12 @@
 {
  "origen": "http://localhost:8765/holiday-bakery/index.html",
- "errores_consola": [
-  "Failed to load resource: the server responded with a status of 404 (File not found)"
- ],
- "lcp_ms": 56,
+ "errores_consola": [],
+ "lcp_ms": 132,
  "cls": 0,
  "desborde_horizontal": false,
- "botones_chicos": 8,
+ "botones_chicos": 7,
  "ejemplos_botones_chicos": [
-  "H\nHoliday",
+  "INPUT",
   "INPUT",
   "INPUT",
   "INPUT",
@@ -21,7 +19,7 @@
  ],
  "titulo": "Holiday Bakery · Panadería cubana en Hialeah",
  "noindex": true,
- "peso_kb": 790,
+ "peso_kb": 860,
  "pedidos": 7,
  "escritorio_desborde": false
 }

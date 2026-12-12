@@ -155,6 +155,12 @@
  "desc": "Ortodoncia Rosario: brackets metálicos y de porcelana, ortopedia infantil, radiografía panorámica y urgencias.",
  "web_actual": "https://www.ortodonciarosario.com.ar",
  "cta": "Pedí tu turno",
- "firma": "zoom",
- "frase": "Una familia de profesionales para alinear tu sonrisa, también los sábados."
+ "firma": "banda",
+ "frase": "Una familia de profesionales para alinear tu sonrisa, también los sábados.",
+ "turnos_existentes": {
+  "texto": "¿Ya sos paciente? Consultá, agendá o modificá tu turno de control con tu DNI.",
+  "link": "https://www.ortodonciarosario.com.ar/turnos.php",
+  "boton": "Gestionar mi turno"
+ },
+ "logo": "img/logo.png"
 }

@@ -2,25 +2,25 @@
  {
   "rol": "portada",
   "archivo": "img/portada.jpg",
-  "alt": "A Cuban cafecito next to guava pastelitos on the counter",
-  "autor": "Imagen ilustrativa generada con IA",
-  "licencia": "Higgsfield",
-  "fuente": null
+  "alt": "Pastelitos de guayaba recién horneados",
+  "autor": "Foto de su sitio actual",
+  "licencia": "propia",
+  "fuente": "https://sunsetbakerymiami.com"
  },
  {
   "rol": "contenido",
   "archivo": "img/contenido.jpg",
-  "alt": "A plate of ropa vieja with rice, black beans and plantains",
-  "autor": "Imagen ilustrativa generada con IA",
-  "licencia": "Higgsfield",
-  "fuente": null
+  "alt": "Bandeja de pastelitos de guayaba",
+  "autor": "Foto de su sitio actual",
+  "licencia": "propia",
+  "fuente": "https://sunsetbakerymiami.com"
  },
  {
   "rol": "ambiente",
   "archivo": "img/ambiente.jpg",
-  "alt": "A couple behind the counter of a family Cuban bakery serving a customer",
-  "autor": "Imagen ilustrativa generada con IA",
-  "licencia": "Higgsfield",
-  "fuente": null
+  "alt": "El salón de Sunset Bakery & Cafe con su vitrina",
+  "autor": "Foto de su sitio actual",
+  "licencia": "propia",
+  "fuente": "https://sunsetbakerymiami.com"
  }
 ]

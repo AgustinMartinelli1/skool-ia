@@ -1,92 +1,188 @@
 {
   "centro-odontologico-privado": {
     "veredicto": "MEJOR",
-    "puntaje_anterior": 4.7,
-    "puntaje_nueva": 6.8,
+    "estado_envio": "CON ARREGLOS",
+    "puntos_actual": 40,
+    "puntos_v1": 61,
+    "puntos_v2": 77,
+    "puntos_por_eje_v2": {
+      "claridad": 13,
+      "imagenes": 12,
+      "toque_humano": 7,
+      "movimiento": 7,
+      "jerarquia": 8,
+      "tipografia": 8,
+      "color": 7,
+      "confianza": 7,
+      "graficos": 4,
+      "tecnica": 4
+    },
     "razones": [
-      "La anterior no tiene H1 y abre con un slider de fotos de banco con texto encimado; la nueva dice qué es, dónde y 'Pedí tu turno' en la primera pantalla",
-      "Técnica: CLS de 0,351 a 0, LCP de 1,4 s a 0,47 s, peso de 1,7 MB a 110 KB",
-      "Testimonios, horario y dirección reales, con aviso de vista previa"
+      "Las fotos cambian la página: la portada (odontóloga conversando con un paciente) dice 'consultorio cálido' en un segundo; la v1 eran SVG genéricos y la web actual, fotos de banco con texto encimado y sin H1",
+      "Escena firma real: la frase 'Implantes, ortodoncia…' se ilumina palabra por palabra y abre a un zoom con la familia de tres generaciones; buena idea, pero en el celular hay un tramo de pantalla azul vacía antes de que aparezca la foto",
+      "Lo que la frena en 77: la foto de la escena no dice que es IA, la cortina deja una caja gris vacía en la captura de página completa y el botón flotante tapa texto"
     ],
     "arreglos": [
-      "Desactivar el sello 'Powered by Netlify' (lo inyecta Netlify) que tapa .flota y el texto, o subir .flota a bottom:84px",
-      "Convertir .flota en botón de llamada (tel:+543414483132) o sacarlo: el negocio no usa WhatsApp",
-      "Darle una entrada suave al titular de la portada (hoy solo se mueve la tarjeta .google)"
+      "Rotular la tercera foto (img/ambiente.jpg, la de la escena zoom, la familia): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de .escena-zoom .wow-stage.",
+      "Zoom en celular (css/wow.css, [data-wow=\"zoom\"] dentro de @media (max-width:700px)): arranca con inset 26% y deja la .wow-stage azul vacía; bajar el inset inicial a ~12% o darle a .wow-stage la misma foto borrosa de fondo para que nunca se vea un bloque liso",
+      "Cortina ([data-wow=\"curtain\"] en .foto): el marco queda gris con el rótulo flotando hasta que entra en pantalla; poner la foto con opacidad 0,15 de base o empezar en inset(0 0 60% 0) para que no parezca una imagen rota",
+      ".flota (botón de llamada) pisa la bajada de la portada y el título 'Todas las especialidades': dejar padding-right:72px en .portada p y en los títulos de lista, o mostrar .flota recién después de pasar la portada",
+      "Favicon: el único error de consola es un 404 de /favicon.ico; sumar <link rel=\"icon\" href=\"data:,\"> (o el logo) en el <head>. Al subir a Netlify, confirmar que no volvió el sello 'Powered by Netlify' sobre .flota"
     ]
   },
   "gyj-odontologia": {
     "veredicto": "MEJOR",
-    "puntaje_anterior": 4.7,
-    "puntaje_nueva": 6.8,
+    "estado_envio": "CON ARREGLOS",
+    "puntos_actual": 38,
+    "puntos_v1": 60,
+    "puntos_v2": 75,
+    "puntos_por_eje_v2": {
+      "claridad": 13,
+      "imagenes": 12,
+      "toque_humano": 7,
+      "movimiento": 6,
+      "jerarquia": 8,
+      "tipografia": 8,
+      "color": 7,
+      "confianza": 7,
+      "graficos": 3,
+      "tecnica": 4
+    },
     "razones": [
-      "La anterior queda tapada por un popup de WhatsApp que ocupa media pantalla del celular",
-      "La nueva tiene un solo protagonista (Pedí tu turno por WhatsApp) y un formulario corto que arma el mensaje",
-      "Técnica: CLS de 0,219 a 0, peso de 619 KB a 67 KB"
+      "La web actual queda tapada por un popup de WhatsApp de media pantalla en cada scroll; la v2 tiene un solo protagonista ('Pedí tu turno' por WhatsApp) y fotos con personas reales del rubro",
+      "Las fotos son de lo mejor de las seis: consultorio con pared coral y plantas (se siente de barrio, no de cadena), odontóloga enseñando a cepillarse a una nena con su mamá: es exactamente 'atendemos a todas las edades'",
+      "Lo que la frena: los steps en celular dejan huecos grandes y repiten la foto de la portada, y sigue sin reseñas"
     ],
     "arreglos": [
-      "Desactivar el sello 'Powered by Netlify' que tapa .flota y la bajada de la portada",
-      "Cambiar la ilustración de .servicios .foto, que repite el diente de la portada",
-      "Agregar 2 o 3 reseñas reales de Google (opiniones está vacío)"
+      "Rotular la tercera foto (img/ambiente.jpg, la de la escena steps, la recepción): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de [data-wow=\"steps\"] .wow-media.",
+      "Steps en celular (section.visita-steps, [data-wow=\"steps\"] con @media max-width:760px): la foto fija de 46vh + pasos de 60vh dejan pantallas casi vacías y el paso 2 queda en gris al 35 %; en celular usar la lista simple de 3 pasos (como la v1) o bajar [data-step] a min-height:auto",
+      "No repetir img/portada.jpg en .wow-media de los steps: es la misma foto del arco de la portada; usar contenido o ambiente, o una cuarta foto",
+      "Sumar 2 o 3 reseñas reales de Google en #opiniones (hoy no hay ninguna) y sacar el círculo coral decorativo de .portada .arco si no aporta (es el adorno más 'plantilla' de la página)",
+      ".flota de WhatsApp pisa 'integral' en la bajada de la portada: padding-right en .portada p o mostrarla después de la portada; agregar favicon para el 404"
     ]
   },
   "ortodoncia-rosario": {
     "veredicto": "MEJOR",
-    "puntaje_anterior": 4.6,
-    "puntaje_nueva": 6.6,
+    "estado_envio": "CON ARREGLOS",
+    "puntos_actual": 36,
+    "puntos_v1": 58,
+    "puntos_v2": 70,
+    "puntos_por_eje_v2": {
+      "claridad": 13,
+      "imagenes": 9,
+      "toque_humano": 6,
+      "movimiento": 6,
+      "jerarquia": 8,
+      "tipografia": 8,
+      "color": 7,
+      "confianza": 5,
+      "graficos": 4,
+      "tecnica": 4
+    },
     "razones": [
-      "La anterior no tiene botón principal ni H1; la nueva pone Pedí tu turno y Escribinos por WhatsApp arriba de todo",
-      "La anterior tiene 3 errores de consola, LCP de 2,4 s y 1,5 MB; la nueva no tiene errores, carga en 0,65 s y pesa 121 KB",
-      "La anterior muestra contadores de pacientes que no se pueden verificar; la nueva usa datos reales (atiende los sábados de 8 a 13 h)"
+      "La portada pegó: adolescente sonriendo con brackets, foto cálida y nítida; dice 'ortodoncia' sin leer nada. La web actual no tiene H1 ni botón y muestra contadores que se contradicen (122.980 y 143.000 pacientes)",
+      "La escena firma elige mal la foto: el zoom muestra una peatonal con una torre gótica y una catedral que no existen en Rosario. Es un lugar inventado, sin relación con la ortodoncia, y quien es de Rosario lo nota",
+      "Queda en el límite (70) por esa foto, el WhatsApp con característica 11 sin confirmar y la tercera foto sin rótulo de IA"
     ],
     "arreglos": [
-      "Desactivar el sello 'Powered by Netlify', que tapa el botón de WhatsApp de la portada y .flota",
-      "Confirmar el WhatsApp 11 5199-3558 (característica de Buenos Aires para un negocio de Rosario) antes de mandar",
-      "Cambiar la foto del aparato sobre yeso (.servicios .foto) por una sonrisa con brackets, real del cliente o ilustrativa con su rótulo"
+      "Cambiar img/ambiente.jpg de la .escena-zoom: sacar la peatonal inventada y poner una escena del consultorio (ortodoncista ajustando brackets a un chico, con la mamá al lado). Prompt propuesto y cotizado abajo",
+      "Rotular la tercera foto (img/ambiente.jpg, la de la escena zoom): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de .escena-zoom .wow-stage.",
+      "Confirmar con el negocio el WhatsApp 11 5199-3558 (característica de Buenos Aires para un consultorio de Rosario) antes de mandar; está en .flota, en el botón de la portada y en el formulario",
+      "La tarjeta 'Sáb' (.portada .google) tapa la boca y los brackets, que son justo el producto: moverla al borde inferior izquierdo, fuera de la cara",
+      "Zoom en celular con tramo azul vacío y cortina gris (mismos arreglos de css/wow.css que en el resto); .flota pisa 'turno' en la bajada; favicon 404"
     ]
   },
   "holiday-bakery": {
-    "veredicto": "NO TODAVÍA",
-    "puntaje_anterior": null,
-    "puntaje_nueva": 6.0,
+    "veredicto": "MEJOR",
+    "estado_envio": "CON ARREGLOS",
+    "puntos_actual": null,
+    "puntos_v1": 53,
+    "puntos_v2": 77,
+    "puntos_por_eje_v2": {
+      "claridad": 13,
+      "imagenes": 13,
+      "toque_humano": 6,
+      "movimiento": 6,
+      "jerarquia": 8,
+      "tipografia": 8,
+      "color": 8,
+      "confianza": 7,
+      "graficos": 4,
+      "tecnica": 4
+    },
     "razones": [
-      "Dato contradictorio en la primera pantalla: el sello dice 1975 y la bajada y el chip dicen desde 1999",
-      "La ilustración SVG del pan parece un fantasma y no da hambre; en una panadería las fotos son la venta",
-      "Web actual sin capturas (bloquea navegadores automáticos): se juzgó solo la nueva"
+      "El salto más grande de las seis (+24): la v1 tenía un pan en SVG que parecía un fantasma; ahora la portada es una bandeja de pastelitos de guayaba y queso que da hambre, y hay fotos de la bandeja de catering en una oficina y del panadero sacando pan cubano",
+      "Se corrigió la contradicción de la v1 (sello 1975 contra 'desde 1999'): ahora todo dice 1999",
+      "La frenan los steps en celular (huecos y foto repetida), el texto de plantilla 'Así es tu primera visita' en una panadería y la falta de reseñas"
     ],
     "arreglos": [
-      "Corregir sello.grande en negocios/holiday-bakery.json (1975 → 1999 u otro dato) y regenerar",
-      "Reemplazar el SVG del pan en .portada .escena y .servicios .foto por fotos reales de sus productos (o generadas con Higgsfield, con cotización y aprobación previas)",
-      "Desactivar el sello 'Powered by Netlify' que tapa .flota y simplificar el horario del bloque de pedido"
+      "Cambiar el título de section.visita 'Así es tu primera visita' por 'Cómo pedir tu bandeja' (en una panadería nadie hace 'primera visita'; se nota la plantilla)",
+      "Rotular la tercera foto (img/ambiente.jpg, la de la escena steps, el panadero): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de [data-wow=\"steps\"] .wow-media.",
+      "Steps en celular: la foto fija repite la portada (pastelitos) y deja pantallas casi vacías; en celular mostrar los 3 pasos en lista o bajar el min-height de [data-step]; usar la foto del panadero en el paso 3",
+      "Sumar 2 reseñas reales de Google y, si el cliente responde, reemplazar las fotos IA por fotos de sus productos (en panadería la foto real vende más que cualquier ilustrativa)",
+      "Ordenar el horario del bloque de pedido (hoy es una línea corrida de dos locales y dos horarios) en una lista por local; .flota tapa 'cariño' en la bajada; favicon 404"
     ]
   },
   "sunset-bakery": {
-    "veredicto": "PEOR",
-    "puntaje_anterior": 6.2,
-    "puntaje_nueva": 5.9,
+    "veredicto": "MEJOR",
+    "estado_envio": "CON ARREGLOS",
+    "puntos_actual": 61,
+    "puntos_v1": 62,
+    "puntos_v2": 74,
+    "puntos_por_eje_v2": {
+      "claridad": 13,
+      "imagenes": 10,
+      "toque_humano": 7,
+      "movimiento": 7,
+      "jerarquia": 8,
+      "tipografia": 8,
+      "color": 8,
+      "confianza": 5,
+      "graficos": 4,
+      "tecnica": 4
+    },
     "razones": [
-      "La web actual tiene fotos propias de comida que dan hambre; la nueva las cambia por una taza en SVG",
-      "El CTA 'Book now' no sirve para una panadería (viene fijo de generar.py para todo el inglés)",
-      "Gana en técnica (de 48 MB a 67 KB, sin desborde), pero eso solo no la hace verse mejor"
+      "La v2 gana en claridad, jerarquía y técnica: la web actual pesa 48 MB, desborda en escritorio y repite diez botones rojos 'Order Now'; la v2 tiene un solo protagonista y un pedido armado",
+      "Pero el negocio YA tiene fotos reales y buenas de sus pastelitos, croquetas, ropa vieja y del local; reemplazarlas por fotos IA es un retroceso en verdad, y la mujer IA detrás del mostrador, justo después de 'Andy and Mich…', se lee como si fuera la dueña",
+      "El rótulo 'Imagen ilustrativa generada con IA' está en castellano en una página en inglés"
     ],
     "arreglos": [
-      "Usar las fotos propias del negocio (pastelitos, croquetas) en .portada .escena y .servicios .foto, en WebP",
-      "Que el CTA dependa del giro en generar.py: panadería 'Order now', taller 'Book now'",
-      "Completar el horario del fin de semana (hoy solo figura lunes a viernes) y desactivar el sello 'Powered by Netlify'"
+      "Usar las fotos reales del negocio (pastelitos, croquetas, ropa vieja, el local) en .portada, .foto y la escena, con permiso del cliente, y dejar la IA solo donde no haya foto real",
+      "Escena zoom (img/ambiente.jpg): sacar la mujer IA de la parte de la historia de Andy y Mich o rotularla bien; el alt dice 'A couple behind the counter' y la foto muestra una sola persona. Corregirlo",
+      "Rótulo de las fotos en inglés en sitios con idioma 'en' ('Illustrative AI-generated image') en .credito y figcaption: lo resuelve generar.py según negocios/*.json → idioma",
+      "Rotular la tercera foto (img/ambiente.jpg, la de la escena zoom): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de .escena-zoom .wow-stage.",
+      "Zoom en celular con tramo bordó vacío y cortina rosa vacía (css/wow.css); .flota tapa 'and' en la bajada; favicon 404"
     ]
   },
   "1-auto-center": {
     "veredicto": "MEJOR",
-    "puntaje_anterior": 5.9,
-    "puntaje_nueva": 6.4,
+    "estado_envio": "CON ARREGLOS",
+    "puntos_actual": 51,
+    "puntos_v1": 60,
+    "puntos_v2": 74,
+    "puntos_por_eje_v2": {
+      "claridad": 13,
+      "imagenes": 12,
+      "toque_humano": 7,
+      "movimiento": 6,
+      "jerarquia": 8,
+      "tipografia": 8,
+      "color": 6,
+      "confianza": 6,
+      "graficos": 4,
+      "tecnica": 4
+    },
     "razones": [
-      "Mensaje claro ('No surprises on the bill') contra un H1 de 6 renglones en mayúsculas y 4 widgets peleándose",
-      "Técnica: de 778 KB, 85 pedidos, un 404 y 65 botones chicos a 76 KB y 3 pedidos sin errores",
-      "Pierde prueba visual: los sellos de ASE y TechNet y la foto real del taller pasan a ser una llave inglesa SVG repetida"
+      "La web actual tiene contenido real (reseñas, garantía 36/36, ASE) pero en el celular la tapan cuatro flotantes ('Need help?', 'Text us', idioma, accesibilidad) y tiene 65 botones chicos; la v2 dice 'No surprises on the bill' con un mecánico explicando el presupuesto: promesa y prueba en la misma pantalla",
+      "Fotos del rubro bien elegidas: disco y caliper de freno con guantes y el taller con dos autos en elevador y palmeras de Miami",
+      "La frenan el rótulo de IA en castellano en una página en inglés, los steps en celular con huecos y un texto cortado por .flota"
     ],
     "arreglos": [
-      "Que el botón principal entre en la primera pantalla del celular (achicar .escena .arco) y sacar el sello 'Powered by Netlify' que lo tapa",
-      "Sumar los sellos de ASE y TechNet y una foto real del taller en lugar de la segunda llave",
-      "Sacar el 'Hollywood shop' del horario en negocios/1-auto-center.json y agregar el puntaje en estrellas al sello de 264+ reseñas"
+      "Rótulo de las fotos en inglés ('Illustrative AI-generated image') en .credito y figcaption: hoy dice 'Imagen ilustrativa generada con IA' en un sitio en inglés (generar.py, según idioma)",
+      "Rotular la tercera foto (img/ambiente.jpg, la de la escena steps, el taller): hoy es la única sin \"Imagen ilustrativa generada con IA\". Agregar <span class=\"credito\"> dentro de [data-wow=\"steps\"] .wow-media.",
+      "Steps en celular (section.visita-steps): pantallas vacías y foto de portada repetida en el paso 1; en celular usar lista o reducir [data-step] y no reusar img/portada.jpg",
+      ".flota tapa 'Monday to F…' en 'Two locations' y el borde del botón de portada: padding-right en el texto o mostrar .flota después de la portada",
+      "Color: el amarillo del logo solo aparece en una mancha detrás de la foto; usarlo en el sello 264+ o en los números de los pasos para que se sienta la marca. Favicon 404"
     ]
   }
 }

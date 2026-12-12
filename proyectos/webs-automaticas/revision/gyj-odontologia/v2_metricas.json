@@ -1,0 +1,27 @@
+{
+ "origen": "http://localhost:8765/gyj-odontologia/index.html",
+ "errores_consola": [
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "lcp_ms": 60,
+ "cls": 0,
+ "desborde_horizontal": false,
+ "botones_chicos": 11,
+ "ejemplos_botones_chicos": [
+  "G\nGyJ",
+  "INPUT",
+  "INPUT",
+  "INPUT",
+  "INPUT"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 4,
+ "h1": [
+  "Trabajamos para verte sonreír.\nTu odontólogo en Rosario."
+ ],
+ "titulo": "GyJ Odontología · Tu odontólogo en Rosario",
+ "noindex": true,
+ "peso_kb": 597,
+ "pedidos": 7,
+ "escritorio_desborde": false
+}

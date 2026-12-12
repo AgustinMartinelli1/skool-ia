@@ -1,14 +1,12 @@
 {
  "origen": "http://localhost:8765/ortodoncia-rosario/index.html",
- "errores_consola": [
-  "Failed to load resource: the server responded with a status of 404 (File not found)"
- ],
- "lcp_ms": 68,
+ "errores_consola": [],
+ "lcp_ms": 104,
  "cls": 0,
  "desborde_horizontal": false,
- "botones_chicos": 8,
+ "botones_chicos": 7,
  "ejemplos_botones_chicos": [
-  "O\nOrtodoncia",
+  "INPUT",
   "INPUT",
   "INPUT",
   "INPUT",
@@ -21,7 +19,7 @@
  ],
  "titulo": "Ortodoncia Rosario · Tu ortodoncista en Rosario",
  "noindex": true,
- "peso_kb": 729,
+ "peso_kb": 481,
  "pedidos": 7,
  "escritorio_desborde": false
 }

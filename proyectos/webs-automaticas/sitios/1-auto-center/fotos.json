@@ -18,9 +18,9 @@
  {
   "rol": "ambiente",
   "archivo": "img/ambiente.jpg",
-  "alt": "A clean auto repair shop with two cars on lifts and open bay doors",
-  "autor": "Imagen ilustrativa generada con IA",
-  "licencia": "Higgsfield",
-  "fuente": null
+  "alt": "Mechanics working in the 1 Auto Center shop",
+  "autor": "Photo from their current website",
+  "licencia": "propia",
+  "fuente": "https://www.autocentercorp.com"
  }
 ]
