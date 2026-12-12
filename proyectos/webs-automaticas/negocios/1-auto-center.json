@@ -22,7 +22,7 @@
   "No surprises on the bill.",
   "Your auto repair shop in Hialeah."
  ],
- "bajada": "ASE-certified mechanics and a TechNet facility, with repairs backed by a 3-year / 36,000-mile warranty. Hablamos español.",
+ "bajada": "ASE-certified mechanics in a TechNet facility. Every repair is backed by a 3-year / 36,000-mile warranty. Hablamos español.",
  "etiquetas": [
   "3-year / 36,000-mile warranty",
   "ASE-certified",
@@ -144,8 +144,8 @@
   "plantilla": "Hi, I'm {nombre}. I need {trat} at the {donde} shop."
  },
  "direccion": [
-  "1010 East 49th Street",
-  "Hialeah, FL 33013"
+  "1010 East 49th Street, Hialeah, FL 33013",
+  "Also in Hollywood: 720 S Dixie Hwy · (954) 239-7422"
  ],
  "mapa_q": "1 Auto Center Corp 1010 East 49th Street Hialeah FL",
  "horario": [
@@ -154,8 +154,8 @@
    "8:00 AM – 6:30 PM"
   ],
   [
-   "Hollywood shop",
-   "720 S Dixie Hwy · (954) 239-7422"
+   "Saturday and Sunday",
+   "Closed"
   ]
  ],
  "fotos": [
@@ -163,5 +163,6 @@
   "car brake repair"
  ],
  "desc": "1 Auto Center Corp in Hialeah and Hollywood, FL: ASE-certified auto repair with a 3-year / 36,000-mile warranty. Hablamos español.",
- "web_actual": "https://www.autocentercorp.com"
+ "web_actual": "https://www.autocentercorp.com",
+ "cta": "Book service"
 }

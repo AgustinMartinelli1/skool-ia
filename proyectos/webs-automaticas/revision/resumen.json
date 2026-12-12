@@ -1,0 +1,92 @@
+{
+  "centro-odontologico-privado": {
+    "veredicto": "MEJOR",
+    "puntaje_anterior": 4.7,
+    "puntaje_nueva": 6.8,
+    "razones": [
+      "La anterior no tiene H1 y abre con un slider de fotos de banco con texto encimado; la nueva dice qué es, dónde y 'Pedí tu turno' en la primera pantalla",
+      "Técnica: CLS de 0,351 a 0, LCP de 1,4 s a 0,47 s, peso de 1,7 MB a 110 KB",
+      "Testimonios, horario y dirección reales, con aviso de vista previa"
+    ],
+    "arreglos": [
+      "Desactivar el sello 'Powered by Netlify' (lo inyecta Netlify) que tapa .flota y el texto, o subir .flota a bottom:84px",
+      "Convertir .flota en botón de llamada (tel:+543414483132) o sacarlo: el negocio no usa WhatsApp",
+      "Darle una entrada suave al titular de la portada (hoy solo se mueve la tarjeta .google)"
+    ]
+  },
+  "gyj-odontologia": {
+    "veredicto": "MEJOR",
+    "puntaje_anterior": 4.7,
+    "puntaje_nueva": 6.8,
+    "razones": [
+      "La anterior queda tapada por un popup de WhatsApp que ocupa media pantalla del celular",
+      "La nueva tiene un solo protagonista (Pedí tu turno por WhatsApp) y un formulario corto que arma el mensaje",
+      "Técnica: CLS de 0,219 a 0, peso de 619 KB a 67 KB"
+    ],
+    "arreglos": [
+      "Desactivar el sello 'Powered by Netlify' que tapa .flota y la bajada de la portada",
+      "Cambiar la ilustración de .servicios .foto, que repite el diente de la portada",
+      "Agregar 2 o 3 reseñas reales de Google (opiniones está vacío)"
+    ]
+  },
+  "ortodoncia-rosario": {
+    "veredicto": "MEJOR",
+    "puntaje_anterior": 4.6,
+    "puntaje_nueva": 6.6,
+    "razones": [
+      "La anterior no tiene botón principal ni H1; la nueva pone Pedí tu turno y Escribinos por WhatsApp arriba de todo",
+      "La anterior tiene 3 errores de consola, LCP de 2,4 s y 1,5 MB; la nueva no tiene errores, carga en 0,65 s y pesa 121 KB",
+      "La anterior muestra contadores de pacientes que no se pueden verificar; la nueva usa datos reales (atiende los sábados de 8 a 13 h)"
+    ],
+    "arreglos": [
+      "Desactivar el sello 'Powered by Netlify', que tapa el botón de WhatsApp de la portada y .flota",
+      "Confirmar el WhatsApp 11 5199-3558 (característica de Buenos Aires para un negocio de Rosario) antes de mandar",
+      "Cambiar la foto del aparato sobre yeso (.servicios .foto) por una sonrisa con brackets, real del cliente o ilustrativa con su rótulo"
+    ]
+  },
+  "holiday-bakery": {
+    "veredicto": "NO TODAVÍA",
+    "puntaje_anterior": null,
+    "puntaje_nueva": 6.0,
+    "razones": [
+      "Dato contradictorio en la primera pantalla: el sello dice 1975 y la bajada y el chip dicen desde 1999",
+      "La ilustración SVG del pan parece un fantasma y no da hambre; en una panadería las fotos son la venta",
+      "Web actual sin capturas (bloquea navegadores automáticos): se juzgó solo la nueva"
+    ],
+    "arreglos": [
+      "Corregir sello.grande en negocios/holiday-bakery.json (1975 → 1999 u otro dato) y regenerar",
+      "Reemplazar el SVG del pan en .portada .escena y .servicios .foto por fotos reales de sus productos (o generadas con Higgsfield, con cotización y aprobación previas)",
+      "Desactivar el sello 'Powered by Netlify' que tapa .flota y simplificar el horario del bloque de pedido"
+    ]
+  },
+  "sunset-bakery": {
+    "veredicto": "PEOR",
+    "puntaje_anterior": 6.2,
+    "puntaje_nueva": 5.9,
+    "razones": [
+      "La web actual tiene fotos propias de comida que dan hambre; la nueva las cambia por una taza en SVG",
+      "El CTA 'Book now' no sirve para una panadería (viene fijo de generar.py para todo el inglés)",
+      "Gana en técnica (de 48 MB a 67 KB, sin desborde), pero eso solo no la hace verse mejor"
+    ],
+    "arreglos": [
+      "Usar las fotos propias del negocio (pastelitos, croquetas) en .portada .escena y .servicios .foto, en WebP",
+      "Que el CTA dependa del giro en generar.py: panadería 'Order now', taller 'Book now'",
+      "Completar el horario del fin de semana (hoy solo figura lunes a viernes) y desactivar el sello 'Powered by Netlify'"
+    ]
+  },
+  "1-auto-center": {
+    "veredicto": "MEJOR",
+    "puntaje_anterior": 5.9,
+    "puntaje_nueva": 6.4,
+    "razones": [
+      "Mensaje claro ('No surprises on the bill') contra un H1 de 6 renglones en mayúsculas y 4 widgets peleándose",
+      "Técnica: de 778 KB, 85 pedidos, un 404 y 65 botones chicos a 76 KB y 3 pedidos sin errores",
+      "Pierde prueba visual: los sellos de ASE y TechNet y la foto real del taller pasan a ser una llave inglesa SVG repetida"
+    ],
+    "arreglos": [
+      "Que el botón principal entre en la primera pantalla del celular (achicar .escena .arco) y sacar el sello 'Powered by Netlify' que lo tapa",
+      "Sumar los sellos de ASE y TechNet y una foto real del taller en lugar de la segunda llave",
+      "Sacar el 'Hollywood shop' del horario en negocios/1-auto-center.json y agregar el puntaje en estrellas al sello de 264+ reseñas"
+    ]
+  }
+}

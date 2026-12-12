@@ -29,8 +29,8 @@
   "Abierto todos los días"
  ],
  "sello": {
-  "grande": "1975",
-  "chico": "la panadería abrió sus puertas"
+  "grande": "1999",
+  "chico": "panadería familiar en Hialeah"
  },
  "razones": [
   [
@@ -135,19 +135,19 @@
  "mapa_q": "Holiday Bakery 5931 W 16th Ave Hialeah FL",
  "horario": [
   [
-   "5931 W 16th Ave · Lun a sáb",
+   "W 16th Ave · lun a sáb",
    "5:30 AM – 7 PM"
   ],
   [
-   "5931 W 16th Ave · Domingo",
+   "W 16th Ave · domingo",
    "5:30 AM – 3 PM"
   ],
   [
-   "Miami Lakes Dr · Lun a sáb",
+   "Miami Lakes · lun a sáb",
    "5:30 AM – 9 PM"
   ],
   [
-   "Miami Lakes Dr · Domingo",
+   "Miami Lakes · domingo",
    "5:30 AM – 5 PM"
   ]
  ],
@@ -157,5 +157,6 @@
  ],
  "desc": "Holiday Bakery: panadería cubana familiar en Hialeah desde 1999. Pan cubano, pastelitos y bandejas para eventos y empresas.",
  "arte": "pan",
- "web_actual": "https://holidaybakerymiami.com"
+ "web_actual": "https://holidaybakerymiami.com",
+ "cta": "Pide tu bandeja"
 }

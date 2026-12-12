@@ -152,6 +152,14 @@
   [
    "Monday to Friday",
    "6 AM – 6 PM"
+  ],
+  [
+   "Saturday",
+   "6 AM – 5 PM"
+  ],
+  [
+   "Sunday",
+   "7 AM – 2 PM"
   ]
  ],
  "fotos": [
@@ -160,5 +168,6 @@
  ],
  "desc": "Sunset Bakery & Cafe in Miami: family-owned Cuban bakery since 1978. Pastelitos, Cuban bread, croquetas and lunch.",
  "arte": "cafe",
- "web_actual": "https://sunsetbakerymiami.com"
+ "web_actual": "https://sunsetbakerymiami.com",
+ "cta": "Order now"
 }

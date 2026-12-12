@@ -99,6 +99,19 @@ def arte(n, vertical):
             f'<g transform="translate(60 90) scale(12)" fill="none" stroke="{p["verde"]}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">{icono}</g>'
             f'<text x="34" y="488" font-family="ui-sans-serif,system-ui" font-size="22" font-weight="700" fill="{p["verde"]}">{e(n["nombre"])}</text></svg>')
 
+def mosaico(n):
+    """Ilustración para la sección de servicios: los íconos de SUS servicios en grilla, distinta de la portada."""
+    p = paleta(n["paleta"])
+    celdas = []
+    for i, (ico, _, _) in enumerate(n["servicios"][:6]):
+        x, y = 40 + (i % 2) * 170, 60 + (i // 2) * 290
+        fondo = p["mostaza"] if i in (1, 4) else p["papel"]
+        celdas.append(f'<rect x="{x}" y="{y}" width="150" height="250" rx="28" fill="{fondo}"/>'
+                      f'<g transform="translate({x + 27} {y + 77}) scale(4)" fill="none" stroke="{p["verde"]}" stroke-width="1.6" '
+                      f'stroke-linecap="round" stroke-linejoin="round">{ICONOS.get(ico, ICONOS["estrella"])}</g>')
+    return (f'<svg viewBox="0 0 400 940" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;'
+            f'background:{p["salvia"]}" role="img" aria-label="{e(n["servicios_titulo"])}">{"".join(celdas)}</svg>')
+
 def css_de(n):
     css = re.search(r"<style>(.*?)</style>", REF, re.S).group(1)
     fam, archivo, pesos = FUENTES[n.get("fuente", "bricolage")]
@@ -114,7 +127,10 @@ def css_de(n):
     css += ("\n.google .nota b{font-size:34px}.google .cuantas{max-width:16ch}"
             ".chips-extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}"
             ".chips-extra li{padding:8px 16px;border-radius:999px;background:var(--papel);border:1px solid var(--linea);font-size:15px}"
-            ".citas cite{font-style:normal}.resumen{color:var(--tinta-2)}")
+            ".citas cite{font-style:normal}.resumen{color:var(--tinta-2)}"
+            ".flota{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.barra .btn,.marca b{white-space:nowrap}")
+    if n.get("fuente") == "unbounded":
+        css += "@media(max-width:600px){.portada h1{font-size:clamp(28px,8vw,40px)}.marca b{font-size:15px}.barra .btn{font-size:14px}}"
     return css
 
 def sprite():
@@ -141,7 +157,7 @@ def generar(slug):
 
     def img(f, clase_w, alto, prio):
         if not f:
-            return arte(n, alto > 950)
+            return arte(n, alto > 950) if prio else mosaico(n)
         atr = 'fetchpriority="high"' if prio else 'loading="lazy"'
         return f'<img src="{e(f["archivo"])}" width="{clase_w}" height="{alto}" alt="{e(f["alt"])}" {atr} decoding="async">'
 
@@ -151,7 +167,7 @@ def generar(slug):
     partes.append(f'''<header class="barra"><div class="wrap">
   <a class="marca" href="#">{marca_svg}<span><b>{e(n["corto"])}</b><small>{e(n["sub"])}</small></span></a>
   <nav aria-label="Secciones"><a href="#servicios">{t["nav"][0]}</a>{'<a href="#opiniones">' + t["nav"][1] + '</a>' if n["opiniones"] else ''}<a href="#ubicacion">{t["nav"][2]}</a></nav>
-  <a class="btn verde" href="#cita">{wa_ico if c["modo"] == "whatsapp" else ""}{e(t["cta"])}</a>
+  <a class="btn verde" href="#cita">{wa_ico if c["modo"] == "whatsapp" else ""}{e(n.get("cta", t["cta"]))}</a>
 </div></header>''')
     datos = "".join(f"<li>{e(x)}</li>" for x in n["etiquetas"])
     partes.append(f'''<main><section class="portada"><div class="wrap">
