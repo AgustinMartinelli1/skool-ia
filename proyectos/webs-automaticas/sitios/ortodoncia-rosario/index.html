@@ -8,7 +8,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f3f6fa">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-
+<link rel="preload" as="image" fetchpriority="high" href="img/portada.jpg">
+<link rel="stylesheet" href="css/wow.css">
 <style>
 /* Mundo: veterinaria clara y cálida. Un blanco con luz de parque, el verde de los árboles y el amarillo de una correa. La mascota es la protagonista. */
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage.woff2) format("woff2")}
@@ -312,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.google .nota b{font-size:34px}.google .cuantas{max-width:16ch}.chips-extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}.chips-extra li{padding:8px 16px;border-radius:999px;background:var(--papel);border:1px solid var(--linea);font-size:15px}.citas cite{font-style:normal}.resumen{color:var(--tinta-2)}.flota{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.barra .btn,.marca b{white-space:nowrap}</style>
+.google .nota b{font-size:34px}.google .cuantas{max-width:16ch}.chips-extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}.chips-extra li{padding:8px 16px;border-radius:999px;background:var(--papel);border:1px solid var(--linea);font-size:15px}.citas cite{font-style:normal}.resumen{color:var(--tinta-2)}.flota{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.barra .btn,.marca b{white-space:nowrap}.frase-sec{padding:clamp(56px,9vw,120px) 20px}.frase{font-family:var(--disp);font-weight:600;font-size:clamp(28px,4.4vw,58px);line-height:1.08;letter-spacing:-.02em;max-width:22ch;color:var(--verde);text-wrap:balance}.frase .w{display:inline-block;margin-right:.24em}.escena-zoom{background:var(--verde-hondo)}.visita-steps [data-wow=steps]{margin-top:28px}.visita-steps .wow-media{border-radius:28px;overflow:hidden}.visita-steps [data-step]{padding:0 4px}.visita-steps [data-step] .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;margin-bottom:12px}.visita-steps [data-step] h3{font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);line-height:1.1;margin-bottom:8px}.foto [data-wow=curtain] img{height:100%;object-fit:cover}@media(max-width:700px){.visita-steps [data-wow=steps] .wow-media{top:64px;height:42vh}.frase{max-width:none}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -334,13 +335,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <ul class="datos"><li>Brackets metálicos y de porcelana</li><li>Ortopedia infantil</li><li>Abrimos los sábados</li></ul>
   </div>
   <div class="escena">
-    <div class="arco"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:#dee3ea" role="img" aria-label="Ortodoncia Rosario"><circle cx="300" cy="120" r="150" fill="#e8b03a" opacity=".9"/><rect x="-40" y="330" width="300" height="300" rx="60" fill="#c8d0da" transform="rotate(-12 110 480)"/><g transform="translate(60 90) scale(12)" fill="none" stroke="#1e3a5a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M7 3c-2 0-3 2-3 4 0 3 1 5 1.5 8S6 21 8 21s2-4 4-4 2 4 4 4 2-3 2.5-6S20 10 20 7c0-2-1-4-3-4-2 0-3 1-5 1S9 3 7 3z"/><path d="M17.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" stroke-width=".9"/></g><text x="34" y="488" font-family="ui-sans-serif,system-ui" font-size="22" font-weight="700" fill="#1e3a5a">Ortodoncia Rosario</text></svg></div>
+    <div class="arco"><img src="img/portada.jpg" width="560" height="900" alt="Una adolescente sonríe con brackets" fetchpriority="high" decoding="async"><span class="credito">Imagen ilustrativa generada con IA</span></div>
     <div class="google"><span class="fuente">Ortodoncia Rosario</span><span class="nota"><b>Sáb</b></span><span class="cuantas">también atendemos de 8 a 13 h</span></div>
   </div>
 </div></section>
 <section class="razones"><div class="wrap"><h2>Por qué nos eligen</h2><ol><li><h3>Para grandes y chicos</h3><p>Brackets para adultos y ortopedia para los más chicos.</p></li><li><h3>Todo en un lugar</h3><p>Radiografía panorámica y odontología general sin salir del consultorio.</p></li><li><h3>Si te duele, vení</h3><p>Atendemos urgencias.</p></li></ol></div></section>
+<section class="frase-sec"><div class="wrap"><p class="frase" data-wow="words">Una familia de profesionales para alinear tu sonrisa, también los sábados.</p></div></section>
+<section class="wow-pin escena-zoom" data-wow="zoom" style="--len:190vh" aria-label="Una peatonal del centro de Rosario un sábado a la mañana"><div class="wow-stage"><img src="img/ambiente.jpg" alt="Una peatonal del centro de Rosario un sábado a la mañana" loading="lazy" decoding="async"></div></section>
 <section class="servicios" id="servicios"><div class="wrap">
-  <figure class="foto"><img src="img/contenido.jpg" width="800" height="1000" alt="Orthodontic Retainers" loading="lazy" decoding="async"><figcaption>Foto ilustrativa · Openverse (CC0)</figcaption></figure>
+  <figure class="foto"><div data-wow="curtain" style="height:100%"><img src="img/contenido.jpg" width="800" height="1000" alt="El ortodoncista ajusta los brackets de un chico sonriente" loading="lazy" decoding="async"></div><figcaption>Imagen ilustrativa generada con IA</figcaption></figure>
   <div><h2>Lo que hacemos</h2><p class="sub">Ortodoncia y odontología general en el centro de Rosario.</p><ul class="lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="3" y="8" width="5" height="8" rx="1.5"/><rect pathLength="1" x="9.5" y="8" width="5" height="8" rx="1.5"/><rect pathLength="1" x="16" y="8" width="5" height="8" rx="1.5"/><path pathLength="1" d="M2 12h20"/></svg><b>Brackets metálicos</b><span>El tratamiento clásico y eficaz</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.4 9.3l6-.7z"/></svg><b>Brackets de porcelana</b><span>Del color del diente, casi no se ven</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="12" cy="7" r="3.5"/><path pathLength="1" d="M5 21c0-4 3-7 7-7s7 3 7 7"/><path pathLength="1" d="M10.5 7.2h.01M13.5 7.2h.01"/></svg><b>Ortopedia infantil</b><span>Guiamos el crecimiento desde chicos</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="3" y="4" width="18" height="14" rx="2"/><path pathLength="1" d="M7 14c1-3 3-5 5-5s4 2 5 5M8 21h8"/></svg><b>Radiografía panorámica</b><span>Diagnóstico en el mismo lugar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M7 3c-2 0-3 2-3 4 0 3 1 5 1.5 8S6 21 8 21s2-4 4-4 2 4 4 4 2-3 2.5-6S20 10 20 7c0-2-1-4-3-4-2 0-3 1-5 1S9 3 7 3z"/></svg><b>Odontología general</b><span>Controles, limpiezas y arreglos</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M12 7v5l3 2"/></svg><b>Urgencias</b><span>Cuando no podés esperar</span></li></ul></div>
 </div></section>
 <section class="visita"><div class="wrap"><h2>Así es tu primera visita</h2><ol class="pasos"><li><span class="n" aria-hidden="true">1</span><h3>Escribinos</h3><p>Por WhatsApp y te damos un turno.</p></li><li><span class="n" aria-hidden="true">2</span><h3>Primera consulta</h3><p>Revisamos tu sonrisa y te mostramos las opciones.</p></li><li><span class="n" aria-hidden="true">3</span><h3>Empezamos</h3><p>Arrancamos el tratamiento con controles periódicos.</p></li></ol></div></section>
@@ -379,5 +382,6 @@ document.getElementById('ver-mapa').addEventListener('click', function () {
   this.closest('.marca-mapa').hidden = true;
 });
 </script>
+<script src="js/wow.js" defer></script>
 </body>
 </html>

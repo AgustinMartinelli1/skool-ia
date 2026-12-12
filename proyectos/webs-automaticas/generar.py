@@ -11,6 +11,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 REF = (AQUI / "plantilla" / "referencia.html").read_text(encoding="utf-8")
+WOW = AQUI.parent.parent / ".claude" / "skills" / "higgsfield-website-skill" / "assets" / "wow"
 ESTUDIO = json.loads((AQUI / "estudio.json").read_text(encoding="utf-8"))
 
 FUENTES = {
@@ -128,7 +129,15 @@ def css_de(n):
             ".chips-extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}"
             ".chips-extra li{padding:8px 16px;border-radius:999px;background:var(--papel);border:1px solid var(--linea);font-size:15px}"
             ".citas cite{font-style:normal}.resumen{color:var(--tinta-2)}"
-            ".flota{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.barra .btn,.marca b{white-space:nowrap}")
+            ".flota{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.barra .btn,.marca b{white-space:nowrap}"
+            ".frase-sec{padding:clamp(56px,9vw,120px) 20px}.frase{font-family:var(--disp);font-weight:600;font-size:clamp(28px,4.4vw,58px);line-height:1.08;letter-spacing:-.02em;max-width:22ch;color:var(--verde);text-wrap:balance}"
+            ".frase .w{display:inline-block;margin-right:.24em}"
+            ".escena-zoom{background:var(--verde-hondo)}"
+            ".visita-steps [data-wow=steps]{margin-top:28px}.visita-steps .wow-media{border-radius:28px;overflow:hidden}"
+            ".visita-steps [data-step]{padding:0 4px}.visita-steps [data-step] .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--verde);color:#fff;font-weight:800;margin-bottom:12px}"
+            ".visita-steps [data-step] h3{font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);line-height:1.1;margin-bottom:8px}"
+            ".foto [data-wow=curtain] img{height:100%;object-fit:cover}"
+            "@media(max-width:700px){.visita-steps [data-wow=steps] .wow-media{top:64px;height:42vh}.frase{max-width:none}}")
     if n.get("fuente") == "unbounded":
         css += "@media(max-width:600px){.portada h1{font-size:clamp(28px,8vw,40px)}.marca b{font-size:15px}.barra .btn{font-size:14px}}"
     return css
@@ -148,6 +157,10 @@ def generar(slug):
     fotos = json.loads((dest / "fotos.json").read_text(encoding="utf-8")) if (dest / "fotos.json").exists() else []
     portada = next((f for f in fotos if f["rol"] == "portada"), None)
     contenido = next((f for f in fotos if f["rol"] == "contenido"), None)
+    ambiente = next((f for f in fotos if f["rol"] == "ambiente"), None)
+    firma = n.get("firma", "zoom")
+    (dest / "css").mkdir(exist_ok=True); (dest / "js").mkdir(exist_ok=True)
+    shutil.copy(WOW / "wow.css", dest / "css" / "wow.css"); shutil.copy(WOW / "wow.js", dest / "js" / "wow.js")
     v = n["variantes"]
     tel_btn = f'<a class="btn linea" href="tel:{e(c["tel"])}">{t["llamar"]} {e(c["tel_ver"])}</a>'
     wa_ico = '<svg aria-hidden="true"><use href="#wa"/></svg>'
@@ -161,7 +174,7 @@ def generar(slug):
         atr = 'fetchpriority="high"' if prio else 'loading="lazy"'
         return f'<img src="{e(f["archivo"])}" width="{clase_w}" height="{alto}" alt="{e(f["alt"])}" {atr} decoding="async">'
 
-    cred = lambda f: (f'{t["foto"]} · {e(f["autor"])} ({e(f["licencia"])})' if f else "")
+    cred = lambda f: ((e(f["autor"]) if f.get("licencia") == "Higgsfield" else f'{t["foto"]} · {e(f["autor"])} ({e(f["licencia"])})') if f else "")
     partes = []
     partes.append(f'<div class="aviso">{e(t["aviso"].format(n=n["nombre"], e=ESTUDIO["nombre"]))}</div>')
     partes.append(f'''<header class="barra"><div class="wrap">
@@ -184,16 +197,27 @@ def generar(slug):
 </div></section>''')
     razones = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in n["razones"])
     partes.append(f'<section class="razones"><div class="wrap"><h2>{t["razones"]}</h2><ol>{razones}</ol></div></section>')
+    if n.get("frase"):
+        partes.append(f'<section class="frase-sec"><div class="wrap"><p class="frase" data-wow="words">{e(n["frase"])}</p></div></section>')
+    if firma == "zoom" and ambiente:
+        partes.append(f'<section class="wow-pin escena-zoom" data-wow="zoom" style="--len:190vh" aria-label="{e(ambiente["alt"])}"><div class="wow-stage">'
+                      f'<img src="{e(ambiente["archivo"])}" alt="{e(ambiente["alt"])}" loading="lazy" decoding="async"></div></section>')
     servs = "".join(f"<li>{svg_icono(i)}<b>{e(a)}</b><span>{e(b)}</span></li>" for i, a, b in n["servicios"])
     extra = ""
     if n.get("chips_extra"):
         extra = f'<p class="sub" style="margin-top:28px"><b>{e(n["chips_extra"]["titulo"])}</b></p><ul class="chips-extra">' + "".join(f"<li>{e(x)}</li>" for x in n["chips_extra"]["items"]) + "</ul>"
     partes.append(f'''<section class="servicios" id="servicios"><div class="wrap">
-  <figure class="foto">{img(contenido, 800, 1000, False)}{'<figcaption>' + cred(contenido) + '</figcaption>' if contenido else ''}</figure>
+  <figure class="foto"><div data-wow="curtain" style="height:100%">{img(contenido, 800, 1000, False)}</div>{'<figcaption>' + cred(contenido) + '</figcaption>' if contenido else ''}</figure>
   <div><h2>{e(n["servicios_titulo"])}</h2><p class="sub">{e(n["servicios_sub"])}</p><ul class="lista">{servs}</ul>{extra}</div>
 </div></section>''')
     pasos = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(n["pasos"], 1))
-    partes.append(f'<section class="visita"><div class="wrap"><h2>{t["visita"]}</h2><ol class="pasos">{pasos}</ol></div></section>')
+    fotos_pasos = [f for f in (portada, contenido, ambiente) if f]
+    if firma == "steps" and len(fotos_pasos) == 3:
+        medias = "".join(f'<img src="{e(f["archivo"])}" alt="{e(f["alt"])}" loading="lazy" decoding="async">' for f in fotos_pasos)
+        arts = "".join(f'<article data-step><span class="n" aria-hidden="true">{i}</span><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i, (a, b) in enumerate(n["pasos"], 1))
+        partes.append(f'<section class="visita visita-steps"><div class="wrap"><h2>{t["visita"]}</h2><div data-wow="steps"><div class="wow-media">{medias}</div><div>{arts}</div></div></div></section>')
+    else:
+        partes.append(f'<section class="visita"><div class="wrap"><h2>{t["visita"]}</h2><ol class="pasos">{pasos}</ol></div></section>')
     if n["opiniones"]:
         citas = "".join(f'<li><svg aria-hidden="true"><use href="#comillas"/></svg><blockquote>{e(q)}</blockquote><cite>{e(a)}</cite></li>' for q, a in n["opiniones"][:3])
         partes.append(f'''<section class="opiniones" id="opiniones"><div class="wrap"><h2>{e(n["opiniones_titulo"])}</h2>
@@ -259,12 +283,14 @@ document.getElementById('ver-mapa').addEventListener('click', function () {{
 <meta name="theme-color" content="{n["paleta"]["fondo"]}">
 <link rel="preload" href="fonts/{archivo}" as="font" type="font/woff2" crossorigin>
 {precarga}
+<link rel="stylesheet" href="css/wow.css">
 <style>{css_de(n)}</style>
 </head>
 <body>
 {sprite()}
 {chr(10).join(partes)}
 {script}
+<script src="js/wow.js" defer></script>
 </body>
 </html>'''
     (dest / "index.html").write_text(doc, encoding="utf-8")

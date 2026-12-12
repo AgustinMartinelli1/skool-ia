@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "rol": "portada",
+  "archivo": "img/portada.jpg",
+  "alt": "Bandeja de pastelitos de guayaba y queso recién horneados",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ },
+ {
+  "rol": "contenido",
+  "archivo": "img/contenido.jpg",
+  "alt": "Bandejas de croquetas, sándwiches y empanadas en una reunión de oficina",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ },
+ {
+  "rol": "ambiente",
+  "archivo": "img/ambiente.jpg",
+  "alt": "Un panadero saca pan cubano del horno al amanecer",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ }
+]

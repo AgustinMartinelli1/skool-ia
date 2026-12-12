@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "rol": "portada",
+  "archivo": "img/portada.jpg",
+  "alt": "A mechanic explains a repair estimate to a customer next to a car on a lift",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ },
+ {
+  "rol": "contenido",
+  "archivo": "img/contenido.jpg",
+  "alt": "A mechanic installs a new brake rotor and caliper",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ },
+ {
+  "rol": "ambiente",
+  "archivo": "img/ambiente.jpg",
+  "alt": "A clean auto repair shop with two cars on lifts and open bay doors",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ }
+]

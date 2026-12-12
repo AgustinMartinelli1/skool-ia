@@ -15,7 +15,25 @@ Una pieza nueva (URL, .html o video) y, si existe, la anterior (la web actual de
    y `metricas.json` (errores de consola, LCP, CLS, desborde, botones chicos, imágenes sin alt, texto chico, peso).
    Si es un video, una hoja con un cuadro por segundo.
 2. **Mirá las hojas** con la herramienta de leer imágenes. Primero la anterior, después la nueva. En celular primero: ahí se decide.
-3. **Puntuá de 1 a 10** cada eje, para la anterior y la nueva:
+3. **Planilla de 100 puntos** (puntuá la anterior y la nueva; cada eje sobre su máximo):
+
+   | Eje | Puntos | Qué mirás |
+   |---|---|---|
+   | Primera pantalla y claridad | 15 | En 5 s se entiende qué es, para quién y qué hacer, en celular |
+   | Imágenes y fotografía | 15 | Fotos reales o realistas del rubro, con personas y producto; nítidas; sin manos, caras o textos rotos de IA; con crédito. Sin fotos = máximo 4 |
+   | Toque humano | 10 | Se ven personas, la voz es cercana, hay historia y reseñas reales; no parece una plantilla |
+   | Movimiento y transiciones | 10 | Una escena firma (zoom, steps, wipe…), entrada con vida, revelados al scrollear, sin marear ni tapar texto |
+   | Jerarquía y CTA | 10 | Un protagonista por pantalla; el botón principal se encuentra en 2 s |
+   | Tipografía y espaciado | 10 | Escala, interlineado, aire parejo |
+   | Color y marca | 10 | Paleta del giro, contraste AA, se siente de ESTE negocio |
+   | Confianza y verdad | 10 | Datos reales, nada inventado, aviso de muestra, fotos IA marcadas como ilustrativas |
+   | Gráficos e íconos | 5 | Íconos coherentes, sin emoji ni adornos de IA |
+   | Técnica | 5 | Sin errores, sin desborde, LCP < 2,5 s, CLS < 0,1 |
+
+   **Umbrales:** 80 o más → LISTA PARA MANDAR · 70 a 79 → mandar después de los arreglos chicos · menos de 70 → NO TODAVÍA.
+   Si existe una versión anterior propia (`v1_*`), decí también cuántos puntos subió o bajó y por qué.
+
+   Ejes de referencia (para justificar los puntos):
    - **Claridad (5 s):** ¿se entiende qué es, para quién y qué hacer, en la primera pantalla del celular?
    - **Jerarquía y CTA:** ¿el botón principal se encuentra en 2 segundos? ¿Hay un solo protagonista por pantalla?
    - **Tipografía y espaciado:** escala, interlineado, aire parejo, nada apretado ni huérfano.
@@ -28,8 +46,8 @@ Una pieza nueva (URL, .html o video) y, si existe, la anterior (la web actual de
    - **"Se nota la IA":** ¿alguien diría al instante que es generado? (degradados de adorno, tarjetas iguales con ícono,
      frases de plantilla, eyebrow, emoji como íconos). Las reglas están en `.claude/skills/landing-negocio/SKILL.md`
      (Paso 6) y en `.claude/skills/higgsfield-website-skill/references/craft.md`.
-4. **Veredicto:** `MEJOR`, `IGUAL` o `PEOR` que la anterior, con el promedio de cada una y las 2 o 3 razones con más peso.
-   Si no hay anterior, `LISTA PARA MANDAR` o `NO TODAVÍA`.
+4. **Veredicto:** `MEJOR`, `IGUAL` o `PEOR` que la anterior (con los puntos de cada una sobre 100) y, según los umbrales,
+   `LISTA PARA MANDAR`, `CON ARREGLOS` o `NO TODAVÍA`. Las 2 o 3 razones con más peso.
 5. **Arreglos priorizados:** máximo 5, del que más mueve la aguja al que menos, cada uno con dónde está y qué cambiar
    (archivo y selector, o segundo del video).
 6. **Imágenes con Higgsfield:** si una imagen es el problema, proponé el prompt y el modelo, y pedí el costo con la

@@ -156,7 +156,8 @@
   "cuban bread bakery"
  ],
  "desc": "Holiday Bakery: panadería cubana familiar en Hialeah desde 1999. Pan cubano, pastelitos y bandejas para eventos y empresas.",
- "arte": "pan",
  "web_actual": "https://holidaybakerymiami.com",
- "cta": "Pide tu bandeja"
+ "cta": "Pide tu bandeja",
+ "firma": "steps",
+ "frase": "Pan cubano y pastelitos horneados cada mañana en Hialeah, con el mismo cariño desde 1999."
 }

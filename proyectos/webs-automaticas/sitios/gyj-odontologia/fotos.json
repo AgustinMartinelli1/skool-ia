@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "rol": "portada",
+  "archivo": "img/portada.jpg",
+  "alt": "Una paciente se ríe en el sillón mientras charla con su odontólogo",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ },
+ {
+  "rol": "contenido",
+  "archivo": "img/contenido.jpg",
+  "alt": "Una odontóloga le enseña a cepillarse a un nene sentado con su mamá",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ },
+ {
+  "rol": "ambiente",
+  "archivo": "img/ambiente.jpg",
+  "alt": "La recepcionista atiende a un paciente en la entrada del consultorio",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ }
+]

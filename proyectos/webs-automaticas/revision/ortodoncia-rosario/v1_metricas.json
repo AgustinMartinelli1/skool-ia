@@ -1,0 +1,25 @@
+{
+ "origen": "https://ancla-studio-demos.netlify.app/ortodoncia-rosario/",
+ "errores_consola": [],
+ "lcp_ms": 652,
+ "cls": 0,
+ "desborde_horizontal": false,
+ "botones_chicos": 8,
+ "ejemplos_botones_chicos": [
+  "O\nOrtodoncia",
+  "INPUT",
+  "INPUT",
+  "INPUT",
+  "INPUT"
+ ],
+ "imagenes_sin_alt": 0,
+ "textos_menores_14px": 3,
+ "h1": [
+  "Cambiá tu sonrisa.\nTu ortodoncista en Rosario."
+ ],
+ "titulo": "Ortodoncia Rosario · Tu ortodoncista en Rosario",
+ "noindex": true,
+ "peso_kb": 121,
+ "pedidos": 4,
+ "escritorio_desborde": false
+}

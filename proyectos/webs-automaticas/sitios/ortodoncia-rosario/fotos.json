@@ -1,10 +1,26 @@
 [
  {
+  "rol": "portada",
+  "archivo": "img/portada.jpg",
+  "alt": "Una adolescente sonríe con brackets",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ },
+ {
   "rol": "contenido",
   "archivo": "img/contenido.jpg",
-  "alt": "Orthodontic Retainers",
-  "autor": "Openverse",
-  "licencia": "CC0",
-  "fuente": "https://www.rawpixel.com/image/6039077/photo-image-public-domain-free"
+  "alt": "El ortodoncista ajusta los brackets de un chico sonriente",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
+ },
+ {
+  "rol": "ambiente",
+  "archivo": "img/ambiente.jpg",
+  "alt": "Una peatonal del centro de Rosario un sábado a la mañana",
+  "autor": "Imagen ilustrativa generada con IA",
+  "licencia": "Higgsfield",
+  "fuente": null
  }
 ]

@@ -1,8 +1,14 @@
-"""Baja 2 fotos con licencia libre de uso comercial (Openverse) para un negocio: portada y contenido.
+"""Baja fotos de bancos gratuitos para un negocio: portada, contenido y ambiente.
+
+Orden de fuentes:
+  1. Pexels (licencia libre, uso comercial, sin atribución obligatoria) si existe la variable PEXELS_API_KEY
+     (clave gratis en https://www.pexels.com/api/).
+  2. Openverse (Creative Commons de uso comercial y dominio público, con crédito).
+  Si no encuentra nada bueno, quedan las imágenes generadas con Higgsfield (fotos.json existente).
 
 Uso: python fotos.py <slug> [<slug> ...]   → sitios/<slug>/img/*.jpg + fotos.json (con crédito)
 """
-import json, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -23,6 +29,16 @@ def buscar(q, n=12):
             print(f"   … Openverse pide esperar, reintento en {espera}s"); time.sleep(espera)
     return []
 
+def buscar_pexels(q, orientacion, n=10):
+    clave = os.environ.get("PEXELS_API_KEY")
+    if not clave:
+        return []
+    url = "https://api.pexels.com/v1/search?" + urllib.parse.urlencode({"query": q, "per_page": n, "orientation": orientacion})
+    datos = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Authorization": clave}), timeout=30))
+    return [{"id": f"px{f['id']}", "url": f["src"]["large2x"], "width": f["width"], "title": f.get("alt") or q,
+             "creator": f["photographer"], "license": "pexels", "license_version": "", "foreign_landing_url": f["url"]}
+            for f in datos.get("photos", [])]
+
 def bajar(r, destino, ancho, alto):
     crudo = destino.with_suffix(".orig")
     crudo.write_bytes(urllib.request.urlopen(urllib.request.Request(r["url"], headers=UA), timeout=60).read())
@@ -34,8 +50,18 @@ def main(slug):
     n = json.loads((AQUI / "negocios" / f"{slug}.json").read_text(encoding="utf-8"))
     dest = AQUI / "sitios" / slug / "img"; dest.mkdir(parents=True, exist_ok=True)
     usadas, salida = set(), []
-    for rol, q, (w, h) in (("portada", n["fotos"][0], (900, 1125)), ("contenido", n["fotos"][-1], (800, 1000))):
-        for r in buscar(q):
+    previas = {f["rol"]: f for f in json.loads((AQUI / "sitios" / slug / "fotos.json").read_text(encoding="utf-8"))} if (AQUI / "sitios" / slug / "fotos.json").exists() else {}
+    roles = (("portada", n["fotos"][0], (900, 1125), "portrait"), ("contenido", n["fotos"][-1], (800, 1000), "portrait"),
+             ("ambiente", n.get("foto_ambiente", n["fotos"][0]), (1600, 900), "landscape"))
+    for rol, q, (w, h), orient in roles:
+        candidatos = []
+        try:
+            candidatos = buscar_pexels(q, orient)
+        except Exception as ex:
+            print(f"   ! Pexels: {ex}")
+        if not candidatos:
+            candidatos = buscar(q)
+        for r in candidatos:
             if r["id"] in usadas or (r.get("width") or 0) < 700:
                 continue
             try:
@@ -44,11 +70,15 @@ def main(slug):
             except Exception as ex:
                 print(f"   ! {q}: {ex}"); continue
             usadas.add(r["id"])
-            lic = f'CC {r["license"].upper()} {r.get("license_version") or ""}'.strip() if r["license"] not in ("cc0", "pdm") else r["license"].upper()
+            lic = ("Pexels" if r["license"] == "pexels" else
+                   f'CC {r["license"].upper()} {r.get("license_version") or ""}'.strip() if r["license"] not in ("cc0", "pdm") else r["license"].upper())
             salida.append({"rol": rol, "archivo": f"img/{rol}.jpg", "alt": r.get("title") or q, "autor": r.get("creator") or "Openverse",
                            "licencia": lic, "fuente": r.get("foreign_landing_url")})
             print(f"  ✓ {slug} {rol}: {r.get('title','')[:50]} · {r.get('creator')} ({lic})")
             break
+        else:
+            if rol in previas:
+                salida.append(previas[rol]); print(f"  = {slug} {rol}: se queda la imagen de Higgsfield")
     (AQUI / "sitios" / slug / "fotos.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
 
 if __name__ == "__main__":

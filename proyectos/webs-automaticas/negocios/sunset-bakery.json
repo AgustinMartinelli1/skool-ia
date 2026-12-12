@@ -167,7 +167,8 @@
   "cafe con leche cuban coffee"
  ],
  "desc": "Sunset Bakery & Cafe in Miami: family-owned Cuban bakery since 1978. Pastelitos, Cuban bread, croquetas and lunch.",
- "arte": "cafe",
  "web_actual": "https://sunsetbakerymiami.com",
- "cta": "Order now"
+ "cta": "Order now",
+ "firma": "zoom",
+ "frase": "Every pastry, dessert and meal is made fresh daily, including our Cuban bread."
 }
