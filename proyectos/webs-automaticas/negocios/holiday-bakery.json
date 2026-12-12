@@ -1,0 +1,161 @@
+{
+ "nombre": "Holiday Bakery",
+ "corto": "Holiday",
+ "sub": "Bakery · Miami",
+ "idioma": "es",
+ "mercado": "US",
+ "ciudad": "Hialeah",
+ "giro": "panaderia",
+ "fuente": "fraunces",
+ "paleta": {
+  "marca": "#6b2a18",
+  "acento": "#e9b44c",
+  "fondo": "#fbf8f4"
+ },
+ "variantes": {
+  "portada": "arco",
+  "razones": "columnas",
+  "opiniones": "dos",
+  "servicios": "izquierda"
+ },
+ "titular": [
+  "Cada día, una ocasión especial.",
+  "Panadería cubana en Hialeah."
+ ],
+ "bajada": "Pan cubano, pastelitos y bandejas para tus eventos, hechos con el mismo cariño desde 1999. Y ahora también atendemos clínicas y oficinas en el sur de Florida.",
+ "etiquetas": [
+  "Desde 1999",
+  "Dos locales en Hialeah",
+  "Abierto todos los días"
+ ],
+ "sello": {
+  "grande": "1975",
+  "chico": "la panadería abrió sus puertas"
+ },
+ "razones": [
+  [
+   "Recetas de familia",
+   "Una panadería familiar que sigue mejorando sus recetas cada año."
+  ],
+  [
+   "Para tus eventos",
+   "Bandejas de aperitivos fríos y calientes, listas para reuniones."
+  ],
+  [
+   "Para empresas",
+   "Desde 2005 llevamos nuestras bandejas a clínicas y supermercados."
+  ]
+ ],
+ "servicios_titulo": "Nuestro menú",
+ "servicios_sub": "Todo horneado aquí, en Hialeah.",
+ "servicios": [
+  [
+   "pan",
+   "Panes",
+   "Pan cubano, baguette y pan de bocadillo"
+  ],
+  [
+   "pastel",
+   "Pastelitos",
+   "Guayaba, queso, carne, y guayaba con queso"
+  ],
+  [
+   "croqueta",
+   "Croquetas y empanadas",
+   "Jamón, pollo, carne y chorizo"
+  ],
+  [
+   "bandeja",
+   "Bandejas frías",
+   "Para reuniones y eventos"
+  ],
+  [
+   "fuego",
+   "Bandejas calientes",
+   "Albóndigas, papitas rellenas, tamalitos y más"
+  ],
+  [
+   "sandwich",
+   "Sándwiches",
+   "Opciones para cada gusto"
+  ]
+ ],
+ "pasos": [
+  [
+   "Elige tu bandeja",
+   "Dinos para cuántas personas y qué te gustaría."
+  ],
+  [
+   "Confirmamos",
+   "Te llamamos para confirmar el pedido y el día."
+  ],
+  [
+   "Recoge o recibe",
+   "Lista para tu evento, recién hecha."
+  ]
+ ],
+ "opiniones": [],
+ "contacto": {
+  "modo": "mail",
+  "mail": "holidaybakeriesmiami@gmail.com",
+  "tel": "+13055582180",
+  "tel_ver": "(305) 558-2180"
+ },
+ "form": {
+  "titulo": "Pide tu bandeja",
+  "sub": "Cuéntanos para qué ocasión y te confirmamos por teléfono.",
+  "preguntas": [
+   [
+    "¿Qué necesitas?",
+    "trat",
+    [
+     "Bandeja de aperitivos fríos",
+     "Bandeja de aperitivos calientes",
+     "Pastelitos y croquetas",
+     "Pedido para mi empresa o clínica"
+    ]
+   ],
+   [
+    "¿Para cuántas personas?",
+    "cuantos",
+    [
+     "Hasta 15",
+     "15 a 40",
+     "Más de 40"
+    ]
+   ]
+  ],
+  "boton": "Enviar pedido",
+  "plantilla": "Hola, soy {nombre}. Quisiera {trat} para {cuantos} personas."
+ },
+ "direccion": [
+  "5931 W 16th Ave, Hialeah, FL 33012",
+  "7313 Miami Lakes Dr, Hialeah, FL 33014"
+ ],
+ "mapa_q": "Holiday Bakery 5931 W 16th Ave Hialeah FL",
+ "horario": [
+  [
+   "5931 W 16th Ave · Lun a sáb",
+   "5:30 AM – 7 PM"
+  ],
+  [
+   "5931 W 16th Ave · Domingo",
+   "5:30 AM – 3 PM"
+  ],
+  [
+   "Miami Lakes Dr · Lun a sáb",
+   "5:30 AM – 9 PM"
+  ],
+  [
+   "Miami Lakes Dr · Domingo",
+   "5:30 AM – 5 PM"
+  ]
+ ],
+ "fotos": [
+  "cuban pastries guava",
+  "cuban bread bakery"
+ ],
+ "desc": "Holiday Bakery: panadería cubana familiar en Hialeah desde 1999. Pan cubano, pastelitos y bandejas para eventos y empresas.",
+ "arte": "pan",
+ "web_actual": "https://holidaybakerymiami.com"
+}

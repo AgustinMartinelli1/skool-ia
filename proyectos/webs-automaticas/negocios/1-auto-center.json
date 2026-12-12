@@ -1,0 +1,167 @@
+{
+ "nombre": "1 Auto Center Corp",
+ "corto": "1 Auto Center",
+ "sub": "Hialeah · Hollywood",
+ "idioma": "en",
+ "mercado": "US",
+ "ciudad": "Hialeah",
+ "giro": "taller",
+ "fuente": "unbounded",
+ "paleta": {
+  "marca": "#1b2117",
+  "acento": "#f2c230",
+  "fondo": "#eef0ec"
+ },
+ "variantes": {
+  "portada": "ventana",
+  "razones": "columnas",
+  "opiniones": "destacada",
+  "servicios": "izquierda"
+ },
+ "titular": [
+  "No surprises on the bill.",
+  "Your auto repair shop in Hialeah."
+ ],
+ "bajada": "ASE-certified mechanics and a TechNet facility, with repairs backed by a 3-year / 36,000-mile warranty. Hablamos español.",
+ "etiquetas": [
+  "3-year / 36,000-mile warranty",
+  "ASE-certified",
+  "Hablamos español"
+ ],
+ "sello": {
+  "grande": "264+",
+  "chico": "Google reviews"
+ },
+ "razones": [
+  [
+   "Fixed right the first time",
+   "Precision repairs backed by a 3-year / 36,000-mile warranty."
+  ],
+  [
+   "Certified team",
+   "ASE-certified mechanics and modern diagnostic tools."
+  ],
+  [
+   "Two locations",
+   "Hialeah and Hollywood, Monday to Friday 8 to 6:30."
+  ]
+ ],
+ "servicios_titulo": "What we fix",
+ "servicios_sub": "From oil changes to engine and transmission work, including Tesla service.",
+ "servicios": [
+  [
+   "freno",
+   "Brakes",
+   "Inspection, pads and rotors"
+  ],
+  [
+   "aire",
+   "A/C service",
+   "Stay cool in Miami heat"
+  ],
+  [
+   "motor",
+   "Engine diagnostics & repair",
+   "We find the real cause"
+  ],
+  [
+   "engranaje",
+   "Transmission",
+   "Service and repair"
+  ],
+  [
+   "aceite",
+   "Oil change",
+   "Routine maintenance done fast"
+  ],
+  [
+   "bateria",
+   "Battery & electrical",
+   "Including Tesla service"
+  ]
+ ],
+ "pasos": [
+  [
+   "Call or book",
+   "Tell us what's going on with your car."
+  ],
+  [
+   "We diagnose",
+   "We explain the issue and the estimate before we start."
+  ],
+  [
+   "Drive away",
+   "Backed by our 3-year warranty."
+  ]
+ ],
+ "opiniones_titulo": "What our customers say",
+ "opiniones": [
+  [
+   "Giovanni and Cesar were more than helpful, changing my brakes after hours. Great, fast service, very informative. My new favorite mechanics!",
+   "Alianny T."
+  ],
+  [
+   "Honesty above all and their work is super great. Very satisfied with their service.",
+   "Kenneth L."
+  ],
+  [
+   "It took just a call to feel comfortable. Clean, quiet place. Drove from Aventura, 100% recommend.",
+   "Ignacio A."
+  ]
+ ],
+ "opiniones_fuente": "Reviews shared on our website",
+ "contacto": {
+  "modo": "tel",
+  "tel": "+17864096265",
+  "tel_ver": "(786) 409-6265",
+  "mail": "1autocentercorp@gmail.com"
+ },
+ "form": {
+  "titulo": "Book your service",
+  "sub": "Pick what you need and we'll call you back with a time.",
+  "preguntas": [
+   [
+    "What do you need?",
+    "trat",
+    [
+     "Brakes",
+     "A/C",
+     "Check engine light",
+     "Oil change",
+     "Something else"
+    ]
+   ],
+   [
+    "Which location?",
+    "donde",
+    [
+     "Hialeah",
+     "Hollywood"
+    ]
+   ]
+  ],
+  "boton": "Request appointment",
+  "plantilla": "Hi, I'm {nombre}. I need {trat} at the {donde} shop."
+ },
+ "direccion": [
+  "1010 East 49th Street",
+  "Hialeah, FL 33013"
+ ],
+ "mapa_q": "1 Auto Center Corp 1010 East 49th Street Hialeah FL",
+ "horario": [
+  [
+   "Monday to Friday",
+   "8:00 AM – 6:30 PM"
+  ],
+  [
+   "Hollywood shop",
+   "720 S Dixie Hwy · (954) 239-7422"
+  ]
+ ],
+ "fotos": [
+  "auto mechanic repair shop",
+  "car brake repair"
+ ],
+ "desc": "1 Auto Center Corp in Hialeah and Hollywood, FL: ASE-certified auto repair with a 3-year / 36,000-mile warranty. Hablamos español.",
+ "web_actual": "https://www.autocentercorp.com"
+}

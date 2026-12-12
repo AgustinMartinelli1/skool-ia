@@ -1,0 +1,167 @@
+{
+ "nombre": "GyJ Odontología",
+ "corto": "GyJ",
+ "sub": "Odontología",
+ "idioma": "es-AR",
+ "mercado": "AR",
+ "ciudad": "Rosario",
+ "giro": "dentista",
+ "fuente": "bricolage",
+ "paleta": {
+  "marca": "#0e5a52",
+  "acento": "#ff8a6b",
+  "fondo": "#f2f7f6"
+ },
+ "variantes": {
+  "portada": "arco",
+  "razones": "columnas",
+  "opiniones": "dos",
+  "servicios": "izquierda"
+ },
+ "titular": [
+  "Trabajamos para verte sonreír.",
+  "Tu odontólogo en Rosario."
+ ],
+ "bajada": "Tratamos tu boca de forma integral, a pacientes de todas las edades. Atendemos de manera particular y por más de sesenta obras sociales, en Dorrego 57.",
+ "etiquetas": [
+  "Todas las edades",
+  "Particular y obras sociales",
+  "Lun a vie de 9 a 18:30"
+ ],
+ "sello": {
+  "grande": "+60",
+  "chico": "obras sociales y prepagas"
+ },
+ "razones": [
+  [
+   "Atención personal",
+   "No solo importa la calidad del tratamiento: también cómo te tratamos."
+  ],
+  [
+   "Toda la boca",
+   "Resolvemos todas las necesidades bucodentales en un mismo centro."
+  ],
+  [
+   "Tu cobertura",
+   "Trabajamos con IAPOS, Galeno, Medifé, Avalian y muchas más."
+  ]
+ ],
+ "servicios_titulo": "Lo que hacemos por tu sonrisa",
+ "servicios_sub": "Un centro dental dedicado al tratamiento íntegro de la boca.",
+ "servicios": [
+  [
+   "diente",
+   "Odontología general",
+   "Controles, limpiezas y arreglos"
+  ],
+  [
+   "nene",
+   "Pacientes de todas las edades",
+   "De los más chicos a los grandes"
+  ],
+  [
+   "escudo",
+   "Tratamiento integral",
+   "Un plan para resolver todo lo que necesitás"
+  ],
+  [
+   "tarjeta",
+   "Obras sociales y particulares",
+   "Consultá por la tuya"
+  ]
+ ],
+ "pasos": [
+  [
+   "Escribinos",
+   "Por WhatsApp, con tu obra social si tenés."
+  ],
+  [
+   "Te damos turno",
+   "Coordinamos el día y horario que te quede cómodo."
+  ],
+  [
+   "Te atendemos",
+   "Te explicamos el tratamiento antes de empezar."
+  ]
+ ],
+ "opiniones": [],
+ "chips_extra": {
+  "titulo": "Algunas obras sociales con las que trabajamos",
+  "items": [
+   "IAPOS",
+   "Galeno",
+   "Medifé",
+   "Avalian",
+   "Federada Salud",
+   "Jerárquicos Salud",
+   "Luis Pasteur",
+   "AMR Salud",
+   "IOSFA",
+   "OSPAC"
+  ]
+ },
+ "contacto": {
+  "modo": "whatsapp",
+  "wa": "5493415074131",
+  "tel": "+5493415074131",
+  "tel_ver": "341 507-4131",
+  "mail": "consultorios@gyjodontologia.com.ar"
+ },
+ "form": {
+  "titulo": "Pedí tu turno",
+  "sub": "Elegí qué necesitás y te contestamos por WhatsApp con el horario.",
+  "preguntas": [
+   [
+    "¿Para qué es el turno?",
+    "trat",
+    [
+     "Consulta",
+     "Limpieza",
+     "Un arreglo",
+     "Para mi hijo/a",
+     "Otra cosa"
+    ]
+   ],
+   [
+    "¿Cómo te atendés?",
+    "cob",
+    [
+     "Por obra social",
+     "Particular"
+    ]
+   ],
+   [
+    "¿Cuándo te queda bien?",
+    "cuando",
+    [
+     "A la mañana",
+     "A la tarde",
+     "Lo antes posible"
+    ]
+   ]
+  ],
+  "boton": "Mandar por WhatsApp",
+  "plantilla": "Hola, soy {nombre}. Quiero un turno para {trat} ({cob}), de preferencia {cuando}."
+ },
+ "direccion": [
+  "Dorrego 57",
+  "Rosario, Santa Fe"
+ ],
+ "mapa_q": "Dorrego 57, Rosario, Santa Fe",
+ "horario": [
+  [
+   "Lunes a viernes",
+   "9 a 18:30 h"
+  ],
+  [
+   "Sábado y domingo",
+   "Cerrado"
+  ]
+ ],
+ "fotos": [
+  "dentist smiling patient",
+  "dental clinic"
+ ],
+ "desc": "GyJ Odontología en Rosario: odontología integral para todas las edades, particular y por obras sociales.",
+ "web_actual": "https://www.gyjodontologia.com.ar"
+}

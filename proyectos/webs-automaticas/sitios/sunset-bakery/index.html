@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-portada="marco" data-razones="numeros" data-opiniones="destacada" data-servicios="derecha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunset Bakery &amp; Cafe · Your Cuban bakery in Miami</title>
+<meta name="description" content="Sunset Bakery &amp; Cafe in Miami: family-owned Cuban bakery since 1978. Pastelitos, Cuban bread, croquetas and lunch.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf7f6">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+/* Mundo: veterinaria clara y cálida. Un blanco con luz de parque, el verde de los árboles y el amarillo de una correa. La mascota es la protagonista. */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage.woff2) format("woff2")}
+:root{--crema:#fbf7f6;--papel:#fefdfc;--linea:#ecd7d8;--salvia:#f1e3e3;--salvia-2:#e8ced1;--verde:#9b2c3c;--verde-hondo:#70202b;--mostaza:#f2b84b;--tinta:#3b1117;--tinta-2:#74434a;--disp:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--verde) var(--crema);-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:84px}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--tinta);background:var(--crema)}
+::selection{background:var(--mostaza);color:var(--tinta)}
+:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:6px}
+a{color:inherit;text-underline-offset:.2em}
+a[href^="tel:"]{white-space:nowrap}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance}
+p,blockquote{text-wrap:pretty}
+::placeholder{color:var(--tinta-2);opacity:1}
+img{display:block;max-width:100%}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:20px}
+.aviso{font-size:13px;text-align:center;padding:8px 16px;background:var(--verde-hondo);color:#e5c9cc}
+h2{font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.03em}
+.sub{color:var(--tinta-2);margin-top:12px;max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn svg{width:20px;height:20px}
+.btn.verde{background:var(--verde);color:var(--papel)}
+.btn.verde:hover{background:var(--verde-hondo);transform:translateY(-2px)}
+.btn.linea{border:1.5px solid var(--tinta);color:var(--tinta)}
+.btn.linea:hover{background:var(--papel)}
+.estrellas{display:inline-flex;gap:2px;color:var(--mostaza)}
+.estrellas svg{width:18px;height:18px}
+
+/* Encabezado fijo: el botón de agendar siempre a la vista */
+.barra{position:sticky;top:0;z-index:10;background:var(--crema);border-bottom:1px solid var(--linea)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.05}
+.marca svg{width:38px;height:38px;flex:none}
+.marca b{display:block;font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.marca small{font-size:12.5px;color:var(--tinta-2)}
+.barra nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+.barra nav a{text-decoration:none}
+.barra nav a:hover{text-decoration:underline}
+.barra .btn{min-height:46px;padding:0 20px;font-size:15px}
+
+/* Portada: la mascota de protagonista, la calificación encima */
+.portada{padding:clamp(36px,6vw,80px) 0 clamp(56px,8vw,104px)}
+.portada .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,72px);align-items:center}
+h1{font-weight:800;font-size:clamp(42px,4.9vw,66px);line-height:.96;letter-spacing:-.04em}
+h1 .l{display:block;overflow:clip;padding-bottom:.1em;margin-bottom:-.1em}
+h1 .l > span{display:block}
+h1 .fina{font-weight:300;color:var(--verde);letter-spacing:-.03em}
+.portada .bajada{font-size:clamp(18px,1.5vw,20px);max-width:40ch;margin-top:22px;color:var(--tinta-2)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.datos{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.datos li{font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--salvia);color:var(--verde-hondo)}
+.escena{position:relative;justify-self:center;width:min(100%,460px);padding:22px 22px 0}
+.escena::before{content:"";position:absolute;right:-6px;top:0;width:44%;aspect-ratio:1;border-radius:50%;background:var(--mostaza)}
+.escena .arco{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--salvia)}
+.escena .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.escena .credito{position:absolute;right:14px;bottom:10px;font-size:11px;color:#fff;background:rgba(27,58,40,.6);padding:2px 8px;border-radius:999px}
+.google{position:absolute;left:-14px;bottom:28px;background:var(--papel);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(28,43,34,.45);display:grid;gap:2px}
+.google .fuente{font-size:13px;font-weight:700;color:var(--tinta-2)}
+.google .nota{display:flex;align-items:center;gap:10px}
+.google .nota b{font-family:var(--disp);font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.google .cuantas{font-size:13px;color:var(--tinta-2)}
+
+/* Por qué nos eligen */
+.razones{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--linea)}
+.razones ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(28px,4vw,48px);border-top:2px solid var(--tinta)}
+.razones li{padding:24px 28px 8px 0}
+.razones li + li{padding-left:28px;border-left:1px solid var(--linea)}
+.razones h3{font-weight:700;font-size:clamp(23px,2.3vw,30px);line-height:1.1;letter-spacing:-.02em}
+.razones p{color:var(--tinta-2);margin-top:10px}
+
+/* Servicios: filas con su ícono, nunca tarjetas */
+.servicios{background:var(--salvia);padding:clamp(56px,8vw,104px) 0;overflow-x:clip}
+.servicios .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
+.foto{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--salvia-2)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;background:rgba(27,58,40,.7);padding:2px 8px;border-radius:999px;color:#f9f2f3}
+.lista{list-style:none;margin-top:24px}
+.lista li{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;align-items:start;padding:15px 0;border-top:1px solid var(--salvia-2)}
+.lista svg{width:28px;height:28px;color:var(--verde);margin-top:1px;grid-row:span 2}
+.lista b{font-family:var(--disp);font-weight:600;font-size:clamp(18px,1.6vw,21px);letter-spacing:-.015em;line-height:1.3}
+.lista span{color:var(--tinta-2);font-size:15.5px}
+
+/* Así es tu primera visita */
+.visita{padding:clamp(56px,8vw,104px) 0}
+.pasos{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:clamp(32px,4vw,52px)}
+.pasos::before{content:"";position:absolute;left:30px;right:calc(33% - 30px);top:30px;height:2px;background:var(--salvia-2)}
+.pasos::after{content:"";position:absolute;left:30px;right:calc(33% - 30px);top:30px;height:2px;background:var(--verde);transform-origin:left;transform:scaleX(1)}
+.pasos li{position:relative}
+.pasos .n{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--verde);color:var(--papel);font-family:var(--disp);font-weight:800;font-size:26px;position:relative;z-index:1}
+.pasos h3{font-weight:700;font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;margin-top:18px}
+.pasos p{color:var(--tinta-2);margin-top:8px;max-width:30ch}
+
+/* Lo que dicen nuestros clientes */
+.opiniones{background:var(--papel);padding:clamp(56px,8vw,104px) 0;border-block:1px solid var(--linea)}
+.opiniones .resumen{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--tinta-2);font-weight:600}
+.citas{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.citas li{position:relative;padding-top:44px}
+.citas li > svg{position:absolute;top:0;left:-4px;width:42px;height:42px;color:var(--mostaza)}
+.citas blockquote{font-family:var(--disp);font-weight:500;font-size:clamp(23px,2.6vw,34px);line-height:1.3;letter-spacing:-.02em}
+.citas cite{display:block;margin-top:12px;font-style:normal;font-weight:700;font-size:15px;color:var(--verde)}
+.opiniones .ver{display:inline-block;margin-top:clamp(28px,4vw,40px);font-weight:700;color:var(--verde)}
+
+/* Agenda: el bloque de color de la página */
+.agenda{background:var(--verde);color:var(--papel);padding:clamp(56px,8vw,104px) 0}
+.agenda .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.agenda .sub{color:#e0bec2}
+.agenda .contacto{list-style:none;margin-top:26px;display:grid;gap:10px;font-weight:600}
+.agenda .contacto a{color:var(--papel)}
+form{background:var(--papel);color:var(--tinta);border-radius:26px;padding:clamp(20px,3vw,30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+fieldset{border:0;margin-bottom:18px}
+legend{font-weight:700;font-size:15px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid var(--salvia-2);background:var(--crema);transition:background .15s,color .15s,border-color .15s}
+.chips label:hover{border-color:var(--tinta-2)}
+.chips input:checked + label{background:var(--verde);border-color:var(--verde);color:var(--papel)}
+.chips input:focus-visible + label{outline:2px solid var(--verde);outline-offset:2px}
+.campo span{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.campo input{width:100%;font:inherit;min-height:50px;border-radius:14px;border:1.5px solid var(--salvia-2);background:var(--crema);padding:0 16px;color:var(--tinta);caret-color:var(--verde)}
+.campo input:focus{outline:none;border-color:var(--verde)}
+form button{margin-top:20px;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--verde);color:var(--papel);font:inherit;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:background .2s}
+form button:hover{background:var(--verde-hondo)}
+form button svg{width:21px;height:21px}
+
+/* Dónde estamos */
+.lugar{padding:clamp(56px,8vw,104px) 0}
+.lugar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.lugar address{font-style:normal;font-family:var(--disp);font-size:clamp(22px,2.2vw,28px);line-height:1.3;letter-spacing:-.015em;margin-top:14px}
+.horario{list-style:none;margin-top:18px}
+.horario li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.horario span{color:var(--tinta-2);text-align:right}
+.lugar p{color:var(--tinta-2);margin-top:14px}
+.mapa{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:var(--salvia);display:grid;place-items:center;text-align:center}
+.mapa > svg.calles{position:absolute;inset:0;width:100%;height:100%;color:var(--salvia-2)}
+.mapa .marca-mapa{position:relative;display:grid;justify-items:center;gap:12px;padding:20px}
+.mapa .pin{width:46px;height:46px;color:var(--verde)}
+.mapa .botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.mapa button,.mapa a{min-height:46px;padding:0 18px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+.mapa button{border:0;background:var(--verde);color:var(--papel)}
+.mapa a{border:1.5px solid var(--verde);color:var(--verde);background:var(--papel)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{background:var(--verde-hondo);color:#dcb6bb;padding:28px 0 100px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.flota{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#9b2c3c;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.5);z-index:11}
+.flota svg{width:30px;height:30px}
+
+/* ── Variantes (Paso 4 del skill): cada demo combina una portada, unas razones, unas opiniones y un lado para la foto de servicios.
+   Esta página usa portada «arco», razones «columnas», opiniones «dos» y servicios «izquierda», que son los estilos de arriba. Copia solo los bloques de las variantes que elijas. ── */
+/* Portada · marco: foto en rectángulo con un bloque del acento desplazado detrás */
+[data-portada="marco"] .portada .wrap{grid-template-columns:.96fr 1.04fr}
+[data-portada="marco"] .escena{width:min(100%,470px);padding:0 28px 28px 0}
+[data-portada="marco"] .escena::before{inset:28px 0 0 28px;width:auto;aspect-ratio:auto;border-radius:28px}
+[data-portada="marco"] .escena .arco{border-radius:28px}
+[data-portada="marco"] .google{left:auto;right:-6px;top:26px;bottom:auto}
+/* Portada · ventana: texto centrado arriba y la foto ancha abajo, con una píldora del acento */
+[data-portada="ventana"] .portada .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+[data-portada="ventana"] .portada .texto{display:flex;flex-direction:column;align-items:center;max-width:820px}
+[data-portada="ventana"] .portada .bajada{margin-inline:auto}
+[data-portada="ventana"] .acciones,[data-portada="ventana"] .datos{justify-content:center}
+[data-portada="ventana"] .escena{width:100%;padding:0;margin-top:clamp(36px,5vw,60px)}
+[data-portada="ventana"] .escena::before{right:-12px;left:auto;top:-20px;width:clamp(120px,14vw,190px);height:clamp(54px,6vw,80px);aspect-ratio:auto;border-radius:999px}
+[data-portada="ventana"] .escena .arco{aspect-ratio:16/7;border-radius:28px}
+[data-portada="ventana"] .escena .arco img{object-position:50% 38%}
+[data-portada="ventana"] .google{left:24px;bottom:24px}
+/* Razones · números: el título a un lado y las tres razones numeradas al otro */
+[data-razones="numeros"] .razones .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start}
+[data-razones="numeros"] .razones ol{grid-template-columns:1fr;margin-top:0;counter-reset:razon}
+[data-razones="numeros"] .razones li,[data-razones="numeros"] .razones li + li{display:grid;grid-template-columns:clamp(58px,5vw,76px) 1fr;column-gap:18px;padding:24px 0;border-left:0}
+[data-razones="numeros"] .razones li + li{border-top:1px solid var(--linea)}
+[data-razones="numeros"] .razones li::before{counter-increment:razon;content:"0" counter(razon);grid-row:span 2;font-family:var(--disp);font-weight:300;font-variant-numeric:tabular-nums;font-size:clamp(40px,4vw,56px);line-height:.9;color:var(--verde)}
+[data-razones="numeros"] .razones p{margin-top:6px}
+/* Opiniones · destacada: una cita grande y la otra más chica debajo */
+[data-opiniones="destacada"] .citas{grid-template-columns:1fr;gap:28px}
+[data-opiniones="destacada"] .citas li:first-child blockquote{font-size:clamp(28px,3.6vw,46px);max-width:26ch}
+[data-opiniones="destacada"] .citas li + li{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding-top:22px;border-top:1px solid var(--linea);max-width:62ch}
+[data-opiniones="destacada"] .citas li + li > svg{position:static;width:30px;height:30px}
+[data-opiniones="destacada"] .citas li + li blockquote{font-size:clamp(19px,1.7vw,22px)}
+[data-opiniones="destacada"] .citas li + li cite{grid-column:2}
+/* Servicios · foto a la derecha */
+[data-servicios="derecha"] .servicios .wrap{grid-template-columns:1.15fr .85fr}
+[data-servicios="derecha"] .servicios .foto{order:2}
+@media (prefers-reduced-motion:no-preference){
+  [data-portada="marco"] .escena::before{animation:desliza-bloque 1.1s var(--ease) .15s backwards,flota 9s ease-in-out 1.3s infinite alternate}
+  @keyframes desliza-bloque{from{transform:translate(-28px,-28px)}}
+}
+
+/* Movimiento en tres capas: la portada entra, la página se revela al bajar y todo responde al tocar.
+   Solo transform, clip-path y trazos: el texto nunca arranca transparente (contraste) y la foto de portada se ve desde el primer cuadro (LCP). */
+@media (prefers-reduced-motion:no-preference){
+  /* 1 · La portada entra */
+  .portada .l > span{animation:sube-linea 1s var(--ease) backwards}
+  .portada .l + .l > span{animation-delay:.12s}
+  .portada .bajada{animation:destapa .9s var(--ease) .3s backwards}
+  .portada .acciones{animation:destapa .9s var(--ease) .42s backwards}
+  .portada .datos li{animation:asoma .7s var(--ease) backwards}
+  .portada .datos li:nth-child(1){animation-delay:.56s}
+  .portada .datos li:nth-child(2){animation-delay:.64s}
+  .portada .datos li:nth-child(3){animation-delay:.72s}
+  .escena::before{animation:crece 1.1s var(--ease) .15s backwards,flota 9s ease-in-out 1.3s infinite alternate}
+  .escena .arco img{animation:enfoca 1.6s var(--ease) backwards}
+  .google{animation:aterriza .9s var(--ease) .7s backwards}
+  .google .estrellas svg{animation:brilla .5s var(--ease) backwards}
+  .google .estrellas svg:nth-child(1){animation-delay:1s}
+  .google .estrellas svg:nth-child(2){animation-delay:1.07s}
+  .google .estrellas svg:nth-child(3){animation-delay:1.14s}
+  .google .estrellas svg:nth-child(4){animation-delay:1.21s}
+  .google .estrellas svg:nth-child(5){animation-delay:1.28s}
+  @keyframes sube-linea{from{transform:translateY(105%)}}
+  @keyframes destapa{from{clip-path:inset(0 0 100% 0);transform:translateY(16px)}}
+  @keyframes asoma{from{transform:translateY(14px) scale(.94)}}
+  @keyframes crece{from{transform:scale(.25)}}
+  @keyframes flota{to{transform:translate(-10px,12px)}}
+  @keyframes enfoca{from{transform:scale(1.14)}}
+  @keyframes aterriza{from{transform:translateY(30px) scale(.9)}}
+  @keyframes brilla{from{transform:scale(0) rotate(-45deg)}}
+
+  /* 2 · La página se revela al bajar */
+  @supports (animation-timeline: view()){
+    .barra{animation:sombra linear both;animation-timeline:scroll(root);animation-range:0 160px}
+    @keyframes sombra{to{box-shadow:0 12px 30px -20px rgba(28,43,34,.5)}}
+    .escena{animation:paralaje linear both;animation-timeline:scroll(root);animation-range:0 700px}
+    @keyframes paralaje{to{translate:0 -48px}}
+    main h2{animation:titulo linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    @keyframes titulo{from{clip-path:inset(0 0 100% 0);transform:translateY(.45em)}to{clip-path:inset(-.25em)}}
+    .razones li{animation:sube linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    .razones li:nth-child(2){animation-range:entry 8% cover 34%}
+    .razones li:nth-child(3){animation-range:entry 16% cover 40%}
+    @keyframes sube{from{transform:translateY(56px)}}
+    .foto img{animation:revela linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    @keyframes revela{from{clip-path:inset(100% 0 0 0 round 28px);transform:scale(1.12)}}
+    .lista li{animation:desliza linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+    @keyframes desliza{from{transform:translateX(32px)}}
+    .lista svg *{stroke-dasharray:1;animation:traza linear both;animation-timeline:view();animation-range:entry 15% cover 32%}
+    @keyframes traza{from{stroke-dashoffset:1}}
+    .pasos::after{animation:camino linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+    @keyframes camino{from{transform:scaleX(0)}}
+    .pasos .n{animation:aparece linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+    @keyframes aparece{from{transform:scale(.35) rotate(-20deg)}}
+    .citas li > svg{animation:comilla linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+    @keyframes comilla{from{transform:translateY(24px) rotate(-14deg) scale(.5)}}
+    .citas blockquote{animation:sube-cita linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    @keyframes sube-cita{from{transform:translateY(.7em)}}
+    form{animation:sube-form linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    @keyframes sube-form{from{transform:translateY(80px) rotate(1.5deg)}}
+    .mapa{animation:abre linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    @keyframes abre{from{clip-path:inset(0 0 0 100% round 26px)}to{clip-path:inset(0 round 26px)}}
+  }
+
+  /* 3 · Todo responde al tocar */
+  .btn svg,.lista svg,.google{transition:transform .35s var(--ease)}
+  .btn:hover svg{transform:rotate(-10deg) scale(1.1)}
+  .lista li:hover svg{transform:translateX(4px) scale(1.08)}
+  .lista li:hover b{color:var(--verde)}
+  .escena:hover .google{transform:translateY(-6px)}
+  .chips label{transition:background .15s,color .15s,border-color .15s,transform .15s var(--ease)}
+  .chips label:active{transform:scale(.95)}
+  .flota::after{content:"";position:absolute;inset:0;border-radius:50%;animation:llama 2.4s var(--ease) 2.5s 3}
+  @keyframes llama{from{box-shadow:0 0 0 0 rgba(31,122,70,.55)}to{box-shadow:0 0 0 20px rgba(31,122,70,0)}}
+}
+@media (max-width:900px){
+  .barra nav{display:none}
+  .portada .wrap,.servicios .wrap,.agenda .wrap,.lugar .wrap{grid-template-columns:1fr}
+  .razones ol{grid-template-columns:1fr}
+  .razones li,.razones li + li{padding:20px 0 4px;border-left:0}
+  .razones li + li{border-top:1px solid var(--linea)}
+  .portada .wrap{display:flex;flex-direction:column;gap:0}
+  .portada .texto{display:contents}
+  .portada h1{order:1}
+  .escena{order:2;width:min(100%,380px);margin:26px auto 4px}
+  .escena .arco{aspect-ratio:1/1}
+  .portada .bajada,.acciones,.datos{order:3}
+  .pasos{grid-template-columns:1fr;gap:26px}
+  .pasos::before,.pasos::after{display:none}
+  .pasos li{display:grid;grid-template-columns:60px 1fr;column-gap:18px}
+  .pasos li:not(:last-child)::before{content:"";position:absolute;left:29px;top:60px;bottom:-26px;width:2px;background:var(--verde)}
+  .pasos .n{grid-row:span 2}
+  .pasos h3{margin-top:12px}
+  .citas{grid-template-columns:1fr}
+  .foto{aspect-ratio:4/4.2}
+}
+@media (max-width:900px){
+  [data-portada] .portada .wrap{display:flex;flex-direction:column;gap:0}
+  [data-portada] .portada .texto{display:contents}
+  [data-portada="marco"] .escena{width:min(100%,380px);margin:26px auto 4px;padding:0 20px 20px 0}
+  [data-portada="marco"] .escena::before{inset:20px 0 0 20px}
+  [data-portada="marco"] .escena .arco{aspect-ratio:1/1}
+  [data-portada="marco"] .google{right:0}
+  [data-portada="ventana"] .escena{width:100%;margin:26px 0 4px}
+  [data-portada="ventana"] .escena .arco{aspect-ratio:4/3}
+  [data-razones="numeros"] .razones .wrap{grid-template-columns:1fr}
+  [data-servicios="derecha"] .servicios .wrap{grid-template-columns:1fr}
+  [data-servicios="derecha"] .servicios .foto{order:0}
+}
+@media (max-width:520px){
+  .marca small{display:none}
+  .barra .btn{padding:0 16px}
+  .google{left:0}
+  .horario li{display:block}
+  .horario span{display:block;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.google .nota b{font-size:34px}.google .cuantas{max-width:16ch}.chips-extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}.chips-extra li{padding:8px 16px;border-radius:999px;background:var(--papel);border:1px solid var(--linea);font-size:15px}.citas cite{font-style:normal}.resumen{color:var(--tinta-2)}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="estrella" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.9 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="comillas" viewBox="0 0 48 48"><path fill="currentColor" d="M8 36V25c0-8 4-13 12-15l1.5 3.5C17 15 15 18 15 22h6v14H8zm19 0V25c0-8 4-13 12-15l1.5 3.5C36 15 34 18 34 22h6v14H27z"/></symbol>
+</svg>
+<div class="aviso">Preview · design proposal for Sunset Bakery &amp; Cafe, prepared by Ancla Studio. Not the official website.</div>
+<header class="barra"><div class="wrap">
+  <a class="marca" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#9b2c3c"/><text x="16" y="21.5" text-anchor="middle" font-family='Bricolage Grotesque' font-weight="800" font-size="15" fill="#f2b84b">S</text></svg><span><b>Sunset</b><small>Bakery &amp; Cafe</small></span></a>
+  <nav aria-label="Secciones"><a href="#servicios">Services</a><a href="#opiniones">Reviews</a><a href="#ubicacion">Location</a></nav>
+  <a class="btn verde" href="#cita">Book now</a>
+</div></header>
+<main><section class="portada"><div class="wrap">
+  <div class="texto">
+    <h1><span class="l"><span>Made fresh daily, since 1978.</span></span><span class="l fina"><span>Your Cuban bakery in Miami.</span></span></h1>
+    <p class="bajada">Pastelitos, Cuban bread, cafecito and tremendo lunch, all made fresh every day. Come by and come hungry.</p>
+    <div class="acciones"><a class="btn verde" href="#cita">Order for your office or party</a><a class="btn linea" href="tel:+13052797888">Call (305) 279-7888</a></div>
+    <ul class="datos"><li>Family owned since 1978</li><li>Open 6 AM</li><li>Delivery on Uber Eats</li></ul>
+  </div>
+  <div class="escena">
+    <div class="arco"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:#f1e3e3" role="img" aria-label="Sunset Bakery &amp; Cafe"><circle cx="300" cy="120" r="150" fill="#f2b84b" opacity=".9"/><rect x="-40" y="330" width="300" height="300" rx="60" fill="#e8ced1" transform="rotate(-12 110 480)"/><g transform="translate(60 90) scale(12)" fill="none" stroke="#9b2c3c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1 1 1.5 1 2.5S8 7 8 7M12 3c0 1 1 1.5 1 2.5S12 7 12 7"/></g><text x="34" y="488" font-family="ui-sans-serif,system-ui" font-size="22" font-weight="700" fill="#9b2c3c">Sunset Bakery &amp; Cafe</text></svg></div>
+    <div class="google"><span class="fuente">Sunset Bakery &amp; Cafe</span><span class="nota"><b>1978</b></span><span class="cuantas">family owned and operated</span></div>
+  </div>
+</div></section>
+<section class="razones"><div class="wrap"><h2>Why people choose us</h2><ol><li><h3>Fresh every morning</h3><p>Every pastry, dessert and meal is made daily, including our Cuban bread.</p></li><li><h3>A full menu</h3><p>From a cafecito y croqueta to a plate of ropa vieja.</p></li><li><h3>Like abuela&#x27;s</h3><p>Andy and Mich keep the authentic flavors coming since 2017.</p></li></ol></div></section>
+<section class="servicios" id="servicios"><div class="wrap">
+  <figure class="foto"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:#f1e3e3" role="img" aria-label="Sunset Bakery &amp; Cafe"><circle cx="300" cy="120" r="150" fill="#f2b84b" opacity=".9"/><rect x="-40" y="330" width="300" height="300" rx="60" fill="#e8ced1" transform="rotate(-12 110 480)"/><g transform="translate(60 90) scale(12)" fill="none" stroke="#9b2c3c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1 1 1.5 1 2.5S8 7 8 7M12 3c0 1 1 1.5 1 2.5S12 7 12 7"/></g><text x="34" y="488" font-family="ui-sans-serif,system-ui" font-size="22" font-weight="700" fill="#9b2c3c">Sunset Bakery &amp; Cafe</text></svg></figure>
+  <div><h2>Customer favorites</h2><p class="sub">Order at the counter, by phone or for delivery.</p><ul class="lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 16l9-10 9 10z"/><path pathLength="1" d="M3 16c3 2 15 2 18 0M8 12h8"/></svg><b>Pastelitos</b><span>Guava, cheese, and meat</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="3" y="9" width="18" height="7" rx="3.5"/><path pathLength="1" d="M7 11.5h.01M11 13h.01M15 11.5h.01"/></svg><b>Croquetas de jamón</b><span>The classic, always fresh</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 14c0-5 3.5-8 8-8s8 3 8 8v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path pathLength="1" d="M9 9l1.5 3M13 8l1.5 3.5"/></svg><b>Pan cubano con mantequilla</b><span>Baked here every day</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="12" cy="12" r="8"/><circle pathLength="1" cx="12" cy="12" r="4.5"/></svg><b>Ropa vieja &amp; picadillo</b><span>Real Cuban lunch plates</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 11c2-4 5-6 9-6s7 2 9 6z"/><path pathLength="1" d="M3 14h18M4 17h16c0 1.5-1 2-2 2H6c-1 0-2-.5-2-2z"/></svg><b>Pan con bistec</b><span>A Miami favorite</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12h16v8H4zM4 16c2 1 4 1 6 0s4-1 6 0 3 1 4 0"/><path pathLength="1" d="M12 12V8M12 5v.5"/></svg><b>Cakes by The Glass Oven</b><span>Including their famous messy cake</span></li></ul></div>
+</div></section>
+<section class="visita"><div class="wrap"><h2>How it works</h2><ol class="pasos"><li><span class="n" aria-hidden="true">1</span><h3>Call or stop by</h3><p>Order at the counter or by phone.</p></li><li><span class="n" aria-hidden="true">2</span><h3>We prepare it</h3><p>Fresh pastries, trays and lunch plates.</p></li><li><span class="n" aria-hidden="true">3</span><h3>Pick it up</h3><p>Or get it delivered through Uber Eats.</p></li></ol></div></section>
+<section class="opiniones" id="opiniones"><div class="wrap"><h2>What our customers say</h2>
+  <p class="resumen">Reviews shared on our website</p><ul class="citas"><li><svg aria-hidden="true"><use href="#comillas"/></svg><blockquote>Feels like home! Very nice people that help you. Food is always tasting great.</blockquote><cite>Kenneth P.</cite></li><li><svg aria-hidden="true"><use href="#comillas"/></svg><blockquote>It smelled like my abuela&#x27;s kitchen! The black beans and rice like the ones I used to eat when I was 12.</blockquote><cite>Joe C.</cite></li><li><svg aria-hidden="true"><use href="#comillas"/></svg><blockquote>These pastries are super fresh. They remember what I always order.</blockquote><cite>Juliette P.</cite></li></ul></div></section>
+<section class="agenda" id="cita"><div class="wrap">
+  <div><h2>Order for your office or party</h2><p class="sub">Tell us what you need and we&#x27;ll call you back to confirm.</p>
+    <ul class="contacto"><li>Monday to Friday 6 AM – 6 PM</li><li><a href="tel:+13052797888">(305) 279-7888</a></li></ul></div>
+  <form id="form-cita"><fieldset><legend>What are you craving?</legend><div class="chips"><input type="radio" name="trat" id="trat0" value="pastelitos" checked><label for="trat0">Pastelitos</label><input type="radio" name="trat" id="trat1" value="croquetas"><label for="trat1">Croquetas</label><input type="radio" name="trat" id="trat2" value="a lunch order"><label for="trat2">A lunch order</label><input type="radio" name="trat" id="trat3" value="a cake"><label for="trat3">A cake</label></div></fieldset><fieldset><legend>For how many?</legend><div class="chips"><input type="radio" name="cuantos" id="cuantos0" value="just me" checked><label for="cuantos0">Just me</label><input type="radio" name="cuantos" id="cuantos1" value="a small group"><label for="cuantos1">A small group</label><input type="radio" name="cuantos" id="cuantos2" value="a party"><label for="cuantos2">A party</label></div></fieldset>
+    <label class="campo"><span>Your name</span><input name="nombre" autocomplete="given-name" placeholder="What&#x27;s your name?"></label>
+    <button type="submit">Send order request</button>
+  </form>
+</div></section>
+<section class="lugar" id="ubicacion"><div class="wrap">
+  <div><h2>Find us</h2><address>8788 SW 72nd St<br>Miami, FL 33173</address><ul class="horario"><li><b>Monday to Friday</b><span>6 AM – 6 PM</span></li></ul>
+    <p><a href="tel:+13052797888">(305) 279-7888</a></p></div>
+  <div class="mapa" id="mapa">
+    <svg class="calles" viewBox="0 0 400 300" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" aria-hidden="true"><path d="M-10 92h420M-10 208h420M118 -10v320M286 -10v320"/><path d="M-10 300L400 20" stroke-width="7"/></svg>
+    <div class="marca-mapa"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <div class="botones"><button type="button" id="ver-mapa">Show the map here</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Sunset%20Bakery%208788%20SW%2072nd%20St%20Miami%20FL" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+  </div>
+</div></section></main>
+<footer><div class="wrap"><span>Sunset Bakery &amp; Cafe · 8788 SW 72nd St · Miami, FL 33173</span><span>Design preview prepared by Ancla Studio · not the official website.</span></div></footer>
+<a class="flota" href="tel:+13052797888" aria-label="Call (305) 279-7888"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:26px;height:26px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+<script>
+document.getElementById('form-cita').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var d = new FormData(this), txt = "Hi, I'm {nombre}. I'd like to order {trat} for {cuantos}.";
+  d.forEach(function (val, k) { txt = txt.replace('{' + k + '}', (val || '').trim()); });
+  txt = txt.replace(/\s*(soy|I'm)\s*\./, '').replace('{nombre}', '');
+  location.href = 'mailto:nikadammartinez@gmail.com?subject=' + encodeURIComponent("Order for your office or party") + '&body=' + encodeURIComponent(txt);
+});
+document.getElementById('ver-mapa').addEventListener('click', function () {
+  var f = document.createElement('iframe');
+  f.src = 'https://www.google.com/maps?q=Sunset%20Bakery%208788%20SW%2072nd%20St%20Miami%20FL&output=embed';
+  f.title = "Sunset Bakery & Cafe";
+  document.getElementById('mapa').appendChild(f);
+  this.closest('.marca-mapa').hidden = true;
+});
+</script>
+</body>
+</html>

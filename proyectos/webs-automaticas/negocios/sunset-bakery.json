@@ -1,0 +1,164 @@
+{
+ "nombre": "Sunset Bakery & Cafe",
+ "corto": "Sunset",
+ "sub": "Bakery & Cafe",
+ "idioma": "en",
+ "mercado": "US",
+ "ciudad": "Miami",
+ "giro": "panaderia",
+ "fuente": "bricolage",
+ "paleta": {
+  "marca": "#9b2c3c",
+  "acento": "#f2b84b",
+  "fondo": "#fbf7f6"
+ },
+ "variantes": {
+  "portada": "marco",
+  "razones": "numeros",
+  "opiniones": "destacada",
+  "servicios": "derecha"
+ },
+ "titular": [
+  "Made fresh daily, since 1978.",
+  "Your Cuban bakery in Miami."
+ ],
+ "bajada": "Pastelitos, Cuban bread, cafecito and tremendo lunch, all made fresh every day. Come by and come hungry.",
+ "etiquetas": [
+  "Family owned since 1978",
+  "Open 6 AM",
+  "Delivery on Uber Eats"
+ ],
+ "sello": {
+  "grande": "1978",
+  "chico": "family owned and operated"
+ },
+ "razones": [
+  [
+   "Fresh every morning",
+   "Every pastry, dessert and meal is made daily, including our Cuban bread."
+  ],
+  [
+   "A full menu",
+   "From a cafecito y croqueta to a plate of ropa vieja."
+  ],
+  [
+   "Like abuela's",
+   "Andy and Mich keep the authentic flavors coming since 2017."
+  ]
+ ],
+ "servicios_titulo": "Customer favorites",
+ "servicios_sub": "Order at the counter, by phone or for delivery.",
+ "servicios": [
+  [
+   "pastel",
+   "Pastelitos",
+   "Guava, cheese, and meat"
+  ],
+  [
+   "croqueta",
+   "Croquetas de jamón",
+   "The classic, always fresh"
+  ],
+  [
+   "pan",
+   "Pan cubano con mantequilla",
+   "Baked here every day"
+  ],
+  [
+   "plato",
+   "Ropa vieja & picadillo",
+   "Real Cuban lunch plates"
+  ],
+  [
+   "sandwich",
+   "Pan con bistec",
+   "A Miami favorite"
+  ],
+  [
+   "torta",
+   "Cakes by The Glass Oven",
+   "Including their famous messy cake"
+  ]
+ ],
+ "pasos": [
+  [
+   "Call or stop by",
+   "Order at the counter or by phone."
+  ],
+  [
+   "We prepare it",
+   "Fresh pastries, trays and lunch plates."
+  ],
+  [
+   "Pick it up",
+   "Or get it delivered through Uber Eats."
+  ]
+ ],
+ "opiniones_titulo": "What our customers say",
+ "opiniones": [
+  [
+   "Feels like home! Very nice people that help you. Food is always tasting great.",
+   "Kenneth P."
+  ],
+  [
+   "It smelled like my abuela's kitchen! The black beans and rice like the ones I used to eat when I was 12.",
+   "Joe C."
+  ],
+  [
+   "These pastries are super fresh. They remember what I always order.",
+   "Juliette P."
+  ]
+ ],
+ "opiniones_fuente": "Reviews shared on our website",
+ "contacto": {
+  "modo": "tel",
+  "tel": "+13052797888",
+  "tel_ver": "(305) 279-7888",
+  "mail": "nikadammartinez@gmail.com"
+ },
+ "form": {
+  "titulo": "Order for your office or party",
+  "sub": "Tell us what you need and we'll call you back to confirm.",
+  "preguntas": [
+   [
+    "What are you craving?",
+    "trat",
+    [
+     "Pastelitos",
+     "Croquetas",
+     "A lunch order",
+     "A cake"
+    ]
+   ],
+   [
+    "For how many?",
+    "cuantos",
+    [
+     "Just me",
+     "A small group",
+     "A party"
+    ]
+   ]
+  ],
+  "boton": "Send order request",
+  "plantilla": "Hi, I'm {nombre}. I'd like to order {trat} for {cuantos}."
+ },
+ "direccion": [
+  "8788 SW 72nd St",
+  "Miami, FL 33173"
+ ],
+ "mapa_q": "Sunset Bakery 8788 SW 72nd St Miami FL",
+ "horario": [
+  [
+   "Monday to Friday",
+   "6 AM – 6 PM"
+  ]
+ ],
+ "fotos": [
+  "cuban pastries",
+  "cafe con leche cuban coffee"
+ ],
+ "desc": "Sunset Bakery & Cafe in Miami: family-owned Cuban bakery since 1978. Pastelitos, Cuban bread, croquetas and lunch.",
+ "arte": "cafe",
+ "web_actual": "https://sunsetbakerymiami.com"
+}

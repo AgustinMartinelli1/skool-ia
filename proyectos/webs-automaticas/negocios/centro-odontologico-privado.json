@@ -1,0 +1,175 @@
+{
+ "nombre": "Centro Odontológico Privado",
+ "corto": "COP",
+ "sub": "Centro Odontológico",
+ "idioma": "es-AR",
+ "mercado": "AR",
+ "ciudad": "Rosario",
+ "giro": "dentista",
+ "fuente": "fraunces",
+ "paleta": {
+  "marca": "#0f4c6e",
+  "acento": "#5fd6c6",
+  "fondo": "#f1f6f8"
+ },
+ "variantes": {
+  "portada": "marco",
+  "razones": "numeros",
+  "opiniones": "destacada",
+  "servicios": "derecha"
+ },
+ "titular": [
+  "Toda la odontología, en un solo lugar.",
+  "Tu centro odontológico en Rosario."
+ ],
+ "bajada": "Once especialidades y un equipo de profesionales en el mismo consultorio, en pleno centro de Rosario. Para toda la familia.",
+ "etiquetas": [
+  "Lunes a viernes de 8:30 a 20 h",
+  "Córdoba 850, piso 4",
+  "Prepagas y obras sociales"
+ ],
+ "sello": {
+  "grande": "11",
+  "chico": "especialidades en un mismo lugar"
+ },
+ "razones": [
+  [
+   "Todas las especialidades",
+   "Implantes, ortodoncia, endodoncia, cirugía y más: no tenés que ir de un consultorio a otro."
+  ],
+  [
+   "Para toda la familia",
+   "Atendemos a grandes y chicos, con odontopediatría incluida."
+  ],
+  [
+   "Tecnología actual",
+   "Consultorios equipados para diagnosticar y tratar con precisión."
+  ]
+ ],
+ "servicios_titulo": "Nuestras especialidades",
+ "servicios_sub": "Pedí turno con el especialista que necesitás.",
+ "servicios": [
+  [
+   "implante",
+   "Implantes y rehabilitación",
+   "Para recuperar piezas y masticar sin miedo"
+  ],
+  [
+   "brackets",
+   "Ortodoncia y ortopedia",
+   "Dientes alineados, también sin brackets"
+  ],
+  [
+   "diente",
+   "Endodoncia",
+   "Tratamiento de conducto"
+  ],
+  [
+   "estrella",
+   "Estética dental",
+   "Una sonrisa más blanca y pareja"
+  ],
+  [
+   "nene",
+   "Odontopediatría",
+   "Atención pensada para los más chicos"
+  ],
+  [
+   "escudo",
+   "Cirugía bucal y maxilofacial",
+   "Incluye cirugía ortognática y muelas de juicio"
+  ],
+  [
+   "encia",
+   "Periodoncia",
+   "El cuidado de las encías"
+  ],
+  [
+   "mandibula",
+   "Trastornos de la ATM",
+   "Dolor de mandíbula, oídos o cabeza de origen dental"
+  ]
+ ],
+ "pasos": [
+  [
+   "Pedí tu turno",
+   "Por teléfono o por mail, con la especialidad que necesitás."
+  ],
+  [
+   "Te evaluamos",
+   "El profesional revisa y te explica el plan de tratamiento."
+  ],
+  [
+   "Seguimos juntos",
+   "Hacemos el tratamiento y los controles en el mismo lugar."
+  ]
+ ],
+ "opiniones_titulo": "Lo que dicen nuestros pacientes",
+ "opiniones": [
+  [
+   "Desde hace años que voy, y siempre me atienden perfectamente. El Dr. Fernando Muñoz es un excelente profesional, muy atento.",
+   "Magui G."
+  ],
+  [
+   "Muy buena atención y profesionales. Lo recomiendo.",
+   "Adriana H."
+  ]
+ ],
+ "opiniones_fuente": "Testimonios publicados en nuestro sitio",
+ "contacto": {
+  "modo": "mail",
+  "mail": "consultas@coprivado.com.ar",
+  "tel": "+543414483132",
+  "tel_ver": "0341 448-3132"
+ },
+ "form": {
+  "titulo": "Pedí tu turno",
+  "sub": "Contanos qué necesitás y cuándo te queda bien. Te respondemos para confirmar el horario.",
+  "preguntas": [
+   [
+    "¿Qué especialidad?",
+    "trat",
+    [
+     "Consulta general",
+     "Implantes",
+     "Ortodoncia",
+     "Estética dental",
+     "Odontopediatría",
+     "Otra"
+    ]
+   ],
+   [
+    "¿Cuándo te queda bien?",
+    "cuando",
+    [
+     "A la mañana",
+     "A la tarde",
+     "Lo antes posible"
+    ]
+   ]
+  ],
+  "boton": "Enviar pedido de turno",
+  "plantilla": "Hola, soy {nombre}. Quisiera un turno para {trat}, de preferencia {cuando}."
+ },
+ "direccion": [
+  "Córdoba 850, piso 4",
+  "Rosario, Santa Fe"
+ ],
+ "mapa_q": "Córdoba 850, Rosario, Santa Fe",
+ "horario": [
+  [
+   "Lunes a viernes",
+   "8:30 a 20 h"
+  ],
+  [
+   "Sábado y domingo",
+   "Cerrado"
+  ]
+ ],
+ "fotos": [
+  "dentist clinic modern",
+  "dental chair"
+ ],
+ "desc": "Centro Odontológico Privado en Rosario: implantes, ortodoncia, endodoncia, estética dental, odontopediatría y cirugía.",
+ "web_actual": "https://www.coprivado.com.ar"
+}

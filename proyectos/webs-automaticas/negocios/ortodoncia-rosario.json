@@ -1,0 +1,157 @@
+{
+ "nombre": "Ortodoncia Rosario",
+ "corto": "Ortodoncia",
+ "sub": "Rosario",
+ "idioma": "es-AR",
+ "mercado": "AR",
+ "ciudad": "Rosario",
+ "giro": "dentista",
+ "fuente": "bricolage",
+ "paleta": {
+  "marca": "#1e3a5a",
+  "acento": "#e8b03a",
+  "fondo": "#f3f6fa"
+ },
+ "variantes": {
+  "portada": "ventana",
+  "razones": "numeros",
+  "opiniones": "dos",
+  "servicios": "derecha"
+ },
+ "titular": [
+  "Cambiá tu sonrisa.",
+  "Tu ortodoncista en Rosario."
+ ],
+ "bajada": "Una familia de profesionales de la salud bucal para alinear y nivelar tus dientes. En la peatonal Córdoba, con turnos también los sábados.",
+ "etiquetas": [
+  "Brackets metálicos y de porcelana",
+  "Ortopedia infantil",
+  "Abrimos los sábados"
+ ],
+ "sello": {
+  "grande": "Sáb",
+  "chico": "también atendemos de 8 a 13 h"
+ },
+ "razones": [
+  [
+   "Para grandes y chicos",
+   "Brackets para adultos y ortopedia para los más chicos."
+  ],
+  [
+   "Todo en un lugar",
+   "Radiografía panorámica y odontología general sin salir del consultorio."
+  ],
+  [
+   "Si te duele, vení",
+   "Atendemos urgencias."
+  ]
+ ],
+ "servicios_titulo": "Lo que hacemos",
+ "servicios_sub": "Ortodoncia y odontología general en el centro de Rosario.",
+ "servicios": [
+  [
+   "brackets",
+   "Brackets metálicos",
+   "El tratamiento clásico y eficaz"
+  ],
+  [
+   "estrella",
+   "Brackets de porcelana",
+   "Del color del diente, casi no se ven"
+  ],
+  [
+   "nene",
+   "Ortopedia infantil",
+   "Guiamos el crecimiento desde chicos"
+  ],
+  [
+   "rayos",
+   "Radiografía panorámica",
+   "Diagnóstico en el mismo lugar"
+  ],
+  [
+   "diente",
+   "Odontología general",
+   "Controles, limpiezas y arreglos"
+  ],
+  [
+   "urgencia",
+   "Urgencias",
+   "Cuando no podés esperar"
+  ]
+ ],
+ "pasos": [
+  [
+   "Escribinos",
+   "Por WhatsApp y te damos un turno."
+  ],
+  [
+   "Primera consulta",
+   "Revisamos tu sonrisa y te mostramos las opciones."
+  ],
+  [
+   "Empezamos",
+   "Arrancamos el tratamiento con controles periódicos."
+  ]
+ ],
+ "opiniones": [],
+ "contacto": {
+  "modo": "whatsapp",
+  "wa": "5491151993558",
+  "tel": "+5491151993558",
+  "tel_ver": "11 5199-3558",
+  "mail": "info@ortodonciarosario.com.ar"
+ },
+ "form": {
+  "titulo": "Pedí tu primera consulta",
+  "sub": "Contanos qué buscás y te respondemos por WhatsApp.",
+  "preguntas": [
+   [
+    "¿Qué te interesa?",
+    "trat",
+    [
+     "Brackets",
+     "Ortopedia para mi hijo/a",
+     "Una consulta general",
+     "Una urgencia"
+    ]
+   ],
+   [
+    "¿Cuándo te queda bien?",
+    "cuando",
+    [
+     "Entre semana",
+     "Un sábado",
+     "Lo antes posible"
+    ]
+   ]
+  ],
+  "boton": "Mandar por WhatsApp",
+  "plantilla": "Hola, soy {nombre}. Me interesa {trat}, de preferencia {cuando}."
+ },
+ "direccion": [
+  "Peatonal Córdoba 940",
+  "Rosario, Santa Fe"
+ ],
+ "mapa_q": "Córdoba 940, Rosario, Santa Fe",
+ "horario": [
+  [
+   "Lunes a viernes",
+   "9 a 17 h"
+  ],
+  [
+   "Sábado",
+   "8 a 13 h"
+  ],
+  [
+   "Domingo",
+   "Cerrado"
+  ]
+ ],
+ "fotos": [
+  "orthodontic braces smile",
+  "dentist orthodontics"
+ ],
+ "desc": "Ortodoncia Rosario: brackets metálicos y de porcelana, ortopedia infantil, radiografía panorámica y urgencias.",
+ "web_actual": "https://www.ortodonciarosario.com.ar"
+}
