@@ -43,12 +43,33 @@ def seccion(tipo, d, n):
         ps = "".join(f"<p>{e(p)}</p>" for p in d["parrafos"])
         return f'<section class="ptexto"><div class="wrap"><h2>{e(d["titulo"])}</h2><div class="cols">{ps}</div></div></section>'
     if tipo == "especialidades":
+        fotos = {q["nombre"]: q["foto"] for pg in n["paginas"] for t, dd in pg["secciones"] if t == "equipo" for q in dd.get("profesionales", [])}
+        def quienes(x):
+            if not x.get("equipo"):
+                return ""
+            caras = "".join(f'<img src="{e(fotos[q])}" alt="" width="44" height="44" loading="lazy">' for q in x["equipo"][:5] if fotos.get(q))
+            nombres = ", ".join(x["equipo"])
+            return f'<div class="quienes"><span class="caras">{caras}</span><span><small>Te atiende{"n" if len(x["equipo"]) > 1 else ""}</small>{e(nombres)}</span></div>'
         items = "".join(
-            f'<article class="esp" id="{e(x["id"])}">{G.svg_icono(x["icono"])}<div><h3>{e(x["nombre"])}</h3><p>{e(x["texto"])}</p>'
+            f'<article class="esp" id="{e(x["id"])}">{G.svg_icono(x["icono"])}<div><h3>{e(x["nombre"])}</h3><p>{e(x["texto"])}</p>{quienes(x)}'
             f'<a class="mas" href="index.html#cita">Pedí turno para {e(x["nombre"].lower())} →</a></div></article>' for x in d["items"])
         indice = "".join(f'<a href="#{e(x["id"])}">{e(x["nombre"])}</a>' for x in d["items"])
         return f'<section class="pesp"><div class="wrap"><nav class="indice" aria-label="Especialidades">{indice}</nav><div class="lista-esp">{items}</div></div></section>'
     if tipo == "equipo":
+        pros = d.get("profesionales")
+        if pros:
+            dirs = [q for q in pros if any(q["nombre"] in x for x in d.get("directores", []))]
+            resto = [q for q in pros if q not in dirs]
+            def tarjeta(q, grande=False):
+                return (f'<li class="pro{" dir" if grande else ""}" data-esp="{e(q["esp"])}"><img src="{e(q["foto"])}" alt="{e(q["nombre"])}" loading="lazy" width="400" height="500">'
+                        f'<div><b>{e(q["nombre"])}</b><span>{e(q["esp"])}</span><small>Mat. {e(q["mat"])}</small></div></li>')
+            esps = sorted({q["esp"] for q in resto})
+            filtros = '<button type="button" aria-pressed="true" data-f="">Todos</button>' + "".join(f'<button type="button" aria-pressed="false" data-f="{e(x)}">{e(x)}</button>' for x in esps)
+            return (f'<section class="equipo"><div class="wrap">'
+                    + (f'<h2>Dirección</h2><ul class="dirs-f">{"".join(tarjeta(q, True) for q in dirs)}</ul>' if dirs else "")
+                    + f'<h2 class="h-eq">{e(d["titulo"])}</h2><div class="filtros" role="group" aria-label="Filtrar por especialidad">{filtros}</div>'
+                    + f'<ul class="pros">{"".join(tarjeta(q) for q in resto)}</ul><p class="sub">Fotos de su sitio actual.</p></div></section>'
+                    + """<script>document.querySelectorAll('.filtros button').forEach(function(b){b.onclick=function(){var f=b.dataset.f;document.querySelectorAll('.filtros button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.pros .pro').forEach(function(li){li.hidden=f&&li.dataset.esp!==f})}})</script>""")
         dirs = "".join(f'<li><b>{e(x)}</b></li>' for x in d.get("directores", []))
         lista = "".join(f"<li>{e(x)}</li>" for x in d["items"])
         return (f'<section class="equipo"><div class="wrap"><h2>{e(d["titulo"])}</h2>'
@@ -59,9 +80,11 @@ def seccion(tipo, d, n):
         return f'<section class="galeria"><div class="wrap"><h2>{e(d["titulo"])}</h2><div class="grilla-g">{figs}</div><p class="sub">{e(d.get("fuente", ""))}</p></div></section>'
     if tipo == "coberturas":
         items = "".join(f"<li>{e(x)}</li>" for x in d["items"])
-        return f'<section class="coberturas"><div class="wrap"><h2>{e(d["titulo"])}</h2><ul class="lista-cob">{items}</ul><p class="sub">{e(d.get("nota", ""))}</p></div></section>'
+        logos = "".join(f'<img src="{e(x)}" alt="" loading="lazy" width="208" height="99">' for x in d.get("logos", []))
+        logos = f'<div class="logos-cob" aria-hidden="true">{logos}</div>' if logos else ""
+        return f'<section class="coberturas"><div class="wrap"><h2>{e(d["titulo"])}</h2>{logos}<ul class="lista-cob">{items}</ul><p class="sub">{e(d.get("nota", ""))}</p></div></section>'
     if tipo == "articulos":
-        arts = "".join(f'<details class="art"><summary><h3>{e(a["titulo"])}</h3><p>{e(resumir(a["texto"], 220))}</p><span class="leer">Leer completo</span></summary>'
+        arts = "".join(f'<details class="art{" con-foto" if a.get("foto") else ""}"><summary>' + (f'<img src="{e(a["foto"])}" alt="" loading="lazy" width="450" height="400">' if a.get("foto") else "") + f'<h3>{e(a["titulo"])}</h3><p>{e(resumir(a["texto"], 220))}</p><span class="leer">Leer completo</span></summary>'
                        f'<div class="cuerpo-art">' + "".join(f"<p>{e(p)}</p>" for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])", a["texto"]) if p) + '</div></details>'
                        for a in d["items"])
         return f'<section class="particulos"><div class="wrap">{arts}</div></section>'
@@ -91,6 +114,21 @@ CSS_EXTRA = (
     ".art .leer{display:inline-block;margin-top:10px;font-weight:700;color:var(--verde)}.art[open] .leer{display:none}.cuerpo-art{max-width:70ch;margin-top:14px}.cuerpo-art p{margin-bottom:12px}"
     ".pcta{background:var(--verde);color:#fff;text-align:center}.pcta h2{font-family:var(--disp);font-size:clamp(28px,3.6vw,44px)}.pcta p{margin:10px auto 22px;max-width:52ch;opacity:.92}"
     ".pcta .btn{background:#fff;color:var(--verde)}"
+    ".quienes{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:15px}.quienes small{display:block;color:var(--tinta-2);font-size:13px}"
+    ".caras{display:flex;flex:none}.caras img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 35%;border:2px solid var(--papel);margin-left:-10px}.caras img:first-child{margin-left:0}"
+    ".dirs-f{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:18px 0 56px;max-width:760px}"
+    ".pro img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:6px;background:var(--salvia)}"
+    ".pro div{padding:12px 2px 0}.pro b{display:block;font-family:var(--disp);font-size:19px}.pro span{display:block;color:var(--verde);font-weight:600;font-size:15px}.pro small{color:var(--tinta-2)}"
+    ".pro.dir b{font-size:24px}.pro.dir img{border-radius:2px 40px 2px 2px}"
+    ".pros{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:28px 18px;margin-top:22px}.pro[hidden]{display:none}"
+    ".filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.filtros button{font:inherit;font-size:14px;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}"
+    ".filtros button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}"
+    "@media(max-width:600px){.esp{grid-template-columns:1fr;gap:10px}}@media(max-width:560px){.pros{grid-template-columns:1fr 1fr;gap:20px 12px}.pro b{font-size:16px}.pro span{font-size:13px}}"
+    ".logos-cob{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}.logos-cob img{height:46px;width:auto;border:1px solid var(--linea);border-radius:4px;background:#fff;mix-blend-mode:multiply}"
+    ".art.con-foto summary{display:grid;grid-template-columns:180px 1fr;column-gap:24px;align-items:start}.art.con-foto summary img{grid-row:span 3;width:180px;height:150px;object-fit:cover;border-radius:4px}"
+    ".art.con-foto .cuerpo-art{margin-left:204px}@media(max-width:600px){.art.con-foto summary{grid-template-columns:1fr}.art.con-foto summary img{width:100%;height:190px;margin-bottom:12px}.art.con-foto .cuerpo-art{margin-left:0}}"
+    "main>section:not(.pcab){padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}.pcta{padding:clamp(56px,8vw,96px) 20px!important}"
+    "@media(max-width:600px){.filtros{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.filtros button{white-space:nowrap;flex:none}}"
     "section{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}"
 )
 

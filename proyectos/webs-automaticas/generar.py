@@ -156,6 +156,8 @@ def css_de(n):
             ".filtro{display:grid;gap:4px;font-size:14px;color:var(--tinta-2)}.filtro input{font:16px var(--sans);padding:10px 14px;border-radius:12px;border:1px solid var(--linea);min-width:220px;background:#fff;color:var(--tinta)}"
             ".grilla-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}.grilla-g figure{margin:0;border-radius:20px;overflow:hidden;position:relative}"
             ".grilla-g img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.grilla-g figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 10px;border-radius:99px}"
+            ".mosaico-eq{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:22px}.mosaico-eq img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;background:var(--salvia)}"
+            ".mas-eq{display:inline-block;margin-top:22px;font-weight:700;color:var(--verde);min-height:44px;padding-top:10px}@media(max-width:600px){.mosaico-eq{grid-template-columns:repeat(5,1fr);gap:6px}}"
             ".lista-eq{list-style:none;columns:3 240px;column-gap:28px;margin-top:20px}.lista-eq li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--linea);font-size:15px}"
             ".ya-paciente{margin-top:18px;font-size:15px}.ya-paciente a{color:inherit;font-weight:700}"
             "@media(max-width:600px){.historia .wrap{grid-template-columns:1fr}.lista-cob{columns:2;column-gap:16px}.lista-cob li{font-size:14px}.lista-eq{columns:1}}"
@@ -265,7 +267,12 @@ def generar(slug):
         partes.append(f'<section class="galeria"><div class="wrap"><h2>{e(gl["titulo"])}</h2><div class="grilla-g">{fotos_g}</div><p class="sub">{e(gl.get("fuente", ""))}</p></div></section>')
     if n.get("equipo"):
         eq = n["equipo"]
-        partes.append(f'<section class="equipo"><div class="wrap"><h2>{e(eq["titulo"])}</h2><ul class="lista-eq">' + "".join(f"<li>{e(x)}</li>" for x in eq["items"]) + '</ul></div></section>')
+        if eq.get("fotos"):
+            caras = "".join(f'<li><img src="{e(f)}" alt="{e(nm)}, {e(es)}" title="{e(nm)} · {e(es)}" loading="lazy" width="120" height="120"></li>' for f, nm, es in eq["fotos"])
+            partes.append(f'<section class="equipo"><div class="wrap"><h2>{e(eq["titulo"])}</h2><ul class="mosaico-eq">{caras}</ul>'
+                          f'<a class="mas-eq" href="{e(eq.get("link", "#"))}">Conocé a cada profesional, su especialidad y matrícula →</a></div></section>')
+        else:
+            partes.append(f'<section class="equipo"><div class="wrap"><h2>{e(eq["titulo"])}</h2><ul class="lista-eq">' + "".join(f"<li>{e(x)}</li>" for x in eq["items"]) + '</ul></div></section>')
     pasos = "".join(f'<li><span class="n" aria-hidden="true">{i}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(n["pasos"], 1))
     fotos_pasos = [f for f in (contenido, ambiente, portada) if f]
     if firma == "steps" and len(fotos_pasos) == 3:

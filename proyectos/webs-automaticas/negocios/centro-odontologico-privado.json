@@ -233,7 +233,135 @@
    "Dra. Paula Gatti · Mat. 6033/02",
    "Dra. Verónica Lucero · Mat. 4134/02",
    "Dra. Virginia Ferreyra · Mat. 3867/02"
-  ]
+  ],
+  "fotos": [
+   [
+    "img/real/pro-dr-alejandro-montes.jpg",
+    "Dr. Alejandro Montes",
+    "Cirugía bucal"
+   ],
+   [
+    "img/real/pro-dr-alejo-estrada.jpg",
+    "Dr. Alejo Estrada",
+    "Cirugía maxilofacial (ortognática)"
+   ],
+   [
+    "img/real/pro-dr-daro-carrio.jpg",
+    "Dr. Darío Carrio",
+    "Periodoncia"
+   ],
+   [
+    "img/real/pro-dr-diego-ferreyra.jpg",
+    "Dr. Diego Ferreyra",
+    "Endodoncia"
+   ],
+   [
+    "img/real/pro-dr-felipe-gonzalez.jpg",
+    "Dr. Felipe Gonzalez",
+    "Odontopediatría"
+   ],
+   [
+    "img/real/pro-dr-fernando-muoz.jpg",
+    "Dr. Fernando Muñoz",
+    "Cirugía bucal"
+   ],
+   [
+    "img/real/pro-dr-gustavo-garabelli.jpg",
+    "Dr. Gustavo Garabelli",
+    "Implantes y Rehabilitación"
+   ],
+   [
+    "img/real/pro-dr-gustavo-gregoret.jpg",
+    "Dr. Gustavo Gregoret",
+    "Ortodoncia y Ortopedia"
+   ],
+   [
+    "img/real/pro-dr-jose-galleano.jpg",
+    "Dr. Jose Galleano",
+    "Prótesis dentales"
+   ],
+   [
+    "img/real/pro-dr-luca-garabelli.jpg",
+    "Dr. Luca Garabelli",
+    "Odontología integral"
+   ],
+   [
+    "img/real/pro-dr-rubn-bianchi.jpg",
+    "Dr. Rubén Bianchi",
+    "Trastornos articulares mandibulares"
+   ],
+   [
+    "img/real/pro-dr-sebastin-santoni.jpg",
+    "Dr. Sebastián Santoni",
+    "Prótesis dentales"
+   ],
+   [
+    "img/real/pro-dra-analia-sanchez.jpg",
+    "Dra. Analia Sanchez",
+    "Odontopediatría"
+   ],
+   [
+    "img/real/pro-dra-andrea-guglielmett.jpg",
+    "Dra. Andrea Guglielmett",
+    "Odontología integral"
+   ],
+   [
+    "img/real/pro-dra-clara-moisman.jpg",
+    "Dra. Clara Moisman",
+    "Odontología integral"
+   ],
+   [
+    "img/real/pro-dra-elisa-tuber.jpg",
+    "Dra. Elisa Tuber",
+    "Ortodoncia y Ortopedia"
+   ],
+   [
+    "img/real/pro-dra-fabiana-gondou.jpg",
+    "Dra. Fabiana Gondou",
+    "Odontología integral"
+   ],
+   [
+    "img/real/pro-dra-laura-poza.jpg",
+    "Dra. Laura Poza",
+    "Odontopediatría"
+   ],
+   [
+    "img/real/pro-dra-mariana-chiavon.jpg",
+    "Dra. Mariana Chiavon",
+    "Endodoncia"
+   ],
+   [
+    "img/real/pro-dra-marianella-barroso.jpg",
+    "Dra. Marianella Barroso",
+    "Odontología integral"
+   ],
+   [
+    "img/real/pro-dra-natalia-villanueva.jpg",
+    "Dra. Natalia Villanueva",
+    "Odontología integral"
+   ],
+   [
+    "img/real/pro-dra-patricia-orsi.jpg",
+    "Dra. Patricia Orsi",
+    "Odontología integral"
+   ],
+   [
+    "img/real/pro-dra-paula-gatti.jpg",
+    "Dra. Paula Gatti",
+    "Estética Dental"
+   ],
+   [
+    "img/real/pro-dra-vernica-lucero.jpg",
+    "Dra. Verónica Lucero",
+    "Ortodoncia y Ortopedia"
+   ],
+   [
+    "img/real/pro-dra-virginia-ferreyra.jpg",
+    "Dra. Virginia Ferreyra",
+    "Odontopediatría"
+   ]
+  ],
+  "link": "equipo.html"
  },
  "galeria": {
   "titulo": "Nuestra clínica",
@@ -305,67 +433,125 @@
         "id": "cirugia-bucal",
         "nombre": "Cirugía bucal",
         "icono": "escudo",
-        "texto": "Dentro de la cirugía bucal, los tratamientos más frecuentes son las extracciones dentarias, y en la actualidad, dada la gran cantidad de posibilidades de tratamiento que existen para evitar perder una pieza, las extracciones más frecuentes son las de dientes retenidos. Los dientes retenidos son dientes que no han erupcionado durante el periodo normal en que deben hacerlo y permanecen dentro del hueso, parcial o totalmente."
+        "texto": "Dentro de la cirugía bucal, los tratamientos más frecuentes son las extracciones dentarias, y en la actualidad, dada la gran cantidad de posibilidades de tratamiento que existen para evitar perder una pieza, las extracciones más frecuentes son las de dientes retenidos. Los dientes retenidos son dientes que no han erupcionado durante el periodo normal en que deben hacerlo y permanecen dentro del hueso, parcial o totalmente.",
+        "foto": "img/real/esp-ciruga-bucal.jpg",
+        "equipo": [
+         "Dr. Alejandro Montes",
+         "Dr. Fernando Muñoz"
+        ]
        },
        {
         "id": "cirugia-maxilofacial-ortognatica",
         "nombre": "Cirugía maxilofacial (ortognática)",
         "icono": "mandibula",
-        "texto": "Los problemas graves en la forma y la ubicación de los maxilares no podrán corregirse totalmente con tratamientos realizados durante el crecimiento, y habrá que solucionarlos una vez que se haya completado dicho crecimiento mediante un tratamiento que incluye la ortodoncia y la cirugía de los maxilares (cirugía ortognática)."
+        "texto": "Los problemas graves en la forma y la ubicación de los maxilares no podrán corregirse totalmente con tratamientos realizados durante el crecimiento, y habrá que solucionarlos una vez que se haya completado dicho crecimiento mediante un tratamiento que incluye la ortodoncia y la cirugía de los maxilares (cirugía ortognática).",
+        "foto": "img/real/esp-ciruga-maxilofacial-ortogntica.jpg",
+        "equipo": [
+         "Dr. Alejo Estrada"
+        ]
        },
        {
         "id": "endodoncia",
         "nombre": "Endodoncia",
         "icono": "diente",
-        "texto": "Cuando la enfermedad de la caries se profundiza dentro de la estructura del diente y llega hasta la pulpa, que es el órgano que contiene vasos y nervios, comienza el dolor que en etapas avanzadas puede ser insoportable."
+        "texto": "Cuando la enfermedad de la caries se profundiza dentro de la estructura del diente y llega hasta la pulpa, que es el órgano que contiene vasos y nervios, comienza el dolor que en etapas avanzadas puede ser insoportable.",
+        "foto": "img/real/esp-endodoncia.jpg",
+        "equipo": [
+         "Dr. Diego Ferreyra",
+         "Dra. Mariana Chiavon"
+        ]
        },
        {
         "id": "estetica-dental",
         "nombre": "Estética Dental",
         "icono": "estrella",
-        "texto": "Cada vez son más los pacientes que quieren una sonrisa perfecta! Una sonrisa atractiva destaca a quien la lleva. Al fin y al cabo, la posibilidad de reconocer una sonrisa ideal está en la experiencia emocional que tenemos cuando nos miramos al espejo."
+        "texto": "Cada vez son más los pacientes que quieren una sonrisa perfecta! Una sonrisa atractiva destaca a quien la lleva. Al fin y al cabo, la posibilidad de reconocer una sonrisa ideal está en la experiencia emocional que tenemos cuando nos miramos al espejo.",
+        "foto": "img/real/esp-esttica-dental.jpg",
+        "equipo": [
+         "Dra. Paula Gatti"
+        ]
        },
        {
         "id": "implantes-y-rehabilitacion",
         "nombre": "Implantes y Rehabilitación",
         "icono": "implante",
-        "texto": "Un implante dental es una raíz dental artificial, de titanio, que se coloca quirúrgicamente en el hueso maxilar para dar soporte a una prótesis dental. Los implantes son una opción ideal para personas sanas que han perdido uno o más dientes por enfermedad periodontal, caries, trauma, u otra razón. Después de la pérdida de la pieza dentaría, el implante puede ser colocado sobre el hueso remanente existente."
+        "texto": "Un implante dental es una raíz dental artificial, de titanio, que se coloca quirúrgicamente en el hueso maxilar para dar soporte a una prótesis dental. Los implantes son una opción ideal para personas sanas que han perdido uno o más dientes por enfermedad periodontal, caries, trauma, u otra razón. Después de la pérdida de la pieza dentaría, el implante puede ser colocado sobre el hueso remanente existente.",
+        "foto": "img/real/esp-implantes-y-rehabilitacin.jpg",
+        "equipo": [
+         "Dr. Gustavo Garabelli"
+        ]
        },
        {
         "id": "odontologia-integral",
         "nombre": "Odontología integral",
         "icono": "diente",
-        "texto": "La Odontología Integral (General o Restauradora) es la encargada de solucionar los problemas primarios que presentan los dientes y otras estructuras relacionadas. En la mayoría de los casos es el contacto inicial que tiene el paciente con el profesional de la Odontología, quien realizará un diagnóstico integral de la boca del paciente, acompañando el examen clínico con una radiografía panorámica en la mayoría de los casos."
+        "texto": "La Odontología Integral (General o Restauradora) es la encargada de solucionar los problemas primarios que presentan los dientes y otras estructuras relacionadas. En la mayoría de los casos es el contacto inicial que tiene el paciente con el profesional de la Odontología, quien realizará un diagnóstico integral de la boca del paciente, acompañando el examen clínico con una radiografía panorámica en la mayoría de los casos.",
+        "foto": "img/real/esp-odontologa-integral.jpg",
+        "equipo": [
+         "Dr. Luca Garabelli",
+         "Dra. Andrea Guglielmett",
+         "Dra. Clara Moisman",
+         "Dra. Fabiana Gondou",
+         "Dra. Marianella Barroso",
+         "Dra. Natalia Villanueva",
+         "Dra. Patricia Orsi"
+        ]
        },
        {
         "id": "odontopediatria",
         "nombre": "Odontopediatría",
         "icono": "nene",
-        "texto": "Mantener saludables los dientes de nuestros niños es importante para la prevención del dolor y la infección y también para permitirles alimentarse adecuadamente. Los dientes de leche son también indispensables para mantener el espacio de los dientes permanentes que tienen que erupcionar. Cuándo es aconsejable realizar la primera visita al odontopediatra? Una vez que ha finalizado la erupción de los dientes de leche, aproximadamente a los 2 años."
+        "texto": "Mantener saludables los dientes de nuestros niños es importante para la prevención del dolor y la infección y también para permitirles alimentarse adecuadamente. Los dientes de leche son también indispensables para mantener el espacio de los dientes permanentes que tienen que erupcionar. Cuándo es aconsejable realizar la primera visita al odontopediatra? Una vez que ha finalizado la erupción de los dientes de leche, aproximadamente a los 2 años.",
+        "foto": "img/real/esp-odontopediatra.jpg",
+        "equipo": [
+         "Dr. Felipe Gonzalez",
+         "Dra. Analia Sanchez",
+         "Dra. Laura Poza",
+         "Dra. Virginia Ferreyra"
+        ]
        },
        {
         "id": "ortodoncia-y-ortopedia",
         "nombre": "Ortodoncia y Ortopedia",
         "icono": "brackets",
-        "texto": "Son las especialidades que se ocupan del diagnóstico, prevención y tratamiento de problemas causados por el mal desarrollo de los maxilares y mal posicionamiento de los dientes. Tiene como objetivo lograr una correcta función de la boca y una adecuada estética, tanto dentaria como facial. Actualmente tener una buena sonrisa es sinónimo de salud y bienestar social."
+        "texto": "Son las especialidades que se ocupan del diagnóstico, prevención y tratamiento de problemas causados por el mal desarrollo de los maxilares y mal posicionamiento de los dientes. Tiene como objetivo lograr una correcta función de la boca y una adecuada estética, tanto dentaria como facial. Actualmente tener una buena sonrisa es sinónimo de salud y bienestar social.",
+        "foto": "img/real/esp-ortodoncia-y-ortopedia.jpg",
+        "equipo": [
+         "Dr. Gustavo Gregoret",
+         "Dra. Elisa Tuber",
+         "Dra. Verónica Lucero"
+        ]
        },
        {
         "id": "periodoncia",
         "nombre": "Periodoncia",
         "icono": "encia",
-        "texto": "La Periodoncia es la especialidad de la odontología que se encarga de cuidar y cuando es necesario, tratar las encías y tejidos de soporte dentario. Este soporte está dado por el hueso que rodea las raíces dentarias y por un tejido que une ambos elementos, denominado ligamento periodontal."
+        "texto": "La Periodoncia es la especialidad de la odontología que se encarga de cuidar y cuando es necesario, tratar las encías y tejidos de soporte dentario. Este soporte está dado por el hueso que rodea las raíces dentarias y por un tejido que une ambos elementos, denominado ligamento periodontal.",
+        "foto": "img/real/esp-periodoncia.jpg",
+        "equipo": [
+         "Dr. Darío Carrio"
+        ]
        },
        {
         "id": "protesis-dentales",
         "nombre": "Prótesis dentales",
         "icono": "implante",
-        "texto": "Las prótesis dentales son piezas que se confeccionan para sustituir dientes ausentes. Con ello, hablamos de REHABILITAR una boca. Sea cual sea el tipo de rehabilitación necesaria, tanto removible como fija, le ofreceremos la mejor opción posible en función de cada caso."
+        "texto": "Las prótesis dentales son piezas que se confeccionan para sustituir dientes ausentes. Con ello, hablamos de REHABILITAR una boca. Sea cual sea el tipo de rehabilitación necesaria, tanto removible como fija, le ofreceremos la mejor opción posible en función de cada caso.",
+        "foto": "img/real/esp-prtesis-dentales.jpg",
+        "equipo": [
+         "Dr. Jose Galleano",
+         "Dr. Sebastián Santoni"
+        ]
        },
        {
         "id": "trastornos-de-la-atm",
         "nombre": "Trastornos de la ATM",
         "icono": "mandibula",
-        "texto": "La articulación témporo mandibular (ATM) es una articulación que conecta la mandíbula con el cráneo y es la responsable de todos los movimientos que realizamos con la boca: hablar, comer, tragar, entre otros. La disfunción témporo mandibular (DTM) se produce cuando hay una alteración del normal funcionamiento de la ATM."
+        "texto": "La articulación témporo mandibular (ATM) es una articulación que conecta la mandíbula con el cráneo y es la responsable de todos los movimientos que realizamos con la boca: hablar, comer, tragar, entre otros. La disfunción témporo mandibular (DTM) se produce cuando hay una alteración del normal funcionamiento de la ATM.",
+        "foto": "img/real/esp-trastornos-de-la-atm.jpg",
+        "equipo": [
+         "Dr. Rubén Bianchi"
+        ]
        }
       ]
      }
@@ -426,6 +612,158 @@
        "Dra. Paula Gatti · Mat. 6033/02",
        "Dra. Verónica Lucero · Mat. 4134/02",
        "Dra. Virginia Ferreyra · Mat. 3867/02"
+      ],
+      "profesionales": [
+       {
+        "nombre": "Dr. Alejandro Montes",
+        "esp": "Cirugía bucal",
+        "mat": "5581/02",
+        "foto": "img/real/pro-dr-alejandro-montes.jpg"
+       },
+       {
+        "nombre": "Dr. Alejo Estrada",
+        "esp": "Cirugía maxilofacial (ortognática)",
+        "mat": "995/01",
+        "foto": "img/real/pro-dr-alejo-estrada.jpg"
+       },
+       {
+        "nombre": "Dr. Darío Carrio",
+        "esp": "Periodoncia",
+        "mat": "3273/02",
+        "foto": "img/real/pro-dr-daro-carrio.jpg"
+       },
+       {
+        "nombre": "Dr. Diego Ferreyra",
+        "esp": "Endodoncia",
+        "mat": "4789/02",
+        "foto": "img/real/pro-dr-diego-ferreyra.jpg"
+       },
+       {
+        "nombre": "Dr. Felipe Gonzalez",
+        "esp": "Odontopediatría",
+        "mat": "6036/02",
+        "foto": "img/real/pro-dr-felipe-gonzalez.jpg"
+       },
+       {
+        "nombre": "Dr. Fernando Muñoz",
+        "esp": "Cirugía bucal",
+        "mat": "3931/02",
+        "foto": "img/real/pro-dr-fernando-muoz.jpg"
+       },
+       {
+        "nombre": "Dr. Gustavo Garabelli",
+        "esp": "Implantes y Rehabilitación",
+        "mat": "2945/02",
+        "foto": "img/real/pro-dr-gustavo-garabelli.jpg"
+       },
+       {
+        "nombre": "Dr. Gustavo Gregoret",
+        "esp": "Ortodoncia y Ortopedia",
+        "mat": "3926/02",
+        "foto": "img/real/pro-dr-gustavo-gregoret.jpg"
+       },
+       {
+        "nombre": "Dr. Jose Galleano",
+        "esp": "Prótesis dentales",
+        "mat": "3146/02",
+        "foto": "img/real/pro-dr-jose-galleano.jpg"
+       },
+       {
+        "nombre": "Dr. Luca Garabelli",
+        "esp": "Odontología integral",
+        "mat": "6225/02",
+        "foto": "img/real/pro-dr-luca-garabelli.jpg"
+       },
+       {
+        "nombre": "Dr. Rubén Bianchi",
+        "esp": "Trastornos articulares mandibulares",
+        "mat": "3575/02",
+        "foto": "img/real/pro-dr-rubn-bianchi.jpg"
+       },
+       {
+        "nombre": "Dr. Sebastián Santoni",
+        "esp": "Prótesis dentales",
+        "mat": "4098/02",
+        "foto": "img/real/pro-dr-sebastin-santoni.jpg"
+       },
+       {
+        "nombre": "Dra. Analia Sanchez",
+        "esp": "Odontopediatría",
+        "mat": "4728/02",
+        "foto": "img/real/pro-dra-analia-sanchez.jpg"
+       },
+       {
+        "nombre": "Dra. Andrea Guglielmett",
+        "esp": "Odontología integral",
+        "mat": "3681/02",
+        "foto": "img/real/pro-dra-andrea-guglielmett.jpg"
+       },
+       {
+        "nombre": "Dra. Clara Moisman",
+        "esp": "Odontología integral",
+        "mat": "3679/02",
+        "foto": "img/real/pro-dra-clara-moisman.jpg"
+       },
+       {
+        "nombre": "Dra. Elisa Tuber",
+        "esp": "Ortodoncia y Ortopedia",
+        "mat": "1938/02",
+        "foto": "img/real/pro-dra-elisa-tuber.jpg"
+       },
+       {
+        "nombre": "Dra. Fabiana Gondou",
+        "esp": "Odontología integral",
+        "mat": "3191/02",
+        "foto": "img/real/pro-dra-fabiana-gondou.jpg"
+       },
+       {
+        "nombre": "Dra. Laura Poza",
+        "esp": "Odontopediatría",
+        "mat": "4760/02",
+        "foto": "img/real/pro-dra-laura-poza.jpg"
+       },
+       {
+        "nombre": "Dra. Mariana Chiavon",
+        "esp": "Endodoncia",
+        "mat": "2840/02",
+        "foto": "img/real/pro-dra-mariana-chiavon.jpg"
+       },
+       {
+        "nombre": "Dra. Marianella Barroso",
+        "esp": "Odontología integral",
+        "mat": "5451/02",
+        "foto": "img/real/pro-dra-marianella-barroso.jpg"
+       },
+       {
+        "nombre": "Dra. Natalia Villanueva",
+        "esp": "Odontología integral",
+        "mat": "5798/02",
+        "foto": "img/real/pro-dra-natalia-villanueva.jpg"
+       },
+       {
+        "nombre": "Dra. Patricia Orsi",
+        "esp": "Odontología integral",
+        "mat": "3248/02",
+        "foto": "img/real/pro-dra-patricia-orsi.jpg"
+       },
+       {
+        "nombre": "Dra. Paula Gatti",
+        "esp": "Estética Dental",
+        "mat": "6033/02",
+        "foto": "img/real/pro-dra-paula-gatti.jpg"
+       },
+       {
+        "nombre": "Dra. Verónica Lucero",
+        "esp": "Ortodoncia y Ortopedia",
+        "mat": "4134/02",
+        "foto": "img/real/pro-dra-vernica-lucero.jpg"
+       },
+       {
+        "nombre": "Dra. Virginia Ferreyra",
+        "esp": "Odontopediatría",
+        "mat": "3867/02",
+        "foto": "img/real/pro-dra-virginia-ferreyra.jpg"
+       }
       ]
      }
     ],
@@ -466,8 +804,28 @@
      "galeria",
      {
       "titulo": "Nuestra clínica",
-      "fuente": "Fotos de su sitio actual",
+      "fuente": "Fotos de su sitio actual.",
       "items": [
+       [
+        "img/real/inst-0.jpg",
+        "Instalaciones del centro"
+       ],
+       [
+        "img/real/inst-1.jpg",
+        "Instalaciones del centro"
+       ],
+       [
+        "img/real/inst-2.jpg",
+        "Instalaciones del centro"
+       ],
+       [
+        "img/real/inst-3.jpg",
+        "Instalaciones del centro"
+       ],
+       [
+        "img/real/inst-4.jpg",
+        "Instalaciones del centro"
+       ],
        [
         "img/clinica-0.jpg",
         "Sala de espera"
@@ -512,7 +870,28 @@
        "OSSEG",
        "IAPOS"
       ],
-      "nota": "Consultá por otras prepagas u obras sociales."
+      "nota": "Consultá por otras prepagas u obras sociales.",
+      "logos": [
+       "img/real/cob-65_o-swiss.jpg",
+       "img/real/cob-66_galeno.jpg",
+       "img/real/cob-67_galeno.jpg",
+       "img/real/cob-61_o-medicus.jpg",
+       "img/real/cob-63_o-aca.jpg",
+       "img/real/cob-69_galeno.jpg",
+       "img/real/cob-60_o-caja.jpg",
+       "img/real/cob-62_o-fede.jpg",
+       "img/real/cob-64_o-dss.jpg",
+       "img/real/cob-212_o-unr.jpg",
+       "img/real/cob-218_o-jera.jpg",
+       "img/real/cob-211_o-sancor.jpg",
+       "img/real/cob-213_o-medife.jpg",
+       "img/real/cob-59_o-ospac.jpg",
+       "img/real/cob-220_o-prensa.jpg",
+       "img/real/cob-217_o-pre.jpg",
+       "img/real/cob-216_o-amr.jpg",
+       "img/real/cob-58_o-osseg.jpg",
+       "img/real/cob-56_o-iapos.jpg"
+      ]
      }
     ],
     [
@@ -544,42 +923,50 @@
        {
         "url": "novedad/189/Higiene-de-la-ortodoncia.html",
         "titulo": "Higiene de la ortodoncia",
-        "texto": "El éxito del tratamiento también depende de la higiene de tus dientes y encías. La corrección de los dientes se realiza no solamente por motivos estéticos, los dientes torcidos ocasionan un desgaste desparejo de las superficies dentarias, o también problemas de mandíbula, que pueden llegar a generar complicaciones a lo largo de la vida. También pueden dificultar la limpieza, haciéndolos más propensos a la caries y la periodontitis. La duración del tratamiento oscila entre 18 y 30 meses en niños y más en adultos."
+        "texto": "El éxito del tratamiento también depende de la higiene de tus dientes y encías. La corrección de los dientes se realiza no solamente por motivos estéticos, los dientes torcidos ocasionan un desgaste desparejo de las superficies dentarias, o también problemas de mandíbula, que pueden llegar a generar complicaciones a lo largo de la vida. También pueden dificultar la limpieza, haciéndolos más propensos a la caries y la periodontitis. La duración del tratamiento oscila entre 18 y 30 meses en niños y más en adultos.",
+        "foto": "img/real/art-189.jpg"
        },
        {
         "url": "novedad/190/Embarazo-salud-bucal.html",
         "titulo": "Embarazo y salud bucal",
-        "texto": "Los cambios hormonales que experimenta el organismo durante el embarazo pueden aumentar el riesgo de desarrollar enfermedades gingivales. El embarazo provoca fluctuaciones hormonales que pueden sensibilizar las encías haciéndolas más vulnerables a la placa bacteriana. Si se presentan indicios de enfermedad gingival, estos pueden empeorar durante el embarazo. Se ha comprobado que alrededor del 70% de las embarazadas padecen alguna enfermedad gigival. Se debería realizar una consulta con el odontólogo si se observan los siguientes síntomas: - Las encías sangran con el cepillado o la limpieza interdental."
+        "texto": "Los cambios hormonales que experimenta el organismo durante el embarazo pueden aumentar el riesgo de desarrollar enfermedades gingivales. El embarazo provoca fluctuaciones hormonales que pueden sensibilizar las encías haciéndolas más vulnerables a la placa bacteriana. Si se presentan indicios de enfermedad gingival, estos pueden empeorar durante el embarazo. Se ha comprobado que alrededor del 70% de las embarazadas padecen alguna enfermedad gigival. Se debería realizar una consulta con el odontólogo si se observan los siguientes síntomas: - Las encías sangran con el cepillado o la limpieza interdental.",
+        "foto": "img/real/art-190.jpg"
        },
        {
         "url": "novedad/191/Higiene-oral-para-ninos.html",
         "titulo": "Higiene oral para niños",
-        "texto": "Es muy importante despertar en el niño la motivación y el entusiasmo por el cuidado de los dientes. Elogiando su conducta cada vez que se cepille los dientes. Los primeros en aparecer suelen ser los cuatro incisivos, entre los 6 meses y el año de edad. La aparición de estos dientes lleva aparejado dolor y sensibilidad en las encías. Alrededor de los 3 años de edad la mayoría ya tiene la dentadura completa (20 dientes). Estos son muy importantes, ya que ocupan el lugar de los definitivos, si uno se pierde el definitivo podría salir torcido."
+        "texto": "Es muy importante despertar en el niño la motivación y el entusiasmo por el cuidado de los dientes. Elogiando su conducta cada vez que se cepille los dientes. Los primeros en aparecer suelen ser los cuatro incisivos, entre los 6 meses y el año de edad. La aparición de estos dientes lleva aparejado dolor y sensibilidad en las encías. Alrededor de los 3 años de edad la mayoría ya tiene la dentadura completa (20 dientes). Estos son muy importantes, ya que ocupan el lugar de los definitivos, si uno se pierde el definitivo podría salir torcido.",
+        "foto": "img/real/art-191.jpg"
        },
        {
         "url": "novedad/192/Salud-oral-en-mayores.html",
         "titulo": "Salud oral en mayores",
-        "texto": "Una de cada seis personas mayores de 65 años padece de hipertensión arterial, esta aumenta el riesgo de ataques al corazón o de accidentes cerebro-vasculares. La presión arterial alta se debe al estrechamiento de las arterias que regulan el flujo sanguíneo del organismo, haciendo que el corazón se esfuerce más para bombear sangre, aumentando la presión de los vasos sanguíneos. El 90-95% de los casos corresponde a una hipertensión primaria o esencial, los factores de riesgo son: antecedentes familiares, consumo elevado de sal, inactividad física, ingesta excesiva de alcohol, alimentación alta en grasas saturadas, edad superior a los 60 años, diabetes, sobrepeso y obesidad, tabaquismo, niveles altos de stress. El porcentaje restante sufre de hipertensión arterial secundaria, la tensión es causada por una enfermedad o situación orgánica especial, como: alteraciones de la tiroides, reacciones a medicamentos, tumores en glándulas suprarrenales, embarazo."
+        "texto": "Una de cada seis personas mayores de 65 años padece de hipertensión arterial, esta aumenta el riesgo de ataques al corazón o de accidentes cerebro-vasculares. La presión arterial alta se debe al estrechamiento de las arterias que regulan el flujo sanguíneo del organismo, haciendo que el corazón se esfuerce más para bombear sangre, aumentando la presión de los vasos sanguíneos. El 90-95% de los casos corresponde a una hipertensión primaria o esencial, los factores de riesgo son: antecedentes familiares, consumo elevado de sal, inactividad física, ingesta excesiva de alcohol, alimentación alta en grasas saturadas, edad superior a los 60 años, diabetes, sobrepeso y obesidad, tabaquismo, niveles altos de stress. El porcentaje restante sufre de hipertensión arterial secundaria, la tensión es causada por una enfermedad o situación orgánica especial, como: alteraciones de la tiroides, reacciones a medicamentos, tumores en glándulas suprarrenales, embarazo.",
+        "foto": "img/real/art-192.jpg"
        },
        {
         "url": "novedad/193/Blanqueamiento-dental.html",
         "titulo": "Blanqueamiento dental",
-        "texto": "Existen muchos tipos de blanqueamiento dental, pero no todos tienen la misma eficacia. El odontólogo debe ser quien le recomiende el que más se ajusta a sus necesidades. La intensidad de blanqueamiento dependerá de cada paciente, de su color particular que deberá ser estudiado por el especialista para determinar las expectativas del blanqueamiento. Responden bien casi todos los dientes excepto aquellos con tinciones por tetraciclinas (colores marrones ó grises). Se recomienda el blanqueamiento ambulatorio por un período más largo que puede llegar a los tres ó seis meses. De esta forma se obtendrán blanqueamientos seguros y graduales aunque sigue resultando difícil realizar un pronóstico sobre el color final."
+        "texto": "Existen muchos tipos de blanqueamiento dental, pero no todos tienen la misma eficacia. El odontólogo debe ser quien le recomiende el que más se ajusta a sus necesidades. La intensidad de blanqueamiento dependerá de cada paciente, de su color particular que deberá ser estudiado por el especialista para determinar las expectativas del blanqueamiento. Responden bien casi todos los dientes excepto aquellos con tinciones por tetraciclinas (colores marrones ó grises). Se recomienda el blanqueamiento ambulatorio por un período más largo que puede llegar a los tres ó seis meses. De esta forma se obtendrán blanqueamientos seguros y graduales aunque sigue resultando difícil realizar un pronóstico sobre el color final.",
+        "foto": "img/real/art-193.jpg"
        },
        {
         "url": "novedad/221/Software-que-permite-predecir-los-cambios-de-una-cara.html",
         "titulo": "Un software que permite predecir los cambios de una cara",
-        "texto": "Cuando un paciente presenta una maloclusión o “mala mordida”, la causa puede ser una mala disposición de los dientes, o en otros casos un problema en el desarrollo de los maxilares. Los primeros, son tratados con ortodoncia y se obtienen muy buenos resultados. Pero si el problema está en las bases óseas, seguramente el paciente presenta una alteración estética: como ser una mandíbula muy grande, con mordida invertida, o mandíbula muy pequeña y atrás, o ambos maxilares muy pequeños, o desvíos laterales que hacen que el rostro sea asimétrico. La afectación facial por estas alteraciones de crecimiento suele ser de tal magnitud, que el paciente presenta problemas de autoestima, de desvalorización y hasta de falta de inserción en el medio social que lo rodea. Más aún en la época actual, donde una buena cara y una buena sonrisa son sinónimo de bienestar y éxito. Estos pacientes no lograrán nunca un buen resultado con un tratamiento sólo ortodóncico, porque nunca quedará la mordida y los dientes en posiciones óptimas, y además lo más importante es que no se solucionarán los problemas estéticos. ¿Cuál es el tratamiento indicado en estos pacientes que presentan alteraciones esqueletales? Debemos hacer un muy buen diagnóstico de las estructuras dentarias, craneofaciales y fundamentalmente, de la estética facial, utilizando análisis que miden el rostro de frente y de perfil y permiten detectar con exactitud dónde están los problemas. Luego se debe"
+        "texto": "Cuando un paciente presenta una maloclusión o “mala mordida”, la causa puede ser una mala disposición de los dientes, o en otros casos un problema en el desarrollo de los maxilares. Los primeros, son tratados con ortodoncia y se obtienen muy buenos resultados. Pero si el problema está en las bases óseas, seguramente el paciente presenta una alteración estética: como ser una mandíbula muy grande, con mordida invertida, o mandíbula muy pequeña y atrás, o ambos maxilares muy pequeños, o desvíos laterales que hacen que el rostro sea asimétrico. La afectación facial por estas alteraciones de crecimiento suele ser de tal magnitud, que el paciente presenta problemas de autoestima, de desvalorización y hasta de falta de inserción en el medio social que lo rodea. Más aún en la época actual, donde una buena cara y una buena sonrisa son sinónimo de bienestar y éxito. Estos pacientes no lograrán nunca un buen resultado con un tratamiento sólo ortodóncico, porque nunca quedará la mordida y los dientes en posiciones óptimas, y además lo más importante es que no se solucionarán los problemas estéticos. ¿Cuál es el tratamiento indicado en estos pacientes que presentan alteraciones esqueletales? Debemos hacer un muy buen diagnóstico de las estructuras dentarias, craneofaciales y fundamentalmente, de la estética facial, utilizando análisis que miden el rostro de frente y de perfil y permiten detectar con exactitud dónde están los problemas. Luego se debe",
+        "foto": "img/real/art-221.jpg"
        },
        {
         "url": "novedad/222/Una-solucion-para-los-ronquidos.html",
         "titulo": "Una solución para los ronquidos",
-        "texto": "El ronquido es causado por una restricción en la vía respiratoria alta. Son vibraciones ruidosas producidas cuando el aire se esfuerza por pasar a través del velo del paladar, úvula, y otras estructuras de la garganta. Se calcula que un 45% de los adultos ronca ocasionalmente, y un 25% lo hace de forma habitual. Un roncador no tiene la misma calidad de sueño que quien no ronca, pero a su vez, algunos acompañan los ronquidos con apneas del sueño, que son períodos de tiempo prolongados sin respiración (apneas: ausencia de la respiración) o descensos de la respiración (hipoapneas) y que ocurren repetidas veces durante el sueño. Las apneas e hipoapneas disminuyen la oxigenación de la sangre, de manera que quienes las padecen no tiene un sueño reparador y muy comúnmente presentan somnoliencia diurna, además existe evidencia clínica de que la apnea interviene en el desarrollo de la hipertensión, los accidentes cerebrovasculares, el infarto cardíaco y la muerte prematura. La apnea del sueño afecta al 5% de la población adulta, pero esta cifra aumenta notoriamente con la edad, hasta llegar a un 25% en paciente de más de 65 años. A su vez, tanto los ronquidos como las apneas se favorecen con el exceso de peso y la acumulación de tejido graso en el cuello. Haciendo un monitoreo del sueño que se llama polisomnografía, y que puede realizarse en forma ambulatoria, es decir, en el domicilio del paciente. Una vez hecho el correcto diagnóstico, el paciente puede ser sólo ro"
+        "texto": "El ronquido es causado por una restricción en la vía respiratoria alta. Son vibraciones ruidosas producidas cuando el aire se esfuerza por pasar a través del velo del paladar, úvula, y otras estructuras de la garganta. Se calcula que un 45% de los adultos ronca ocasionalmente, y un 25% lo hace de forma habitual. Un roncador no tiene la misma calidad de sueño que quien no ronca, pero a su vez, algunos acompañan los ronquidos con apneas del sueño, que son períodos de tiempo prolongados sin respiración (apneas: ausencia de la respiración) o descensos de la respiración (hipoapneas) y que ocurren repetidas veces durante el sueño. Las apneas e hipoapneas disminuyen la oxigenación de la sangre, de manera que quienes las padecen no tiene un sueño reparador y muy comúnmente presentan somnoliencia diurna, además existe evidencia clínica de que la apnea interviene en el desarrollo de la hipertensión, los accidentes cerebrovasculares, el infarto cardíaco y la muerte prematura. La apnea del sueño afecta al 5% de la población adulta, pero esta cifra aumenta notoriamente con la edad, hasta llegar a un 25% en paciente de más de 65 años. A su vez, tanto los ronquidos como las apneas se favorecen con el exceso de peso y la acumulación de tejido graso en el cuello. Haciendo un monitoreo del sueño que se llama polisomnografía, y que puede realizarse en forma ambulatoria, es decir, en el domicilio del paciente. Una vez hecho el correcto diagnóstico, el paciente puede ser sólo ro",
+        "foto": "img/real/art-222.jpg"
        },
        {
         "url": "novedad/224/El-dolor-de-cabeza-o-de-oidos-puede-tener-una-causa-odontologica.html",
         "titulo": "El dolor de cabeza o de oídos puede tener una causa odontológica",
-        "texto": "El equilibrio de este sistema (articulación y músculos) es delicado y cualquier alteración del mismo puede derivar en trastornos de la articulación témporomandibular Suele haber pacientes que han consultado a múltiples especialista médicos por alguno de estos síntomas, hasta que finalmente encuentran la solución en un odontólogo. ¿Por qué? Para entender ésto, debemos conocer algunos detalles de nuestra anatomía. La articulación témporomandibular también llamada \"ATM\", es la unión del hueso de la mandíbula con el cráneo, localizada justo por delante del oído a cada lado de la cabeza. Esta articulación está rodeada de músculos que controlan la posición y los movimientos mandibulares. Es una articulación de gran importancia ya que su alteración afecta notablemente funciones esenciales para el ser humano como hablar, masticar, bostezar. El equilibrio de este sistema (articulación y músculos) es delicado y cualquier alteración del mismo puede derivar en trastornos de la articulación témporomandibular Es probable que su ATM esté afectada: - si nota ruidos o chasquidos al abrir o cerrar la boca - si tiene desgastes en los dientes y posee sensibilidad dental - si padece de dolor de cabeza en forma habitual - si aprieta o frota sus dientes cuando duerme - si tiene molestias o dolor frecuente en el oído o alrededor del mismo - si tiene dolor de mandíbula cuando se despierta - si tuvo algún tipo de traumatismo en la zona cráneomandibula"
+        "texto": "El equilibrio de este sistema (articulación y músculos) es delicado y cualquier alteración del mismo puede derivar en trastornos de la articulación témporomandibular Suele haber pacientes que han consultado a múltiples especialista médicos por alguno de estos síntomas, hasta que finalmente encuentran la solución en un odontólogo. ¿Por qué? Para entender ésto, debemos conocer algunos detalles de nuestra anatomía. La articulación témporomandibular también llamada \"ATM\", es la unión del hueso de la mandíbula con el cráneo, localizada justo por delante del oído a cada lado de la cabeza. Esta articulación está rodeada de músculos que controlan la posición y los movimientos mandibulares. Es una articulación de gran importancia ya que su alteración afecta notablemente funciones esenciales para el ser humano como hablar, masticar, bostezar. El equilibrio de este sistema (articulación y músculos) es delicado y cualquier alteración del mismo puede derivar en trastornos de la articulación témporomandibular Es probable que su ATM esté afectada: - si nota ruidos o chasquidos al abrir o cerrar la boca - si tiene desgastes en los dientes y posee sensibilidad dental - si padece de dolor de cabeza en forma habitual - si aprieta o frota sus dientes cuando duerme - si tiene molestias o dolor frecuente en el oído o alrededor del mismo - si tiene dolor de mandíbula cuando se despierta - si tuvo algún tipo de traumatismo en la zona cráneomandibula",
+        "foto": "img/real/art-224.jpg"
        }
       ]
      }
@@ -594,5 +981,37 @@
     ]
    ]
   }
+ ],
+ "instalaciones": [
+  "img/real/inst-0.jpg",
+  "img/real/inst-1.jpg",
+  "img/real/inst-2.jpg",
+  "img/real/inst-3.jpg",
+  "img/real/inst-4.jpg"
+ ],
+ "directores_fotos": [
+  "img/real/dir-0.jpg",
+  "img/real/dir-1.jpg"
+ ],
+ "logos_coberturas": [
+  "img/real/cob-65_o-swiss.jpg",
+  "img/real/cob-66_galeno.jpg",
+  "img/real/cob-67_galeno.jpg",
+  "img/real/cob-61_o-medicus.jpg",
+  "img/real/cob-63_o-aca.jpg",
+  "img/real/cob-69_galeno.jpg",
+  "img/real/cob-60_o-caja.jpg",
+  "img/real/cob-62_o-fede.jpg",
+  "img/real/cob-64_o-dss.jpg",
+  "img/real/cob-212_o-unr.jpg",
+  "img/real/cob-218_o-jera.jpg",
+  "img/real/cob-211_o-sancor.jpg",
+  "img/real/cob-213_o-medife.jpg",
+  "img/real/cob-59_o-ospac.jpg",
+  "img/real/cob-220_o-prensa.jpg",
+  "img/real/cob-217_o-pre.jpg",
+  "img/real/cob-216_o-amr.jpg",
+  "img/real/cob-58_o-osseg.jpg",
+  "img/real/cob-56_o-iapos.jpg"
  ]
 }
