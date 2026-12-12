@@ -808,39 +808,23 @@
       "items": [
        [
         "img/real/inst-0.jpg",
-        "Instalaciones del centro"
+        "Sala de espera"
        ],
        [
         "img/real/inst-1.jpg",
-        "Instalaciones del centro"
+        "Sala de espera"
        ],
        [
         "img/real/inst-2.jpg",
-        "Instalaciones del centro"
-       ],
-       [
-        "img/real/inst-3.jpg",
-        "Instalaciones del centro"
-       ],
-       [
-        "img/real/inst-4.jpg",
-        "Instalaciones del centro"
-       ],
-       [
-        "img/clinica-0.jpg",
-        "Sala de espera"
-       ],
-       [
-        "img/clinica-1.jpg",
         "Consultorio"
        ],
        [
-        "img/clinica-2.jpg",
-        "Consultorio de ortodoncia"
+        "img/real/inst-3.jpg",
+        "Consultorios"
        ],
        [
-        "img/clinica-5.jpg",
-        "Sala de espera"
+        "img/real/inst-4.jpg",
+        "Consultorio"
        ]
       ]
      }
